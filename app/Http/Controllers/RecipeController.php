@@ -120,7 +120,7 @@ class RecipeController extends Controller
                 'difficulty' => $recipe->difficulty?->getLabel(),
                 'servings' => $recipe->servings,
                 'glass' => $recipe->glass,
-                'method' => $recipe->method ? ucfirst($recipe->method) : null,
+                'method' => match ($recipe->method) { 'shake' => 'Shaken', 'stir' => 'Stirred', 'build' => 'Built in the glass', 'muddle' => 'Muddled', 'blend' => 'Blended', 'batch' => 'Big batch', default => null },
             ],
             'lines' => $lines,
             'hasBuyable' => collect($lines)->contains(fn ($l) => $l['buy'] !== null),

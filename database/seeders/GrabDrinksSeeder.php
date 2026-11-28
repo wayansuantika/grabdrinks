@@ -155,7 +155,6 @@ class GrabDrinksSeeder extends Seeder
         $data = require __DIR__.'/data/recipes.php';
         $ingredients = Ingredient::all()->keyBy('slug');
         $out = [];
-        $published = now()->subDays(count($data) + 1);
 
         foreach ($data as $i => $r) {
             $recipe = Recipe::updateOrCreate(['slug' => $r['slug']], [
@@ -178,7 +177,7 @@ class GrabDrinksSeeder extends Seeder
                 'variations' => [],
                 'faq' => $r['faq'] ?? [],
                 'status' => RecipeStatus::Published,
-                'published_at' => $published->copy()->addDays($i),
+                'published_at' => now()->subDays($i + 1), // first recipe in the file is the newest (home cover)
             ]);
             $recipe->lines()->delete();
             foreach ($r['lines'] as $sort => $line) {
