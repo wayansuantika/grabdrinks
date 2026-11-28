@@ -92,7 +92,7 @@ class GoRedirectTest extends SeededTestCase
         $this->offer('campari')->update(['in_stock' => false]);
         $loc = $this->go('/go/cart/negroni')->headers->get('Location');
         $this->assertStringContainsString('/cart/40291043868731:1,40485360402491:1?', $loc);
-        $this->get('/recipes/negroni')->assertSee('2 of 3 items available at Go Drinks');
+        $this->get('/recipes/negroni')->assertSee('2 of 3 items in one cart');
     }
 
     public function test_cart_with_no_matches_returns_to_recipe(): void

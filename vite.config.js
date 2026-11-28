@@ -9,12 +9,11 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                google('Fraunces', {
-                    weights: [400, 500, 600, 700],
-                    styles: ['normal', 'italic'],
+                google('Archivo', {
+                    weights: [700, 800],
                 }),
-                google('Manrope', {
-                    weights: [400, 500, 600, 700],
+                google('Inter', {
+                    weights: [400, 500, 600],
                 }),
             ],
         }),

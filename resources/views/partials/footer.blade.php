@@ -3,8 +3,7 @@
     <div class="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
       <div>
         <a href="{{ route('home') }}" class="inline-flex min-h-11 items-center gap-2" aria-label="GrabDrinks home">
-          <svg class="size-9" aria-hidden="true"><use href="#logo-mark"/></svg>
-          <span class="font-display text-2xl font-semibold">grab<em class="font-medium text-mango-400">drinks</em></span>
+          <x-logo variant="white" :width="160" class="w-[160px]" />
         </a>
         <p class="mt-4 max-w-xs text-sm leading-relaxed text-on-dark-soft">Cocktail and mocktail recipes for Bali evenings, with every bottle one tap from a licensed Bali store.</p>
         @if (config("grabdrinks.instagram_url"))

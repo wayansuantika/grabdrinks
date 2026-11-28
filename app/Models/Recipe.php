@@ -101,7 +101,7 @@ class Recipe extends Model
     #[Scope]
     protected function forCards(Builder $q): void
     {
-        $q->with('spirit:id,name,slug');
+        $q->with('spirit:id,name,slug')->withCount('lines');
     }
 
     #[Scope]

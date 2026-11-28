@@ -17,7 +17,7 @@
     <meta property="og:url" content="{{ $seo['canonical'] }}">
     @if ($seo['og_image'])<meta property="og:image" content="{{ $seo['og_image'] }}">@endif
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#FBF6EE">
+    <meta name="theme-color" content="#FFFFFF">
     <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
     <script>
         window.GD = {!! json_encode(['ga4' => $site['ga4_id'], 'ageCookie' => $site['age_cookie'], 'ageDays' => $site['age_days'], 'consentCookie' => $site['consent_cookie'], 'consentDays' => $site['consent_days']], JSON_HEX_TAG) !!};

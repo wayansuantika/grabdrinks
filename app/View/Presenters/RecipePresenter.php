@@ -19,6 +19,7 @@ class RecipePresenter
             'difficulty_label' => $r->difficulty?->getLabel(),
             'spirit_name' => $r->is_mocktail ? null : $r->spirit?->name,
             'is_mocktail' => (bool) $r->is_mocktail,
+            'ingredient_count' => $r->lines_count ?? ($r->relationLoaded('lines') ? $r->lines->count() : null),
         ];
     }
 
