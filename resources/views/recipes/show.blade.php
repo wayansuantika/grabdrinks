@@ -66,10 +66,11 @@
       <ul class="mt-3 divide-y divide-border border-b border-border" role="list">
         @foreach ($lines as $line)
           <li class="ingredient-line flex items-center gap-3 py-3">
-            <button type="button" role="checkbox" class="grid size-6 shrink-0 place-items-center rounded-pill border-2 border-border-strong text-on-primary transition-colors"
-              :class="ticked[{{ $line['id'] }}] && 'bg-green-700 border-green-700'" :aria-checked="!!ticked[{{ $line['id'] }}]" aria-checked="false"
+            <button type="button" role="checkbox" class="group/tick -m-2 grid size-10 shrink-0 place-items-center" :aria-checked="!!ticked[{{ $line['id'] }}]" aria-checked="false"
               @click="ticked[{{ $line['id'] }}] = !ticked[{{ $line['id'] }}]" aria-label="Got {{ $line['name'] }}">
-              <svg class="size-4" x-show="ticked[{{ $line['id'] }}]" x-cloak aria-hidden="true"><use href="#i-check"/></svg>
+              <span class="grid size-6 place-items-center rounded-pill border-2 border-border-strong text-on-primary transition-colors group-hover/tick:border-green-700" :class="ticked[{{ $line['id'] }}] && 'bg-green-700 border-green-700'">
+                <svg class="size-4" x-show="ticked[{{ $line['id'] }}]" x-cloak aria-hidden="true"><use href="#i-check"/></svg>
+              </span>
             </button>
             <div class="min-w-0 flex-1" :class="ticked[{{ $line['id'] }}] && 'opacity-60'">
               <p>

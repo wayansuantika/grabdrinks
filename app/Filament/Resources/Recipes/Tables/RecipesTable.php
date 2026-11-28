@@ -24,7 +24,7 @@ class RecipesTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->with('spirit')->withCount('lines'))
+            ->modifyQueryUsing(fn ($query) => $query->with('spirit')->withCount('lines'))
             ->columns([
                 ImageColumn::make('hero_image')->label('')->disk('public')->square()->size(40),
                 TextColumn::make('title')->searchable()->sortable(),

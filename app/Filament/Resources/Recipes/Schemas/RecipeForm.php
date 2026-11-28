@@ -68,7 +68,7 @@ class RecipeForm
                 Tab::make('Ingredients')->schema([
                     Repeater::make('lines')->relationship()->orderColumn('sort')->reorderableWithDragAndDrop()
                         ->collapsible()->cloneable()->defaultItems(0)->addActionLabel('Add ingredient')
-                        ->itemLabel(fn (array $state) => trim(($state['amount_text'] ?? '') ?: (rtrim(rtrim((string) ($state['amount'] ?? ''), '0'), '.').' '.($state['unit'] ?? '')))
+                        ->itemLabel(fn (array $state) => trim(($state['amount_text'] ?? '') ?: (isset($state['amount']) && $state['amount'] !== '' ? rtrim(rtrim(number_format((float) $state['amount'], 2, '.', ''), '0'), '.').' '.($state['unit'] ?? '') : ''))
                             .' '.(Ingredient::find($state['ingredient_id'] ?? 0)?->name ?? 'New ingredient'))
                         ->schema([
                             Grid::make(6)->schema([
@@ -94,7 +94,7 @@ class RecipeForm
                 Tab::make('Method')->schema([
                     Repeater::make('steps')->simple(Textarea::make('text')->required()->rows(2))->required()->reorderable()->addActionLabel('Add step'),
                     TextInput::make('garnish')->maxLength(200),
-                    Repeater::make('tips')->simple(TextInput::make('text')->required())->addActionLabel('Add tip'),
+                    Repeater::make('tips')->simple(TextInput::make('text')->required())->defaultItems(0)->addActionLabel('Add tip'),
                     Repeater::make('variations')->schema([
                         Grid::make(3)->schema([
                             TextInput::make('name')->required(),

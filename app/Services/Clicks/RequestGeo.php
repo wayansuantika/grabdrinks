@@ -8,7 +8,8 @@ class RequestGeo
 {
     public static function country(Request $r): ?string
     {
-        foreach (config('grabdrinks.geo.country_headers') as $h) {
+        // Country headers are only believable when set by a trusted proxy (CDN), never by the client.
+        foreach ($r->isFromTrustedProxy() ? config('grabdrinks.geo.country_headers') : [] as $h) {
             $v = strtoupper(trim((string) $r->header($h)));
             if (preg_match('/^[A-Z]{2}$/', $v) && ! in_array($v, ['XX', 'T1'], true)) {
                 return $v;

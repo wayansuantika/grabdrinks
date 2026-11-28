@@ -74,12 +74,12 @@ class OffersTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->with(['product', 'retailer']))
+            ->modifyQueryUsing(fn ($query) => $query->with(['product', 'retailer']))
             ->columns(self::columns())
             ->defaultSort('updated_at', 'desc')
             ->filters([
-                Filter::make('needs_attention')->label('Broken / out of stock')->query(fn ($q) => $q->needsAttention()),
-                Filter::make('stale')->label('Not checked in 30 days')->query(fn ($q) => $q->stale(30)),
+                Filter::make('needs_attention')->label('Broken / out of stock')->query(fn ($query) => $query->needsAttention()),
+                Filter::make('stale')->label('Not checked in 30 days')->query(fn ($query) => $query->stale(30)),
                 SelectFilter::make('retailer')->relationship('retailer', 'name'),
                 TernaryFilter::make('in_stock'),
                 TrashedFilter::make(),

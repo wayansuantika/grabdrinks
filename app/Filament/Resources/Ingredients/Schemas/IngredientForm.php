@@ -34,7 +34,7 @@ class IngredientForm
                 ->options(fn (?Ingredient $record) => $record ? Product::where('ingredient_id', $record->id)->pluck('name', 'id') : [])
                 ->helperText('Used on recipe lines that have no preferred bottle.') : null,
             $withDefaultProduct ? Select::make('substitutes')->multiple()->relationship('substitutes', 'name',
-                modifyQueryUsing: fn ($q, ?Ingredient $record) => $record ? $q->whereKeyNot($record->id) : $q)->preload() : null,
+                modifyQueryUsing: fn ($query, ?Ingredient $record) => $record ? $query->whereKeyNot($record->id) : $query)->preload() : null,
             Textarea::make('description')->rows(3),
             $withDefaultProduct ? Grid::make(2)->schema([
                 TextInput::make('seo_title')->maxLength(70),

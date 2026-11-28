@@ -1,7 +1,7 @@
 <a href="#main" class="skip-link">Skip to content</a>
 <header class="site-header sticky top-0 z-40 border-b border-border bg-surface" x-data="{ menu: false }" @keydown.escape.window="menu = false">
   <div class="mx-auto flex h-14 max-w-page items-center gap-4 px-4 md:px-6 lg:px-8">
-    <button type="button" class="icon-btn -ml-2 lg:hidden" @click="menu = !menu" :aria-expanded="menu" aria-controls="mobile-nav" aria-label="Menu">
+    <button type="button" class="icon-btn -ml-2 shrink-0 lg:hidden" @click="menu = !menu" :aria-expanded="menu" aria-controls="mobile-nav" aria-label="Menu">
       <svg class="size-6" aria-hidden="true"><use href="#i-menu"/></svg>
     </button>
     <a href="{{ route('home') }}" class="flex shrink-0 items-center" aria-label="GRAB DRINKS home"><x-logo :width="120" class="w-[120px]" /></a>

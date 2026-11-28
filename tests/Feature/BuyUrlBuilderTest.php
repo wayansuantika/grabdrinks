@@ -61,4 +61,12 @@ class BuyUrlBuilderTest extends SeededTestCase
         $url = app(BuyUrlBuilder::class)->forCart($this->offer('campari')->retailer, ['111' => 2, '222' => 1], ClickContext::make('negroni', 'buy_all', 'buy_all_button', 'buy-all'));
         $this->assertSame('https://godrinks.com/cart/111:2,222:1?utm_source=grabdrinks&utm_medium=buy_all&utm_campaign=negroni&utm_content=buy_all_button&utm_term=buy-all', $url);
     }
+
+    public function test_offer_deep_link_still_gets_subid(): void
+    {
+        $r = $this->secondStore(['link_type' => 'affiliate', 'affiliate_url_template' => 'https://aff.example/r?u={url}&sub={subid}', 'affiliate_subid_param' => 'sub']);
+        $o = $this->addOffer('campari', $r, ['affiliate_url' => 'https://aff.example/deep/abc']);
+        $url = app(BuyUrlBuilder::class)->forOffer($o->load('retailer'), ClickContext::make('negroni', 'recipe_cta', 'ingredient_list', 'campari'));
+        $this->assertSame('https://aff.example/deep/abc?sub=negroni-ingredient_list', $url);
+    }
 }

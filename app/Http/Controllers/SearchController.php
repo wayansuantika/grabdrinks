@@ -14,9 +14,9 @@ class SearchController extends Controller
 {
     public function __invoke(Request $request): View
     {
-        $q = trim((string) $request->query('q', ''));
+        $q = is_string($request->query('q')) ? trim($request->query('q')) : '';
         $filters = [
-            'spirit' => $request->query('spirit') ?: null,
+            'spirit' => is_string($request->query('spirit')) && $request->query('spirit') !== '' ? $request->query('spirit') : null,
             'have' => array_values(array_filter((array) $request->query('have', []), 'is_string')),
             'match' => $request->query('match') === 'only' ? 'only' : 'all',
             'max_time' => $request->integer('max_time') ?: null,

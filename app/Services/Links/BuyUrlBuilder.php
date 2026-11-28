@@ -37,15 +37,17 @@ class BuyUrlBuilder
         $inner = $r->affiliate_keeps_utm ? QueryString::merge($o->url, $utm) : $o->url;
         $template = (string) $r->affiliate_url_template;
 
+        $usedTemplate = false;
         if ($o->affiliate_url) {
             $base = $r->affiliate_keeps_utm ? QueryString::merge($o->affiliate_url, $utm) : $o->affiliate_url;
         } elseif ($template !== '') {
             $base = strtr($template, ['{url}' => rawurlencode($inner), '{subid}' => rawurlencode($subid)]);
+            $usedTemplate = true;
         } else {
             $base = $inner;
         }
 
-        if ($r->affiliate_subid_param && ! str_contains($template, '{subid}')) {
+        if ($r->affiliate_subid_param && ! ($usedTemplate && str_contains($template, '{subid}'))) {
             $base = QueryString::merge($base, [$r->affiliate_subid_param => $subid]);
         }
 

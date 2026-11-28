@@ -17,7 +17,7 @@ class IngredientsTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->with('defaultProduct')->withCount(['products', 'lines']))
+            ->modifyQueryUsing(fn ($query) => $query->with('defaultProduct')->withCount(['products', 'lines']))
             ->columns([
                 TextColumn::make('name')->searchable()->sortable(),
                 TextColumn::make('type')->badge()->sortable(),

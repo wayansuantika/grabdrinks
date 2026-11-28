@@ -11,7 +11,7 @@ class OccasionsTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->withCount('recipes')->with('bundleRecipe'))
+            ->modifyQueryUsing(fn ($query) => $query->withCount('recipes')->with('bundleRecipe'))
             ->columns([
                 TextColumn::make('name'),
                 TextColumn::make('recipes_count')->label('Recipes'),

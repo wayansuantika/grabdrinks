@@ -14,7 +14,7 @@ class ClicksTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->with(['retailer', 'recipe', 'product']))
+            ->modifyQueryUsing(fn ($query) => $query->with(['retailer', 'recipe', 'product']))
             ->columns([
                 TextColumn::make('clicked_at')->dateTime()->sortable(),
                 TextColumn::make('outcome')->badge(),
@@ -29,7 +29,7 @@ class ClicksTable
             ->defaultSort('clicked_at', 'desc')
             ->filters([
                 Filter::make('date')->schema([DatePicker::make('from'), DatePicker::make('until')])
-                    ->query(fn ($q, array $data) => $q
+                    ->query(fn ($query, array $data) => $query
                         ->when($data['from'] ?? null, fn ($w, $d) => $w->where('clicked_at', '>=', $d))
                         ->when($data['until'] ?? null, fn ($w, $d) => $w->where('clicked_at', '<', \Illuminate\Support\Carbon::parse($d)->addDay()))),
                 SelectFilter::make('retailer')->relationship('retailer', 'name'),

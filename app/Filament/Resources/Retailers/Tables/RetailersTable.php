@@ -13,7 +13,7 @@ class RetailersTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->withCount('offers'))
+            ->modifyQueryUsing(fn ($query) => $query->withCount('offers'))
             ->columns([
                 TextColumn::make('name')->searchable(),
                 TextColumn::make('base_domain'),

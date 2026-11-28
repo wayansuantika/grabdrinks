@@ -31,14 +31,25 @@ export function track(name, params = {}) {
     window.gtag('event', name, { ...params, transport_type: 'beacon' });
 }
 
+function setInert(on) {
+    document.querySelectorAll('body > header, body > main, body > footer, .skip-link, .cookie-banner').forEach((el) => {
+        if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert');
+    });
+}
+
 export function initSite() {
     const root = document.documentElement;
+    if (root.classList.contains('age-pending')) {
+        setInert(true);
+        document.querySelector('[data-age-yes]')?.focus();
+    }
 
     document.addEventListener('click', (e) => {
         const yes = e.target.closest('[data-age-yes]');
         if (yes) {
             setCookie(cfg().ageCookie || 'gd_age', '1', cfg().ageDays || 30);
             root.classList.remove('age-pending');
+            setInert(false);
             return;
         }
         const no = e.target.closest('[data-age-no]');

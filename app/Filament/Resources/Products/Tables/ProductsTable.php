@@ -18,7 +18,7 @@ class ProductsTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->with('ingredient')
+            ->modifyQueryUsing(fn ($query) => $query->with('ingredient')
                 ->withCount(['offers', 'offers as eligible_offers_count' => fn ($o) => $o->eligible()])
                 ->withMin('offers', 'price_idr'))
             ->columns([
@@ -34,9 +34,9 @@ class ProductsTable
             ->defaultSort('name')
             ->filters([
                 SelectFilter::make('ingredient_type')->label('Ingredient type')->options(IngredientType::class)
-                    ->query(fn ($q, array $data) => $data['value'] ? $q->whereHas('ingredient', fn ($i) => $i->where('type', $data['value'])) : $q),
+                    ->query(fn ($query, array $data) => $data['value'] ? $query->whereHas('ingredient', fn ($i) => $i->where('type', $data['value'])) : $query),
                 Filter::make('no_offer')->label('No in-stock offer')
-                    ->query(fn ($q) => $q->whereDoesntHave('offers', fn ($o) => $o->eligible())),
+                    ->query(fn ($query) => $query->whereDoesntHave('offers', fn ($o) => $o->eligible())),
             ])
             ->recordActions([EditAction::make()])
             ->toolbarActions([BulkActionGroup::make([DeleteBulkAction::make()])]);

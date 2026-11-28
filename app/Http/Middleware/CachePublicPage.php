@@ -15,7 +15,8 @@ class CachePublicPage
         $cacheable = config('grabdrinks.page_cache.enabled')
             && $request->isMethod('GET')
             && ! $request->user()
-            && collect($request->query())->keys()->diff(['page'])->isEmpty();
+            && collect($request->query())->keys()->diff(['page'])->isEmpty()
+            && (! $request->has('page') || (is_string($request->query('page')) && ctype_digit($request->query('page')) && (int) $request->query('page') >= 1 && (int) $request->query('page') <= 50));
 
         if (! $cacheable) {
             return $next($request);

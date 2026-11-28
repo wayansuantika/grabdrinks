@@ -38,11 +38,15 @@ class GoController extends Controller
     public function cart(Request $request, string $recipe): RedirectResponse
     {
         $recipe = Recipe::published()->where('slug', $recipe)->firstOrFail();
-        $retailer = Retailer::active()->where('slug', $request->query('retailer', config('grabdrinks.cart.primary_retailer')))->first();
+        $retailer = Retailer::active()->where('slug', is_string($request->query('retailer')) ? $request->query('retailer') : config('grabdrinks.cart.primary_retailer'))->first();
         $ctx = ClickContext::fromRequest($request, config('grabdrinks.utm.cart_term'), 'buy_all', 'buy_all_button');
         $recipeUrl = route('recipes.show', $recipe->slug).'#ingredients';
 
         if (! $retailer || ! $retailer->supports_cart_permalink) {
+            if (! $this->logger->shouldSkip($request)) {
+                $this->logger->log(ClickOutcome::CartEmpty, $ctx, $request, destination: $recipeUrl, retailerId: $retailer?->id, itemCount: 0, recipeId: $recipe->id);
+            }
+
             return redirect()->away($recipeUrl, 302)->withHeaders(self::HEADERS);
         }
 

@@ -11,7 +11,7 @@ class ClickMonthliesTable
     public static function configure(Table $table): Table
     {
         return $table
-            ->modifyQueryUsing(fn ($q) => $q->with(['retailer', 'recipe']))
+            ->modifyQueryUsing(fn ($query) => $query->with(['retailer', 'recipe']))
             ->columns([
                 TextColumn::make('month')->date('M Y')->sortable(),
                 TextColumn::make('retailer.name')->placeholder('-'),

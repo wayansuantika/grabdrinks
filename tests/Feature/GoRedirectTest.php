@@ -19,7 +19,7 @@ class GoRedirectTest extends SeededTestCase
     public function test_offer_redirect_is_302_tagged_and_logged(): void
     {
         $offer = $this->offer('campari');
-        $res = $this->go("/go/{$offer->slug}?r=negroni&p=ingredient_list&m=recipe_cta", ['CF-IPCountry' => 'ID']);
+        $res = $this->go("/go/{$offer->slug}?r=negroni&p=ingredient_list&m=recipe_cta", ['Accept-Language' => 'en-ID,en;q=0.9']);
 
         $res->assertStatus(302)->assertHeader('X-Robots-Tag', 'noindex, nofollow');
         $this->assertStringContainsString('utm_campaign=negroni', $res->headers->get('Location'));
@@ -105,5 +105,24 @@ class GoRedirectTest extends SeededTestCase
     {
         $this->get('/robots.txt')->assertOk()->assertHeader('Content-Type', 'text/plain; charset=UTF-8')
             ->assertSee('Disallow: /go/')->assertSee('Sitemap: ');
+    }
+
+    public function test_array_params_do_not_crash(): void
+    {
+        $slug = $this->offer('campari')->slug;
+        $this->go("/go/$slug?r[]=x&p[]=y&m[]=z")->assertStatus(302);
+        $this->get('/search?q[]=x&spirit[]=y')->assertOk();
+    }
+
+    public function test_spoofed_country_header_is_ignored_without_trusted_proxy(): void
+    {
+        $this->go('/go/'.$this->offer('campari')->slug, ['CF-IPCountry' => 'US', 'Accept-Language' => 'en-AU']);
+        $this->assertSame('AU', Click::sole()->country);
+    }
+
+    public function test_cart_with_unknown_retailer_is_logged(): void
+    {
+        $this->go('/go/cart/negroni?retailer=nope')->assertRedirect(route('recipes.show', 'negroni').'#ingredients');
+        $this->assertSame(ClickOutcome::CartEmpty, Click::sole()->outcome);
     }
 }
