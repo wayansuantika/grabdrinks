@@ -1,0 +1,362 @@
+[
+ {
+  "handle": "gordon-premium-dry-gin",
+  "name": "Gordon's Premium Dry Gin 750ml",
+  "type": "Gin",
+  "variant_id": 40291043868731,
+  "price_idr": 395000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/GD1017.png?v=1756882506",
+  "size_ml": 750,
+  "abv": 37.5
+ },
+ {
+  "handle": "gordon-pink-premium-gin",
+  "name": "Gordon's Premium Pink Gin 750ml",
+  "type": "Gin",
+  "variant_id": 40291043901499,
+  "price_idr": 439000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/GordonGinPink750ml.png?v=1756882506",
+  "size_ml": 750,
+  "abv": 37.5
+ },
+ {
+  "handle": "east-indies-archipelago-dry-gin",
+  "name": "East Indies Archipelago Dry Gin 700ml",
+  "type": "Gin",
+  "variant_id": 41124802953275,
+  "price_idr": 465000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/EastindiesDry.png?v=1685943271",
+  "size_ml": 700,
+  "abv": 40
+ },
+ {
+  "handle": "east-indies-london-dry-gin",
+  "name": "East Indies London Dry Gin",
+  "type": "Gin",
+  "variant_id": 43389982801979,
+  "price_idr": 465000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/EastIndiesDryGin.png?v=1775611833",
+  "size_ml": 700,
+  "abv": 40
+ },
+ {
+  "handle": "east-indies-bali-pomelo-pink-gin",
+  "name": "East Indies Bali Pomelo Pink Gin 700ml",
+  "type": "Gin",
+  "variant_id": 41082401947707,
+  "price_idr": 465000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/TemplateDesignProducts_63b8d9de-7f64-4025-b7a8-c2bcf020e173.png?v=1674184752",
+  "size_ml": 700,
+  "abv": 40
+ },
+ {
+  "handle": "three-peaks-gin",
+  "name": "Three Peaks Gin 700ml",
+  "type": "Gin",
+  "variant_id": 41966646427707,
+  "price_idr": 499000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/threepeaks.png?v=1738203476",
+  "size_ml": 700,
+  "abv": 40
+ },
+ {
+  "handle": "h-gin",
+  "name": "H Gin",
+  "type": "Gin",
+  "variant_id": 43034432241723,
+  "price_idr": 400000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/HGin.png?v=1763951697",
+  "size_ml": 700,
+  "abv": 40
+ },
+ {
+  "handle": "smirnoff-vodka-red",
+  "name": "Smirnoff Vodka Red 700ml",
+  "type": "Vodka",
+  "variant_id": 40291098329147,
+  "price_idr": 310000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/GD1096.png?v=1756882522",
+  "size_ml": 700,
+  "abv": 37.5
+ },
+ {
+  "handle": "skyy-vodka",
+  "name": "Skyy Vodka 700ml",
+  "type": "Vodka",
+  "variant_id": 40485345624123,
+  "price_idr": 335000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/Skye-Vodka-800x800-2.png?v=1655893550",
+  "size_ml": 700,
+  "abv": 40
+ },
+ {
+  "handle": "bacardi-carta-blanca",
+  "name": "Bacardi Carta Blanca 750ml",
+  "type": "Rum",
+  "variant_id": 40290992128059,
+  "price_idr": 365000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/bacardi.png?v=1756882491",
+  "size_ml": 750,
+  "abv": 37.5
+ },
+ {
+  "handle": "captain-morgan-original-spiced-white-rum",
+  "name": "Captain Morgan White Rum 750ml",
+  "type": "Rum",
+  "variant_id": 40290991865915,
+  "price_idr": 395000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/GD1059.png?v=1756882487",
+  "size_ml": 750,
+  "abv": 35
+ },
+ {
+  "handle": "captain-morgan-original-spiced-gold-rum",
+  "name": "Captain Morgan Spiced Gold Rum 750ml",
+  "type": "Rum",
+  "variant_id": 40290991898683,
+  "price_idr": 360000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/GD1058.png?v=1756882488",
+  "size_ml": 750,
+  "abv": 35
+ },
+ {
+  "handle": "la-pina-bianco",
+  "name": "La Pina Blanco Tequila",
+  "type": "Tequila",
+  "variant_id": 43389977329723,
+  "price_idr": 535000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/LaPinaBlanco.png?v=1775554024",
+  "size_ml": 700,
+  "abv": 38
+ },
+ {
+  "handle": "la-pina-reposado-1",
+  "name": "La Pina Reposado Tequila",
+  "type": "Tequila",
+  "variant_id": 43389977428027,
+  "price_idr": 550000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/LaPinaReposado.png?v=1775554024",
+  "size_ml": 700,
+  "abv": 38
+ },
+ {
+  "handle": "red-royal-whiskey",
+  "name": "Red Royal Whiskey 750ml",
+  "type": "Whisky",
+  "variant_id": 41874676285499,
+  "price_idr": 500000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/9b7381e8-44f2-4288-b9cb-8da5c981a65c-Red_20Royale_20750ml.jpg?v=1729756558",
+  "size_ml": 750,
+  "abv": 40
+ },
+ {
+  "handle": "arak-nahabali-ganesha",
+  "name": "Arak NahaBali Ganesha 350ml",
+  "type": "Arak",
+  "variant_id": 44915724517435,
+  "price_idr": 290000,
+  "image": null,
+  "size_ml": 350,
+  "abv": 40
+ },
+ {
+  "handle": "arak-nahabali-kala-350ml",
+  "name": "Arak NahaBali Kala 350ml",
+  "type": "Arak",
+  "variant_id": 44917210579003,
+  "price_idr": 290000,
+  "image": null,
+  "size_ml": 350,
+  "abv": 40
+ },
+ {
+  "handle": "arak-subali-350ml",
+  "name": "Arak Subali 350ml",
+  "type": "Arak",
+  "variant_id": 44917230796859,
+  "price_idr": 290000,
+  "image": null,
+  "size_ml": 350,
+  "abv": 40
+ },
+ {
+  "handle": "campari",
+  "name": "Campari Bitter",
+  "type": "Liqueur",
+  "variant_id": 40485324030011,
+  "price_idr": 820000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/Campari.png?v=1655892271",
+  "size_ml": 750,
+  "abv": 25
+ },
+ {
+  "handle": "aperol-aperitivo",
+  "name": "Aperol Aperitivo 700ml",
+  "type": "Liqueur",
+  "variant_id": 40485371478075,
+  "price_idr": 599000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/aperol.png?v=1655894757",
+  "size_ml": 700,
+  "abv": 11
+ },
+ {
+  "handle": "martini-rosso-vermount-1l",
+  "name": "Martini Rosso Vermouth 1000ml",
+  "type": "Liqueur",
+  "variant_id": 40485360402491,
+  "price_idr": 620000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/Martini_Rosso.png?v=1782975387",
+  "size_ml": 1000,
+  "abv": 15
+ },
+ {
+  "handle": "tropica-triple-sec",
+  "name": "Tropica Triple Sec",
+  "type": "Liqueur",
+  "variant_id": 40516592566331,
+  "price_idr": 310000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/Tropica_Triple_Sec.png?v=1765435591",
+  "size_ml": 700,
+  "abv": 30
+ },
+ {
+  "handle": "tonic-water",
+  "name": "Schweppes Tonic Water",
+  "type": "Mixer",
+  "variant_id": 41154783412283,
+  "price_idr": 8000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/schweppes.png?v=1740991583",
+  "size_ml": 330,
+  "abv": 0
+ },
+ {
+  "handle": "fever-tree-tonic",
+  "name": "Fever-Tree Tonic",
+  "type": "Mixer",
+  "variant_id": 41164678037563,
+  "price_idr": 30000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/Fever_Tree_-_Botanical_Brew.png?v=1743575196",
+  "size_ml": 200,
+  "abv": 0
+ },
+ {
+  "handle": "malabar-bitter-lime",
+  "name": "Malabar Tonique Water",
+  "type": "Mixer",
+  "variant_id": 43486815977531,
+  "price_idr": 8000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/MalabarToniqueWater.png?v=1778123451",
+  "size_ml": 330,
+  "abv": 0
+ },
+ {
+  "handle": "malabar-ginger-ale",
+  "name": "Malabar Ginger Ale",
+  "type": "Mixer",
+  "variant_id": 43781459476539,
+  "price_idr": 8000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/MalabarGingerAle.png?v=1783910228",
+  "size_ml": 330,
+  "abv": 0
+ },
+ {
+  "handle": "cocacola",
+  "name": "Coca-Cola",
+  "type": "Mixer",
+  "variant_id": 41154785640507,
+  "price_idr": 8000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/CocaColaGodrinks.png?v=1678280643",
+  "size_ml": 330,
+  "abv": 0
+ },
+ {
+  "handle": "la-gioiosa-prosecco",
+  "name": "La Gioiosa Prosecco",
+  "type": "Sparkling Wine",
+  "variant_id": 40294505644091,
+  "price_idr": 460000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/LA-Giossa-proseco.png?v=1756882694",
+  "size_ml": 750,
+  "abv": 11
+ },
+ {
+  "handle": "bacio-della-luna-prosecco-brut-extra-dry",
+  "name": "Bacio Della Luna Prosecco Brut",
+  "type": "Sparkling Wine",
+  "variant_id": 41648587440187,
+  "price_idr": 450000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/BacioDellaLunaProsecco-New_16119065-7629-4bce-b6c6-20cff9793fe9.png?v=1715923267",
+  "size_ml": 750,
+  "abv": 11
+ },
+ {
+  "handle": "selection-comptoirs-merlot-box",
+  "name": "Selection Comptoirs Merlot Box 3L",
+  "type": "Red Wine",
+  "variant_id": 40291222454331,
+  "price_idr": 650000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/BibMerlot.png?v=1756882614",
+  "size_ml": 3000,
+  "abv": 13
+ },
+ {
+  "handle": "selections-comptoirs-rose-grenache-box",
+  "name": "Selection Comptoirs Rose Grenache Box 3L",
+  "type": "Rose Wine",
+  "variant_id": 40485245747259,
+  "price_idr": 650000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/BibRose.png?v=1756882889",
+  "size_ml": 3000,
+  "abv": 12.5
+ },
+ {
+  "handle": "intis-malbec",
+  "name": "Intis Malbec",
+  "type": "Red Wine",
+  "variant_id": 40291238838331,
+  "price_idr": 270000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/Intis-Malbec_fee329e2-5f63-46fb-923d-a80dfd1814e7.png?v=1756882659",
+  "size_ml": 750,
+  "abv": 13
+ },
+ {
+  "handle": "bintang-beer-320ml-6-pack",
+  "name": "Bintang Beer 320ml 6-Pack",
+  "type": "Beer",
+  "variant_id": 42509918830651,
+  "price_idr": 170000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/Beer_320ml_6can.png?v=1759740315",
+  "size_ml": 1920,
+  "abv": 4.7
+ },
+ {
+  "handle": "corona-extra-35-5cl",
+  "name": "Corona Extra 355ml",
+  "type": "Beer",
+  "variant_id": 41284754210875,
+  "price_idr": 73000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/files/CoronaExtra35.5cl.png?v=1709626396",
+  "size_ml": 355,
+  "abv": 4.5
+ },
+ {
+  "handle": "kura-kura-lager",
+  "name": "Kura Kura Lager",
+  "type": "Beer",
+  "variant_id": 40485364301883,
+  "price_idr": 45000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/Kura-Kura-Lager.png?v=1655894419",
+  "size_ml": 330,
+  "abv": 4.7
+ },
+ {
+  "handle": "go-drink-wine-opener",
+  "name": "Go Drinks Wine Opener",
+  "type": "Tool",
+  "variant_id": 40294780960827,
+  "price_idr": 37000,
+  "image": "https://cdn.shopify.com/s/files/1/0555/6279/7115/products/GoDrinks_WineOpener-1.png?v=1756882769",
+  "size_ml": null,
+  "abv": null
+ }
+]
