@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GrabDrinks — Cold Drinks Delivered Fast</title>
+  <meta name="description" content="GrabDrinks delivers ice-cold beer, wine, spirits, mixers and ice to your villa, hotel or party in under 45 minutes. Order online, pay on delivery.">
+  <meta property="og:title" content="GrabDrinks — Cold Drinks Delivered Fast">
+  <meta property="og:description" content="Beer, wine, spirits, mixers & ice delivered in under 45 minutes.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0f172a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LiquorStore",
+    "name": "GrabDrinks",
+    "description": "Fast alcohol and beverage delivery.",
+    "areaServed": ["Seminyak", "Canggu", "Kuta", "Legian", "Uluwatu", "Ubud", "Sanur", "Nusa Dua"],
+    "openingHours": "Mo-Su 10:00-03:00",
+    "priceRange": "Rp"
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Age gate -->
+  <div class="age-gate" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle" hidden>
+    <div class="age-card">
+      <div class="logo logo-lg">Grab<span>Drinks</span></div>
+      <h2 id="ageTitle">Are you 21 or older?</h2>
+      <p>You must be of legal drinking age to enter this site.</p>
+      <div class="age-actions">
+        <button class="btn btn-primary" id="ageYes">Yes, I'm 21+</button>
+        <button class="btn btn-ghost" id="ageNo">No</button>
+      </div>
+    </div>
+  </div>
+
+  <header class="nav" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="logo">Grab<span>Drinks</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#menu">Menu</a>
+        <a href="#how">How it works</a>
+        <a href="#areas">Delivery areas</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <button class="cart-btn" id="cartOpen" aria-label="Open cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="pill">⚡ Delivered in under 45 min</span>
+          <h1>Ice-cold drinks,<br><span class="accent">at your door.</span></h1>
+          <p class="lead">Beer, wine, spirits, mixers and ice — delivered to your villa, hotel or party. Open daily until 3 AM. Pay cash, transfer or QRIS on delivery.</p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn btn-primary btn-lg">Order now</a>
+            <a href="#" class="btn btn-ghost btn-lg js-wa">Chat on WhatsApp</a>
+          </div>
+          <ul class="hero-stats">
+            <li><strong>45 min</strong><span>avg. delivery</span></li>
+            <li><strong>10AM–3AM</strong><span>every day</span></li>
+            <li><strong>Free</strong><span>ice over Rp500k</span></li>
+          </ul>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="bubble b1">🍺</div>
+          <div class="bubble b2">🍷</div>
+          <div class="bubble b3">🥃</div>
+          <div class="bubble b4">🧊</div>
+          <div class="bubble b5">🍾</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <h2>Menu</h2>
+          <p>Prices include delivery for orders over Rp300.000.</p>
+        </div>
+        <div class="toolbar">
+          <div class="tabs" id="categoryTabs" role="tablist"></div>
+          <input type="search" id="search" class="search" placeholder="Search drinks…" aria-label="Search drinks">
+        </div>
+        <div class="grid" id="productGrid"></div>
+        <p class="empty" id="emptyState" hidden>No drinks match your search.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="how">
+      <div class="container">
+        <div class="section-head"><h2>How it works</h2></div>
+        <div class="steps">
+          <div class="step"><div class="step-num">1</div><h3>Pick your drinks</h3><p>Add beer, wine, spirits, mixers and ice to your cart.</p></div>
+          <div class="step"><div class="step-num">2</div><h3>Send your order</h3><p>Checkout sends your order straight to us on WhatsApp with your location.</p></div>
+          <div class="step"><div class="step-num">3</div><h3>We deliver cold</h3><p>A rider brings it chilled in under 45 minutes. Pay on arrival.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="areas">
+      <div class="container">
+        <div class="section-head">
+          <h2>Delivery areas</h2>
+          <p>Not on the list? Message us — we often go further.</p>
+        </div>
+        <div class="areas">
+          <div class="area"><h3>Seminyak</h3><span>30–40 min</span></div>
+          <div class="area"><h3>Canggu</h3><span>30–45 min</span></div>
+          <div class="area"><h3>Kuta &amp; Legian</h3><span>30–40 min</span></div>
+          <div class="area"><h3>Sanur</h3><span>40–55 min</span></div>
+          <div class="area"><h3>Jimbaran</h3><span>40–55 min</span></div>
+          <div class="area"><h3>Nusa Dua</h3><span>45–60 min</span></div>
+          <div class="area"><h3>Uluwatu</h3><span>50–70 min</span></div>
+          <div class="area"><h3>Ubud</h3><span>60–80 min</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="faq">
+      <div class="container narrow">
+        <div class="section-head"><h2>FAQ</h2></div>
+        <details><summary>What are your opening hours?</summary><p>Every day from 10:00 to 03:00 (WITA).</p></details>
+        <details><summary>How do I pay?</summary><p>Cash, bank transfer or QRIS on delivery. Card payments available on request.</p></details>
+        <details><summary>Is there a minimum order?</summary><p>Minimum order is Rp150.000. Delivery is free over Rp300.000, otherwise Rp25.000.</p></details>
+        <details><summary>Do you check ID?</summary><p>Yes. Our riders may ask for ID. We only deliver to customers aged 21 and over.</p></details>
+        <details><summary>Can you deliver for a party or event?</summary><p>Absolutely — message us on WhatsApp for bulk pricing, cooler boxes and ice.</p></details>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <h2>Party running dry?</h2>
+        <a href="#" class="btn btn-light btn-lg js-wa">Order on WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="logo">Grab<span>Drinks</span></div>
+        <p class="muted">Cold drinks delivered fast. Please drink responsibly. 21+ only.</p>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <p><a href="#" class="js-wa">WhatsApp</a></p>
+        <p><a href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></p>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <p class="muted">Daily 10:00 – 03:00</p>
+      </div>
+    </div>
+    <div class="container copyright muted">© <span id="year"></span> GrabDrinks. All rights reserved.</div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="drawer" id="drawer" aria-label="Shopping cart" aria-hidden="true">
+    <div class="drawer-head">
+      <h3>Your order</h3>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div class="row"><span>Subtotal</span><span id="subtotal">Rp0</span></div>
+      <div class="row"><span>Delivery</span><span id="delivery">Rp0</span></div>
+      <div class="row total"><span>Total</span><span id="total">Rp0</span></div>
+      <p class="note" id="minNote"></p>
+      <form id="checkoutForm" class="checkout">
+        <input name="name" placeholder="Your name" required autocomplete="name">
+        <input name="address" placeholder="Villa / hotel / address" required autocomplete="street-address">
+        <select name="payment" aria-label="Payment method">
+          <option>Cash on delivery</option>
+          <option>Bank transfer</option>
+          <option>QRIS</option>
+        </select>
+        <textarea name="notes" rows="2" placeholder="Notes (optional)"></textarea>
+        <button type="submit" class="btn btn-primary btn-block" id="checkoutBtn">Checkout via WhatsApp</button>
+      </form>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="products.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
