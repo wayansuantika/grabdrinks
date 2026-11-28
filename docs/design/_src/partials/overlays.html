@@ -1,0 +1,40 @@
+<!-- Blade: <x-age-gate /> — shown until confirmed, remembered 30 days. Content stays in the DOM for crawlers. -->
+<div class="age-gate fixed inset-0 z-[60] grid place-items-end bg-lava-900/70 p-0 backdrop-blur-sm sm:place-items-center sm:p-6"
+     x-data x-show="!$store.site.ageOk" x-cloak x-transition.opacity
+     x-effect="document.documentElement.classList.toggle('overflow-hidden', !$store.site.ageOk)"
+     role="dialog" aria-modal="true" aria-labelledby="age-title" aria-describedby="age-desc">
+  <div class="w-full max-w-md overflow-hidden rounded-t-photo bg-paper shadow-lift sm:rounded-photo"
+       x-init="$nextTick(() => !$store.site.ageOk && $el.querySelector('[data-autofocus]')?.focus())">
+    <div class="ph h-36 sm:h-40" style="--ph-sky:#F7C873;--ph-sky2:#DD5B2E;--ph-sea:#6B2A3A;--ph-sea2:#2A1C17" aria-hidden="true"></div>
+    <div class="px-6 pb-7 pt-6 sm:px-8" x-show="!$store.site.underage">
+      <p class="eyebrow text-sunset-600">Welcome to grabdrinks</p>
+      <h2 id="age-title" class="mt-2 text-display-sm sm:text-[1.875rem]">Are you 21 or older?</h2>
+      <p id="age-desc" class="mt-2 text-ink-soft">Our recipes and shop links are for adults of legal drinking age in Indonesia. We will remember your answer on this device for 30 days.</p>
+      <div class="mt-6 grid gap-3">
+        <button type="button" class="btn btn-primary btn-lg w-full" data-autofocus @click="$store.site.confirmAge()">Yes, I am 21 or older</button>
+        <button type="button" class="btn btn-outline btn-lg w-full" @click="$store.site.underage = true">No, I am under 21</button>
+      </div>
+      <p class="mt-4 text-xs text-ink-soft">By entering you agree to our <a href="/privacy" class="link">privacy policy</a>. Please drink responsibly.</p>
+    </div>
+    <div class="px-6 pb-8 pt-6 sm:px-8" x-show="$store.site.underage" x-cloak role="alert">
+      <h2 class="text-display-sm">Come back when you are 21.</h2>
+      <p class="mt-2 text-ink-soft">Thanks for being honest. grabdrinks is for adults only. Our responsible drinking page explains why.</p>
+      <a href="/responsible-drinking" class="btn btn-ink mt-6 w-full">Read about responsible drinking</a>
+    </div>
+  </div>
+</div>
+
+<!-- Blade: <x-cookie-consent /> — shown after the age gate; GA4 / Meta pixel load only after "Accept". Reject has equal weight. -->
+<div class="cookie-banner fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:max-w-md"
+     x-data x-show="$store.site.ageOk && $store.site.consent === null" x-cloak
+     x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-y-6 opacity-0"
+     role="region" aria-label="Cookie consent">
+  <div class="rounded-card border border-line bg-paper p-5 shadow-lift">
+    <p class="font-display text-lg font-semibold">A quick word on cookies</p>
+    <p class="mt-1.5 text-sm text-ink-soft">We use analytics cookies to see which recipes you like. They only switch on if you say yes. <a href="/privacy#cookies" class="link">Cookie settings</a></p>
+    <div class="mt-4 grid grid-cols-2 gap-3">
+      <button type="button" class="btn btn-outline" @click="$store.site.setConsent('denied')">Reject</button>
+      <button type="button" class="btn btn-ink" @click="$store.site.setConsent('granted')">Accept</button>
+    </div>
+  </div>
+</div>
