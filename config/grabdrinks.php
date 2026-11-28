@@ -25,6 +25,8 @@ return [
 
     'ga4_id' => env('GA4_MEASUREMENT_ID'),
     'klaviyo_company_id' => env('KLAVIYO_COMPANY_ID'),
+    'klaviyo_list_id' => env('KLAVIYO_LIST_ID'),
+    'instagram_url' => env('GD_INSTAGRAM_URL'),
 
     'page_cache' => ['enabled' => env('GD_PAGE_CACHE', true), 'ttl' => 21600],
 

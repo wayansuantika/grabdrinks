@@ -2,8 +2,160 @@
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 @source '../../storage/framework/views/*.php';
+@source '../views';
+@source '../js';
 
 @theme {
-    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
-        'Segoe UI Symbol', 'Noto Color Emoji';
+  /* Typography */
+  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display-xl: clamp(2.75rem, 1.9rem + 4.2vw, 5.25rem);
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.025em;
+  --text-display-lg: clamp(2.375rem, 1.8rem + 2.6vw, 4rem);
+  --text-display-lg--line-height: 1.04;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-md: clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem);
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.015em;
+  --text-display-sm: 1.5rem;
+  --text-display-sm--line-height: 1.2;
+  --text-display-sm--letter-spacing: -0.01em;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.25;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.14em;
+
+  /* Colour: neutrals */
+  --color-paper: #FBF6EE;
+  --color-sand-50: #FDFAF5;
+  --color-sand-100: #F5EBDD;
+  --color-sand-200: #EADBC4;
+  --color-sand-300: #D9C4A5;
+  --color-line: #E2D3BE;
+  --color-ink: #1E1612;
+  --color-ink-soft: #5E4D44;
+  --color-lava-800: #3A2820;
+  --color-lava-900: #2A1C17;
+  --color-on-dark-soft: #C9B8AA;
+
+  /* Colour: brand */
+  --color-sunset-50: #FCEDE4;
+  --color-sunset-500: #DD5B2E;
+  --color-sunset-600: #B8431F;
+  --color-sunset-700: #9A3415;
+  --color-mango-300: #F7C873;
+  --color-mango-400: #F2A93B;
+  --color-hibiscus-400: #E35D7E;
+  --color-hibiscus-600: #B42A55;
+  --color-lagoon-100: #DCEDEA;
+  --color-lagoon-500: #2A8A86;
+  --color-lagoon-700: #0E4F55;
+  --color-lagoon-900: #0A3236;
+
+  /* Colour: status */
+  --color-success-700: #2F6B3A;
+  --color-success-100: #E1EEDD;
+  --color-warning-700: #8A5A00;
+  --color-warning-100: #F8EACB;
+  --color-focus: #0E4F55;
+
+  /* Layout */
+  --container-page: 76rem;
+  --container-prose: 42rem;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-card: 1.25rem;
+  --radius-photo: 1.5rem;
+  --radius-chip: 999px;
+
+  /* Shadows (warm, never grey) */
+  --shadow-card: 0 1px 2px rgb(42 28 23 / 0.06), 0 8px 24px -12px rgb(42 28 23 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(42 28 23 / 0.06), 0 18px 40px -16px rgb(42 28 23 / 0.30);
+  --shadow-bar: 0 -10px 30px -12px rgb(42 28 23 / 0.35);
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-optical-sizing: auto; font-weight: 500; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .on-dark :focus-visible { outline-color: var(--color-mango-400); }
+  [x-cloak] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .eyebrow { font-size: var(--text-eyebrow); line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+  .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 70; background: var(--color-ink); color: var(--color-paper); padding: .75rem 1rem; border-radius: var(--radius-sm); }
+  .skip-link:focus { top: .75rem; }
+
+  /* Buttons: every interactive control is at least 44px tall */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .625rem 1.25rem; border-radius: var(--radius-chip); font-weight: 700; font-size: .9375rem; line-height: 1.2; transition: background-color .15s, color .15s, border-color .15s, transform .15s var(--ease-soft); }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--color-sunset-600); color: #fff; }
+  .btn-primary:hover { background: var(--color-sunset-700); }
+  .btn-ink { background: var(--color-ink); color: var(--color-paper); }
+  .btn-ink:hover { background: var(--color-lava-800); }
+  .btn-outline { border: 1.5px solid var(--color-ink); color: var(--color-ink); background: transparent; }
+  .btn-outline:hover { background: var(--color-ink); color: var(--color-paper); }
+  .btn-lg { min-height: 56px; padding: .875rem 1.5rem; font-size: 1.0625rem; }
+  .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-chip); }
+  .icon-btn:hover { background: var(--color-sand-100); }
+
+  /* Buy chip: the money component */
+  .buy-chip { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; padding: .25rem .3rem .25rem .75rem; border-radius: var(--radius-chip); background: var(--color-sunset-600); color: #fff; font-weight: 700; font-size: .875rem; white-space: nowrap; transition: background-color .15s, transform .15s var(--ease-soft), box-shadow .15s; box-shadow: 0 1px 0 rgb(0 0 0 / .08); }
+  .buy-chip:hover { background: var(--color-sunset-700); box-shadow: var(--shadow-card); }
+  .buy-chip:active { transform: scale(.97); }
+  .buy-chip__price { background: rgb(255 255 255 / .18); border-radius: var(--radius-chip); padding: .3rem .55rem; font-variant-numeric: tabular-nums; }
+  .buy-chip.is-opened { background: var(--color-success-700); }
+  .buy-chip--quiet { background: transparent; color: var(--color-sunset-700); border: 1.5px solid currentColor; padding: .25rem 1rem; }
+  .buy-chip--quiet:hover { background: var(--color-sunset-50); box-shadow: none; }
+
+  .tag { display: inline-flex; align-items: center; gap: .3rem; border-radius: var(--radius-chip); padding: .25rem .625rem; font-size: .75rem; font-weight: 700; }
+  .filter-chip { display: inline-flex; align-items: center; gap: .375rem; min-height: 44px; padding: .5rem 1rem; border-radius: var(--radius-chip); border: 1.5px solid var(--color-line); background: var(--color-sand-50); font-weight: 600; font-size: .875rem; white-space: nowrap; }
+  .filter-chip:hover { border-color: var(--color-ink-soft); }
+  .filter-chip[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+
+  /* Photo slot + placeholder. The real <img class="ph-img"> sits on top and covers everything. */
+  .ph { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(180deg, var(--ph-sky, #F7C873) 0%, var(--ph-sky2, #DD5B2E) 64%); }
+  .ph::before { content: ""; position: absolute; left: 50%; top: 64%; width: 52%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, var(--ph-sun, #FFF1DA) 0 55%, transparent 72%); opacity: .9; }
+  .ph::after { content: ""; position: absolute; inset: 64% 0 0 0; background: repeating-linear-gradient(180deg, transparent 0 9px, rgb(255 255 255 / .06) 9px 10px), linear-gradient(180deg, var(--ph-sea, #3A2820), var(--ph-sea2, #2A1C17)); z-index: 1; }
+  .ph-glass { position: absolute; z-index: 2; left: var(--glass-x, 50%); bottom: var(--glass-y, 9%); width: var(--glass-w, 42%); height: auto; translate: -50% 0; filter: drop-shadow(0 10px 14px rgb(0 0 0 / .25)); }
+  .ph-img { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; object-fit: cover; }
+
+  .card-link::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; }
+  .scroll-x { scrollbar-width: none; } .scroll-x::-webkit-scrollbar { display: none; }
+
+  .prose-gd p + p { margin-top: 1rem; }
+  .prose-gd a, .link { color: var(--color-sunset-700); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .prose-gd a:hover, .link:hover { text-decoration-thickness: 2px; }
+
+  .faq summary { list-style: none; cursor: pointer; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq[open] .faq-icon { rotate: 45deg; }
+}
+
+/* Age gate and cookie consent: visibility is driven by classes the inline head script sets
+   from cookies, so pages stay fully cacheable and work before Alpine loads.
+   Unlayered on purpose so these win over Tailwind display utilities. */
+.age-gate, .cookie-banner { display: none; }
+.age-pending .age-gate { display: grid; }
+.age-pending body { overflow: hidden; }
+.consent-pending:not(.age-pending) .cookie-banner { display: block; }
+.age-gate .is-underage { display: none; }
+.age-gate.underage .is-adult { display: none; }
+.age-gate.underage .is-underage { display: block; }
+@layer components {
+  .pagination-gd a, .pagination-gd span { display: inline-grid; place-items: center; min-width: 44px; min-height: 44px; border-radius: var(--radius-chip); font-weight: 700; }
+  @media print { .site-header, .site-footer, .sticky-buy-bar, .newsletter, .cookie-banner, .age-gate, .buy-all, .buy-chip, .related { display: none !important; } }
 }

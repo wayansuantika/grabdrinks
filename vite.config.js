@@ -9,8 +9,12 @@ export default defineConfig({
             input: ['resources/css/app.css', 'resources/js/app.js'],
             refresh: true,
             fonts: [
-                google('Instrument Sans', {
-                    weights: [400, 500, 600],
+                google('Fraunces', {
+                    weights: [400, 500, 600, 700],
+                    styles: ['normal', 'italic'],
+                }),
+                google('Manrope', {
+                    weights: [400, 500, 600, 700],
                 }),
             ],
         }),
