@@ -1,0 +1,209 @@
+<!-- @title: What Can I Make With Gordon's London Dry Gin? 32 Cocktails + Bali Prices | GrabDrinks -->
+<!-- @description: 32 cocktails you can make with Gordon's London Dry Gin, and where to buy it in Bali today, ranked by price from Rp 279.000. -->
+<!-- @nav: ingredients -->
+<body class="min-h-screen">
+[[include:sprite]]
+[[include:header]]
+
+<main id="main" x-data="{ size: '750' }">
+  <!-- PRODUCT BLOCK -->
+  <header class="product-hero mx-auto max-w-page px-4 pt-3 md:px-6 md:pt-6">
+    <nav aria-label="Breadcrumb" class="breadcrumbs">
+      <ol class="flex flex-wrap items-center text-sm text-ink-soft">
+        <li><a href="/" class="inline-flex min-h-11 items-center hover:text-ink hover:underline">Home</a></li>
+        <li class="flex items-center"><svg class="mx-1 size-4 text-sand-300" aria-hidden="true"><use href="#i-chevron-right"/></svg><a href="/ingredients" class="inline-flex min-h-11 items-center hover:text-ink hover:underline">Ingredients</a></li>
+        <li class="flex items-center"><svg class="mx-1 size-4 text-sand-300" aria-hidden="true"><use href="#i-chevron-right"/></svg><a href="/ingredients/london-dry-gin" class="inline-flex min-h-11 items-center hover:text-ink hover:underline">London dry gin</a></li>
+        <li class="flex items-center"><svg class="mx-1 size-4 text-sand-300" aria-hidden="true"><use href="#i-chevron-right"/></svg><span aria-current="page" class="font-semibold text-ink">Gordon&rsquo;s</span></li>
+      </ol>
+    </nav>
+
+    <div class="mt-3 grid gap-8 md:grid-cols-12 md:items-center md:gap-12">
+      <!-- Blade: <x-product-image :product="$product" /> fixed 4:5 slot, transparent PNG/WebP bottle shot sits on the tinted panel -->
+      <div class="relative md:col-span-5">
+        <div class="relative grid aspect-[5/4] place-items-end overflow-hidden rounded-photo bg-gradient-to-b from-lagoon-100 to-[#BFDCD7] md:aspect-[4/5]" style="--liquid:#CBE6E1;--garnish:#0E4F55">
+          <div class="absolute left-1/2 top-[18%] aspect-square w-[62%] -translate-x-1/2 rounded-full bg-white/50" aria-hidden="true"></div>
+          <svg class="relative mx-auto h-[82%] w-auto translate-y-[4%] drop-shadow-xl" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-bottle"/></svg>
+          <!-- <img src="/media/products/gordons-750-800.webp" width="800" height="1000" alt="Gordon's London Dry Gin 750 ml bottle" class="absolute inset-0 size-full object-contain p-6" fetchpriority="high"> -->
+        </div>
+        <span class="tag absolute left-4 top-4 bg-paper text-ink">37.5% ABV</span>
+      </div>
+
+      <div class="md:col-span-7">
+        <p class="eyebrow text-sunset-700">London dry gin &middot; Gordon&rsquo;s</p>
+        <h1 class="mt-3 text-display-lg">What can I make with Gordon&rsquo;s London Dry Gin?</h1>
+        <p class="mt-4 text-body-lg text-ink-soft"><strong class="font-semibold text-ink">32 cocktails</strong>, from a Negroni to a Tom Collins. Gordon&rsquo;s is a juniper-forward London dry, and today the cheapest 750 ml bottle in Bali is <strong class="font-semibold text-ink">Rp 279.000 at Island Cellar</strong>.</p>
+
+        <dl class="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-card border border-line bg-line sm:grid-cols-4">
+          <div class="bg-sand-50 px-4 py-3"><dt class="text-xs font-bold uppercase tracking-wider text-ink-soft">Style</dt><dd class="mt-0.5 font-semibold">London dry</dd></div>
+          <div class="bg-sand-50 px-4 py-3"><dt class="text-xs font-bold uppercase tracking-wider text-ink-soft">Strength</dt><dd class="mt-0.5 font-semibold">37.5% ABV</dd></div>
+          <div class="bg-sand-50 px-4 py-3"><dt class="text-xs font-bold uppercase tracking-wider text-ink-soft">Origin</dt><dd class="mt-0.5 font-semibold">Scotland, UK</dd></div>
+          <div class="bg-sand-50 px-4 py-3"><dt class="text-xs font-bold uppercase tracking-wider text-ink-soft">Tastes of</dt><dd class="mt-0.5 font-semibold">Juniper, citrus</dd></div>
+        </dl>
+
+        <div class="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+          <div class="inline-flex rounded-chip border border-line bg-sand-50 p-1 text-sm font-bold" role="group" aria-label="Bottle size">
+            <button type="button" class="min-h-11 rounded-chip px-5" :class="size === '750' ? 'bg-ink text-paper' : 'text-ink-soft'" :aria-pressed="size === '750'" @click="size = '750'">750 ml</button>
+            <button type="button" class="min-h-11 rounded-chip px-5" :class="size === '1000' ? 'bg-ink text-paper' : 'text-ink-soft'" :aria-pressed="size === '1000'" @click="size = '1000'">1 litre</button>
+          </div>
+          <div x-show="size === '750'">[[chip:gordons-750-islandcellar|gordons-london-dry-gin|product_card|Rp 279k|Gordon's London Dry Gin 750 ml at Island Cellar, best price Rp 279.000]]</div>
+          <div x-show="size === '1000'" x-cloak>[[chip:gordons-1000-godrinks|gordons-london-dry-gin|product_card|Rp 365k|Gordon's London Dry Gin 1 litre at Go Drinks, best price Rp 365.000]]</div>
+          <a href="#where-to-buy" class="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-sunset-700 hover:underline">Compare all stores <svg class="size-4 rotate-90" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- WHERE TO BUY: offers ranked by price, out of stock last and never clickable -->
+  <section id="where-to-buy" class="mx-auto mt-14 max-w-page px-4 md:mt-20 md:px-6" aria-labelledby="wtb-title">
+    <div class="flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p class="eyebrow text-sunset-700">Where to buy in Bali</p>
+        <h2 id="wtb-title" class="mt-2 text-display-md">Gordon&rsquo;s prices, <em class="font-normal">cheapest first</em></h2>
+      </div>
+      <p class="text-sm text-ink-soft">Checked today, 09:00 WITA</p>
+    </div>
+    <p class="affiliate-note mt-4 flex items-start gap-2 text-xs text-ink-soft"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-info"/></svg><span>We may earn from links on this page. Ranking is by price only. <a href="/disclosure" class="link">How it works</a></span></p>
+
+    <!-- Blade: <x-offer-table :offers="$offers" r="gordons-london-dry-gin" p="price_table" /> -->
+    <div class="offer-table mt-4 overflow-hidden rounded-card border border-line bg-sand-50">
+      <table class="w-full text-left max-md:block">
+        <caption class="sr-only" x-text="`Gordon's London Dry Gin ${size === '750' ? '750 ml' : '1 litre'} prices in Bali, cheapest first`">Gordon's London Dry Gin 750 ml prices in Bali, cheapest first</caption>
+        <thead class="border-b border-line bg-sand-100 text-xs font-bold uppercase tracking-wider text-ink-soft max-md:sr-only">
+          <tr><th scope="col" class="w-14 py-3 pl-5">#</th><th scope="col" class="py-3">Store</th><th scope="col" class="py-3">Delivery</th><th scope="col" class="py-3">Stock</th><th scope="col" class="py-3 text-right">Price</th><th scope="col" class="py-3 pr-5"><span class="sr-only">Buy</span></th></tr>
+        </thead>
+        <!-- 750 ml -->
+        <tbody class="divide-y divide-line max-md:block" x-show="size === '750'">
+          <tr class="bg-white max-md:grid max-md:grid-cols-[2rem_1fr_auto] max-md:gap-x-3 max-md:gap-y-1 max-md:p-4">
+            <td class="py-4 pl-5 align-middle max-md:row-span-3 max-md:p-0"><span class="grid size-8 place-items-center rounded-full bg-sunset-600 font-display font-semibold text-white">1</span></td>
+            <th scope="row" class="py-4 font-semibold max-md:p-0">Island Cellar <span class="tag ml-1 bg-success-100 align-middle text-success-700">Best price</span></th>
+            <td class="py-4 text-sm text-ink-soft max-md:col-start-2 max-md:row-start-2 max-md:p-0"><span class="inline-flex items-start gap-1.5"><svg class="mt-0.5 size-4 shrink-0" aria-hidden="true"><use href="#i-truck"/></svg>Same day, Canggu to Uluwatu</span></td>
+            <td class="py-4 text-sm max-md:col-start-2 max-md:row-start-3 max-md:p-0"><span class="inline-flex items-center gap-1.5 font-semibold text-success-700"><svg class="size-4" aria-hidden="true"><use href="#i-check"/></svg>In stock</span></td>
+            <td class="py-4 text-right font-display text-xl font-semibold tabular-nums max-md:col-start-3 max-md:row-start-1 max-md:p-0">Rp 279.000</td>
+            <td class="py-4 pr-5 text-right max-md:col-span-2 max-md:col-start-2 max-md:mt-2 max-md:p-0 max-md:text-left">[[chip:gordons-750-islandcellar|gordons-london-dry-gin|price_table|Island Cellar|Gordon's London Dry Gin 750 ml, Rp 279.000]]</td>
+          </tr>
+          <tr class="max-md:grid max-md:grid-cols-[2rem_1fr_auto] max-md:gap-x-3 max-md:gap-y-1 max-md:p-4">
+            <td class="py-4 pl-5 max-md:row-span-3 max-md:p-0"><span class="grid size-8 place-items-center rounded-full border border-line bg-paper font-display font-semibold">2</span></td>
+            <th scope="row" class="py-4 font-semibold max-md:p-0">Go Drinks <span class="tag ml-1 bg-sand-200 align-middle text-ink-soft">Partner store</span></th>
+            <td class="py-4 text-sm text-ink-soft max-md:col-start-2 max-md:row-start-2 max-md:p-0"><span class="inline-flex items-start gap-1.5"><svg class="mt-0.5 size-4 shrink-0" aria-hidden="true"><use href="#i-truck"/></svg>Under 60 min, Seminyak and Canggu</span></td>
+            <td class="py-4 text-sm max-md:col-start-2 max-md:row-start-3 max-md:p-0"><span class="inline-flex items-center gap-1.5 font-semibold text-success-700"><svg class="size-4" aria-hidden="true"><use href="#i-check"/></svg>In stock</span></td>
+            <td class="py-4 text-right font-display text-xl font-semibold tabular-nums max-md:col-start-3 max-md:row-start-1 max-md:p-0">Rp 289.000</td>
+            <td class="py-4 pr-5 text-right max-md:col-span-2 max-md:col-start-2 max-md:mt-2 max-md:p-0 max-md:text-left">[[chip:gordons-750-godrinks|gordons-london-dry-gin|price_table|Go Drinks|Gordon's London Dry Gin 750 ml, Rp 289.000|quiet]]</td>
+          </tr>
+          <tr class="max-md:grid max-md:grid-cols-[2rem_1fr_auto] max-md:gap-x-3 max-md:gap-y-1 max-md:p-4">
+            <td class="py-4 pl-5 max-md:row-span-3 max-md:p-0"><span class="grid size-8 place-items-center rounded-full border border-line bg-paper font-display font-semibold">3</span></td>
+            <th scope="row" class="py-4 font-semibold max-md:p-0">Bottle Bay</th>
+            <td class="py-4 text-sm text-ink-soft max-md:col-start-2 max-md:row-start-2 max-md:p-0"><span class="inline-flex items-start gap-1.5"><svg class="mt-0.5 size-4 shrink-0" aria-hidden="true"><use href="#i-truck"/></svg>Next day, all Bali</span></td>
+            <td class="py-4 text-sm max-md:col-start-2 max-md:row-start-3 max-md:p-0"><span class="inline-flex items-center gap-1.5 font-semibold text-warning-700"><svg class="size-4" aria-hidden="true"><use href="#i-info"/></svg>Low stock</span></td>
+            <td class="py-4 text-right font-display text-xl font-semibold tabular-nums max-md:col-start-3 max-md:row-start-1 max-md:p-0">Rp 305.000</td>
+            <td class="py-4 pr-5 text-right max-md:col-span-2 max-md:col-start-2 max-md:mt-2 max-md:p-0 max-md:text-left">[[chip:gordons-750-bottlebay|gordons-london-dry-gin|price_table|Bottle Bay|Gordon's London Dry Gin 750 ml, Rp 305.000|quiet]]</td>
+          </tr>
+          <tr class="text-ink-soft max-md:grid max-md:grid-cols-[2rem_1fr_auto] max-md:gap-x-3 max-md:gap-y-1 max-md:p-4">
+            <td class="py-4 pl-5 max-md:row-span-2 max-md:p-0"><span class="grid size-8 place-items-center rounded-full border border-dashed border-sand-300 text-sm">&ndash;</span></td>
+            <th scope="row" class="py-4 font-semibold max-md:p-0">Seminyak Cellar</th>
+            <td class="py-4 text-sm max-md:col-start-2 max-md:row-start-2 max-md:p-0">Same day, Seminyak</td>
+            <td class="py-4 text-sm max-md:hidden">Out of stock</td>
+            <td class="py-4 text-right text-sm max-md:col-start-3 max-md:row-start-1 max-md:p-0"><span class="md:hidden">Out of stock</span><span class="max-md:hidden" aria-hidden="true">&ndash;</span><span class="sr-only max-md:hidden">No price, out of stock</span></td>
+            <td class="py-4 pr-5 max-md:hidden"></td>
+          </tr>
+        </tbody>
+        <!-- 1 litre -->
+        <tbody class="divide-y divide-line max-md:block" x-show="size === '1000'" x-cloak>
+          <tr class="bg-white max-md:grid max-md:grid-cols-[2rem_1fr_auto] max-md:gap-x-3 max-md:gap-y-1 max-md:p-4">
+            <td class="py-4 pl-5 max-md:row-span-3 max-md:p-0"><span class="grid size-8 place-items-center rounded-full bg-sunset-600 font-display font-semibold text-white">1</span></td>
+            <th scope="row" class="py-4 font-semibold max-md:p-0">Go Drinks <span class="tag ml-1 bg-success-100 align-middle text-success-700">Best price</span></th>
+            <td class="py-4 text-sm text-ink-soft max-md:col-start-2 max-md:row-start-2 max-md:p-0">Under 60 min, Seminyak and Canggu</td>
+            <td class="py-4 text-sm font-semibold text-success-700 max-md:col-start-2 max-md:row-start-3 max-md:p-0">In stock</td>
+            <td class="py-4 text-right font-display text-xl font-semibold tabular-nums max-md:col-start-3 max-md:row-start-1 max-md:p-0">Rp 365.000</td>
+            <td class="py-4 pr-5 text-right max-md:col-span-2 max-md:col-start-2 max-md:mt-2 max-md:p-0 max-md:text-left">[[chip:gordons-1000-godrinks|gordons-london-dry-gin|price_table|Go Drinks|Gordon's London Dry Gin 1 litre, Rp 365.000]]</td>
+          </tr>
+          <tr class="max-md:grid max-md:grid-cols-[2rem_1fr_auto] max-md:gap-x-3 max-md:gap-y-1 max-md:p-4">
+            <td class="py-4 pl-5 max-md:row-span-3 max-md:p-0"><span class="grid size-8 place-items-center rounded-full border border-line bg-paper font-display font-semibold">2</span></td>
+            <th scope="row" class="py-4 font-semibold max-md:p-0">Island Cellar</th>
+            <td class="py-4 text-sm text-ink-soft max-md:col-start-2 max-md:row-start-2 max-md:p-0">Same day, Canggu to Uluwatu</td>
+            <td class="py-4 text-sm font-semibold text-success-700 max-md:col-start-2 max-md:row-start-3 max-md:p-0">In stock</td>
+            <td class="py-4 text-right font-display text-xl font-semibold tabular-nums max-md:col-start-3 max-md:row-start-1 max-md:p-0">Rp 372.000</td>
+            <td class="py-4 pr-5 text-right max-md:col-span-2 max-md:col-start-2 max-md:mt-2 max-md:p-0 max-md:text-left">[[chip:gordons-1000-islandcellar|gordons-london-dry-gin|price_table|Island Cellar|Gordon's London Dry Gin 1 litre, Rp 372.000|quiet]]</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="mt-3 text-xs text-ink-soft">Prices include tax and are set by each store. Out-of-stock offers are never linked; if a store sells out after you click, we send you to the next cheapest.</p>
+  </section>
+
+  <!-- RECIPES USING IT -->
+  <section class="mx-auto mt-16 max-w-page px-4 md:mt-24 md:px-6" aria-labelledby="make-title">
+    <div class="flex items-end justify-between gap-4 border-b border-line pb-4">
+      <div><p class="eyebrow text-sunset-700">Made with Gordon&rsquo;s</p><h2 id="make-title" class="mt-2 text-display-md">32 cocktails you can make</h2></div>
+      <a href="/search?ingredient=gordons-london-dry-gin" class="hidden min-h-11 shrink-0 items-center gap-1.5 font-semibold text-sunset-700 hover:underline md:inline-flex">See all 32 <svg class="size-5" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-6">
+      [[card:negroni]]
+      [[card:gin-and-tonic]]
+      [[card:tom-collins]]
+      [[card:gimlet]]
+      [[card:bramble]]
+      [[card:french-75]]
+    </div>
+    <a href="/search?ingredient=gordons-london-dry-gin" class="btn btn-outline mt-10 w-full md:hidden">See all 32 recipes</a>
+  </section>
+
+  <!-- PAIRS WITH + SWAPS -->
+  <section class="mx-auto mt-16 grid max-w-page gap-8 px-4 md:mt-24 md:px-6 lg:grid-cols-12" aria-label="Related bottles">
+    <div class="lg:col-span-8">
+      <h2 class="text-display-sm md:text-[2rem]">Goes well with</h2>
+      <p class="mt-1 text-ink-soft">The other bottles in the drinks above.</p>
+      <ul class="mt-5 grid gap-3 sm:grid-cols-3" role="list">
+        <!-- Blade: <x-product-card :product="$p" r="gordons-london-dry-gin" p="product_card" /> -->
+        <li class="flex flex-col rounded-card border border-line bg-sand-50 p-4">
+          <div class="flex items-center gap-3"><span class="grid size-14 shrink-0 place-items-center rounded-sm bg-sunset-50" style="--liquid:#B3261E;--garnish:#2A1C17"><svg class="h-12 w-auto" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-bottle"/></svg></span><p><a href="/ingredients/campari" class="font-semibold hover:underline">Campari</a><span class="block text-sm text-ink-soft">750 ml &middot; 14 recipes</span></p></div>
+          <div class="mt-4">[[chip:campari-750-islandcellar|gordons-london-dry-gin|product_card|Rp 449k|Campari 750 ml at Island Cellar, Rp 449.000]]</div>
+        </li>
+        <li class="flex flex-col rounded-card border border-line bg-sand-50 p-4">
+          <div class="flex items-center gap-3"><span class="grid size-14 shrink-0 place-items-center rounded-sm bg-lagoon-100" style="--liquid:#EAF6F2;--garnish:#C8A13A"><svg class="h-12 w-auto" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-bottle"/></svg></span><p><a href="/ingredients/schweppes-tonic" class="font-semibold hover:underline">Schweppes Tonic</a><span class="block text-sm text-ink-soft">6 x 330 ml &middot; 9 recipes</span></p></div>
+          <div class="mt-4">[[chip:schweppes-tonic-6-godrinks|gordons-london-dry-gin|product_card|Rp 54k|Schweppes Tonic 6-pack at Go Drinks, Rp 54.000]]</div>
+        </li>
+        <li class="flex flex-col rounded-card border border-line bg-sand-50 p-4">
+          <div class="flex items-center gap-3"><span class="grid size-14 shrink-0 place-items-center rounded-sm bg-sand-200" style="--liquid:#7A2A1C;--garnish:#C8A13A"><svg class="h-12 w-auto" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-bottle"/></svg></span><p><a href="/ingredients/martini-rosso" class="font-semibold hover:underline">Martini Rosso</a><span class="block text-sm text-ink-soft">750 ml &middot; 11 recipes</span></p></div>
+          <div class="mt-4">[[chip:martini-rosso-750-bottlebay|gordons-london-dry-gin|product_card|Rp 239k|Martini Rosso 750 ml at Bottle Bay, Rp 239.000]]</div>
+        </li>
+      </ul>
+    </div>
+    <div class="lg:col-span-4">
+      <h2 class="text-display-sm md:text-[2rem]">Swap it for</h2>
+      <p class="mt-1 text-ink-soft">Any London dry works in these recipes.</p>
+      <ul class="mt-5 divide-y divide-line border-y border-line" role="list">
+        <li><a href="/ingredients/tanqueray-london-dry-gin" class="flex min-h-14 items-center justify-between gap-3 py-2 hover:text-sunset-700"><span><span class="font-semibold">Tanqueray London Dry</span><span class="block text-sm text-ink-soft">Bolder juniper &middot; from Rp 389k</span></span><svg class="size-5 text-ink-soft" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a href="/ingredients/bombay-sapphire" class="flex min-h-14 items-center justify-between gap-3 py-2 hover:text-sunset-700"><span><span class="font-semibold">Bombay Sapphire</span><span class="block text-sm text-ink-soft">Lighter, more floral &middot; from Rp 409k</span></span><svg class="size-5 text-ink-soft" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a href="/ingredients/beefeater-london-dry-gin" class="flex min-h-14 items-center justify-between gap-3 py-2 hover:text-sunset-700"><span><span class="font-semibold">Beefeater London Dry</span><span class="block text-sm text-ink-soft">Citrus-forward &middot; from Rp 335k</span></span><svg class="size-5 text-ink-soft" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq-section mx-auto mt-16 max-w-page px-4 md:mt-24 md:px-6" aria-labelledby="faq-title">
+    <div class="grid gap-6 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4"><p class="eyebrow text-sunset-700">Questions</p><h2 id="faq-title" class="mt-2 text-display-md">About Gordon&rsquo;s gin</h2></div>
+      <div class="divide-y divide-line border-y border-line lg:col-span-8">
+        <details class="faq group py-1">
+          <summary class="flex min-h-14 items-center justify-between gap-4 py-3 font-display text-xl font-medium">How much is Gordon&rsquo;s gin in Bali?<span class="faq-icon grid size-9 shrink-0 place-items-center rounded-full border border-line transition"><svg class="size-4" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="prose-gd pb-5 pr-12 text-ink-soft"><p>Between Rp 279.000 and Rp 305.000 for a 750 ml bottle at licensed Bali stores today. We check every price daily; the table above is always current.</p></div>
+        </details>
+        <details class="faq group py-1">
+          <summary class="flex min-h-14 items-center justify-between gap-4 py-3 font-display text-xl font-medium">Is Gordon&rsquo;s good for a Negroni?<span class="faq-icon grid size-9 shrink-0 place-items-center rounded-full border border-line transition"><svg class="size-4" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="prose-gd pb-5 pr-12 text-ink-soft"><p>Yes. Its strong juniper stands up to Campari, and at 37.5% it makes a slightly softer Negroni than higher-proof gins. See our <a href="/recipes/negroni">Negroni recipe</a>.</p></div>
+        </details>
+        <details class="faq group py-1">
+          <summary class="flex min-h-14 items-center justify-between gap-4 py-3 font-display text-xl font-medium">How long does an opened bottle last?<span class="faq-icon grid size-9 shrink-0 place-items-center rounded-full border border-line transition"><svg class="size-4" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="prose-gd pb-5 pr-12 text-ink-soft"><p>Years, if the cap is tight and it is kept out of the sun. Unlike vermouth, gin does not need the fridge, though a cold bottle makes a better G&amp;T.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="mt-16 md:mt-24">[[include:newsletter]]</div>
+</main>
+
+[[include:footer]]
+[[include:overlays]]
+</body>
+</html>

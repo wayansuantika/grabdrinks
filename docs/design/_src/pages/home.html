@@ -1,0 +1,185 @@
+<!-- @title: grabdrinks – Cocktail and Mocktail Recipes for Bali, With Every Bottle a Tap Away -->
+<!-- @description: Tested cocktail and mocktail recipes for Bali evenings. Every ingredient links to a licensed Bali store, so you can mix tonight. -->
+<body class="min-h-screen">
+[[include:sprite]]
+[[include:header]]
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero relative overflow-hidden" aria-labelledby="hero-title">
+    <div class="pointer-events-none absolute inset-x-0 top-0 h-[70%] bg-gradient-to-b from-sand-100 to-paper" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-page gap-8 px-4 pb-12 pt-8 md:grid-cols-12 md:items-center md:gap-10 md:px-6 md:pb-20 md:pt-14">
+      <div class="md:col-span-6 lg:col-span-6">
+        <p class="eyebrow flex items-center gap-2 text-sunset-700"><svg class="size-4" aria-hidden="true"><use href="#i-sun"/></svg>Recipes for Bali evenings</p>
+        <h1 id="hero-title" class="mt-4 text-display-xl">Mix something <em class="font-normal text-sunset-600">golden</em> tonight.</h1>
+        <p class="mt-5 max-w-lg text-body-lg text-ink-soft">240 tested cocktail and mocktail recipes, and every bottle is one tap from a licensed Bali store. Read it in two minutes, have it delivered before sunset.</p>
+
+        <form action="/search" method="get" role="search" class="mt-7 max-w-lg">
+          <label for="hero-q" class="mb-2 block text-sm font-semibold">What do you have in the villa fridge?</label>
+          <div class="flex items-center gap-2 rounded-chip border border-line bg-white p-1.5 shadow-card focus-within:border-ink">
+            <svg class="ml-3 size-5 shrink-0 text-ink-soft" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="hero-q" name="q" type="search" placeholder="Gin, arak, lime, passionfruit..." class="h-11 min-w-0 flex-1 bg-transparent text-base placeholder:text-ink-soft focus:outline-none">
+            <button type="submit" class="btn btn-primary shrink-0">Find drinks</button>
+          </div>
+        </form>
+        <ul class="mt-4 flex flex-wrap gap-2" aria-label="Popular searches">
+          <li><a href="/cocktails/arak" class="filter-chip">Arak</a></li>
+          <li><a href="/ingredients/passionfruit" class="filter-chip">Passionfruit</a></li>
+          <li><a href="/ingredients/coconut-water" class="filter-chip">Coconut</a></li>
+          <li><a href="/search?time=5" class="filter-chip">Under 5 minutes</a></li>
+          <li><a href="/mocktails" class="filter-chip"><svg class="size-4 text-lagoon-700" aria-hidden="true"><use href="#i-leaf"/></svg>Mocktails</a></li>
+        </ul>
+      </div>
+
+      <!-- Cover recipe -->
+      <article class="cover relative [--glass-x:72%] [--glass-y:34%] [--glass-w:30%] md:[--glass-y:30%] md:[--glass-w:36%] md:col-span-6 lg:col-span-5 lg:col-start-8">
+        <div class="relative overflow-hidden rounded-photo shadow-lift">
+          [[ph:arak-sunset-spritz|aspect-[4/3] md:aspect-[4/5]|eager]]
+          <div class="absolute inset-x-0 bottom-0 z-[4] bg-gradient-to-t from-lava-900/85 via-lava-900/40 to-transparent p-5 pt-16 text-paper md:p-7 md:pt-24">
+            <p class="eyebrow text-mango-300">Cover recipe &middot; No. 01</p>
+            <h2 class="mt-2 text-display-sm text-white md:text-[2.25rem] md:leading-tight"><a href="/recipes/arak-sunset-spritz" class="card-link">Arak Sunset Spritz</a></h2>
+            <p class="mt-1.5 max-w-sm text-sm text-paper/90">Licensed Bali arak, fresh passionfruit and soda. The drink we make when the sky turns orange.</p>
+          </div>
+        </div>
+        <div class="absolute -top-4 right-4 z-[5] grid size-20 rotate-6 place-items-center rounded-full bg-mango-400 text-center font-display text-sm font-semibold leading-tight text-ink shadow-card md:-right-4 md:size-24 md:text-base">4 min<br>Easy</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- FEATURED -->
+  <section class="mx-auto max-w-page px-4 py-10 md:px-6 md:py-16" aria-labelledby="featured-title">
+    <div class="flex items-end justify-between gap-4 border-b border-line pb-4">
+      <div>
+        <p class="eyebrow text-sunset-700">This week&rsquo;s pours</p>
+        <h2 id="featured-title" class="mt-2 text-display-md">Made, tasted, approved</h2>
+      </div>
+      <a href="/cocktails" class="hidden min-h-11 items-center gap-1.5 font-semibold text-sunset-700 hover:underline md:inline-flex">All recipes <svg class="size-5" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div class="mt-8 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-12">
+      <div class="sm:col-span-2 lg:col-span-6">[[card:negroni|lg]]</div>
+      <div class="grid grid-cols-2 gap-x-4 gap-y-10 sm:col-span-2 sm:grid-cols-3 sm:gap-x-6 lg:col-span-6 lg:grid-cols-2">
+        [[card:passionfruit-margarita]]
+        [[card:espresso-martini]]
+        <div class="col-span-2 grid grid-cols-2 gap-x-4 sm:col-span-1 sm:block lg:col-span-2 lg:grid lg:grid-cols-2 lg:gap-6">
+          [[card:coconut-mojito]]
+          <aside class="flex flex-col justify-between rounded-card bg-lava-900 p-5 text-paper on-dark sm:hidden lg:flex lg:p-6" aria-label="Guide">
+            <div>
+              <p class="eyebrow text-mango-300">Guide</p>
+              <p class="mt-3 font-display text-xl leading-snug lg:text-2xl">10 easy Bali sunset cocktails you can make with one bottle</p>
+            </div>
+            <a href="/guides/bali-sunset-cocktails" class="mt-6 inline-flex min-h-11 items-center gap-2 font-semibold text-mango-300 hover:underline">Read guide <svg class="size-5" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </aside>
+        </div>
+      </div>
+    </div>
+    <a href="/cocktails" class="btn btn-outline mt-10 w-full md:hidden">See all 240 recipes</a>
+  </section>
+
+  <!-- SPIRIT HUBS -->
+  <section class="bg-sand-100 py-12 md:py-20" aria-labelledby="spirits-title">
+    <div class="mx-auto max-w-page px-4 md:px-6">
+      <div class="md:flex md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow text-sunset-700">Start with the bottle</p>
+          <h2 id="spirits-title" class="mt-2 text-display-md">Cocktails by spirit</h2>
+        </div>
+        <p class="mt-3 max-w-sm text-ink-soft md:mt-0">Pick what is already in the cupboard. Every hub links to the best-priced bottle in Bali.</p>
+      </div>
+      <div class="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-5">
+        [[spirit:gin]]
+        [[spirit:vodka]]
+        [[spirit:rum]]
+        [[spirit:tequila]]
+        [[spirit:whisky]]
+        [[spirit:arak]]
+        [[spirit:wine]]
+        [[spirit:beer]]
+      </div>
+    </div>
+  </section>
+
+  <!-- OCCASIONS -->
+  <section class="mx-auto max-w-page px-4 py-12 md:px-6 md:py-20" aria-labelledby="occasions-title">
+    <p class="eyebrow text-sunset-700">For the moment</p>
+    <h2 id="occasions-title" class="mt-2 max-w-xl text-display-md">Drinks for the way Bali actually spends an evening</h2>
+    <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-12 lg:grid-rows-[17rem_17rem] lg:gap-5">
+      <a href="/occasions/sunset" class="occasion-tile group relative block overflow-hidden rounded-photo [--glass-x:76%] [--glass-w:26%] [--glass-y:30%] lg:[--glass-y:9%] lg:col-span-7 lg:row-span-2">
+        [[ph:aperol-spritz|aspect-[16/11] lg:aspect-auto lg:h-full transition duration-700 group-hover:scale-[1.03]]]
+        <span class="absolute inset-x-0 bottom-0 z-[4] bg-gradient-to-t from-lava-900/85 to-transparent p-5 pt-20 text-white md:p-8">
+          <span class="eyebrow block text-mango-300">46 recipes</span>
+          <span class="mt-1 block font-display text-[2rem] leading-tight md:text-5xl">Sunset</span>
+          <span class="mt-1 block max-w-sm text-sm text-white/90 md:text-base">Spritzes and long drinks for the golden hour on the beach or the balcony.</span>
+        </span>
+      </a>
+      <a href="/occasions/villa-party" class="occasion-tile group relative block overflow-hidden rounded-photo [--glass-x:76%] [--glass-w:26%] [--glass-y:30%] lg:[--glass-y:9%] lg:col-span-5">
+        [[ph:gin-punch|aspect-[16/11] lg:aspect-auto lg:h-full transition duration-700 group-hover:scale-[1.03]]]
+        <span class="absolute inset-x-0 bottom-0 z-[4] bg-gradient-to-t from-lava-900/85 to-transparent p-5 pt-16 text-white">
+          <span class="eyebrow block text-mango-300">28 recipes</span>
+          <span class="mt-1 block font-display text-[1.75rem] leading-tight">Villa party</span>
+          <span class="mt-1 block text-sm text-white/90">Jugs and batches that serve ten.</span>
+        </span>
+      </a>
+      <div class="grid grid-cols-2 gap-4 sm:col-span-2 lg:col-span-5 lg:gap-5">
+        <a href="/occasions/brunch" class="occasion-tile group relative block overflow-hidden rounded-photo [--glass-y:44%] [--glass-w:30%] lg:[--glass-y:40%]">
+          [[ph:french-75|aspect-[4/5] lg:aspect-auto lg:h-full transition duration-700 group-hover:scale-[1.03]]]
+          <span class="absolute inset-x-0 bottom-0 z-[4] bg-gradient-to-t from-lava-900/85 to-transparent p-5 pt-16 text-white">
+            <span class="eyebrow block text-mango-300">19 recipes</span>
+            <span class="mt-1 block font-display text-[1.75rem] leading-tight">Brunch</span>
+          </span>
+        </a>
+        <a href="/occasions/date-night" class="occasion-tile group relative block overflow-hidden rounded-photo [--glass-y:44%] [--glass-w:30%] lg:[--glass-y:40%]">
+          [[ph:espresso-martini|aspect-[4/5] lg:aspect-auto lg:h-full transition duration-700 group-hover:scale-[1.03]]]
+          <span class="absolute inset-x-0 bottom-0 z-[4] bg-gradient-to-t from-lava-900/85 to-transparent p-5 pt-16 text-white">
+            <span class="eyebrow block text-mango-300">24 recipes</span>
+            <span class="mt-1 block font-display text-[1.75rem] leading-tight">Date night</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOCKTAILS STRIP -->
+  <section class="relative overflow-hidden bg-lagoon-900 py-12 text-paper on-dark md:py-20" aria-labelledby="mock-title">
+    <div class="pointer-events-none absolute -left-32 -top-40 size-[28rem] rounded-full bg-lagoon-500/25" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-page px-4 md:px-6">
+      <div class="md:flex md:items-end md:justify-between">
+        <div>
+          <p class="eyebrow flex items-center gap-2 text-mango-300"><svg class="size-4" aria-hidden="true"><use href="#i-leaf"/></svg>Zero proof</p>
+          <h2 id="mock-title" class="mt-2 max-w-lg text-display-md text-white">Mocktails worth <em class="font-normal">staying in</em> for</h2>
+        </div>
+        <a href="/mocktails" class="mt-4 inline-flex min-h-11 items-center gap-1.5 font-semibold text-mango-300 hover:underline md:mt-0">All mocktails <svg class="size-5" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+      </div>
+      <ul class="scroll-x -mx-4 mt-8 flex snap-x snap-mandatory scroll-px-4 gap-4 overflow-x-auto px-4 pb-2 md:mx-0 md:grid md:grid-cols-5 md:overflow-visible md:px-0" aria-label="Mocktail recipes">
+        <li class="w-[68%] shrink-0 snap-start sm:w-[40%] md:w-auto">[[card:virgin-mojito|dark]]</li>
+        <li class="w-[68%] shrink-0 snap-start sm:w-[40%] md:w-auto">[[card:ginger-lime-fizz|dark]]</li>
+        <li class="w-[68%] shrink-0 snap-start sm:w-[40%] md:w-auto">[[card:passionfruit-iced-tea|dark]]</li>
+        <li class="w-[68%] shrink-0 snap-start sm:w-[40%] md:w-auto">[[card:watermelon-cooler|dark]]</li>
+        <li class="w-[68%] shrink-0 snap-start sm:w-[40%] md:w-auto">[[card:lemongrass-tonic|dark]]</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- WHAT CAN I MAKE WITH -->
+  <section class="mx-auto max-w-page px-4 py-12 md:px-6 md:py-20" aria-labelledby="bottles-title">
+    <div class="grid gap-8 md:grid-cols-12">
+      <div class="md:col-span-4">
+        <p class="eyebrow text-sunset-700">Already have a bottle?</p>
+        <h2 id="bottles-title" class="mt-2 text-display-md">What can I make with&hellip;</h2>
+        <p class="mt-3 text-ink-soft">The bottles Bali buys most, with every recipe that uses them and where each one is cheapest this week.</p>
+      </div>
+      <ul class="grid gap-3 sm:grid-cols-2 md:col-span-8">
+        <li><a href="/ingredients/gordons-london-dry-gin" class="group flex min-h-[4.5rem] items-center gap-4 rounded-card border border-line bg-sand-50 p-3 pr-4 hover:border-ink-soft hover:shadow-card"><span class="grid size-12 shrink-0 place-items-center rounded-sm bg-lagoon-100" style="--liquid:#BFE0DA;--garnish:#0E4F55"><svg class="h-10 w-auto" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-bottle"/></svg></span><span class="flex-1"><span class="block font-semibold">Gordon&rsquo;s London Dry Gin</span><span class="text-sm text-ink-soft">32 recipes &middot; from Rp 279k</span></span><svg class="size-5 text-ink-soft transition group-hover:translate-x-0.5" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a href="/ingredients/campari" class="group flex min-h-[4.5rem] items-center gap-4 rounded-card border border-line bg-sand-50 p-3 pr-4 hover:border-ink-soft hover:shadow-card"><span class="grid size-12 shrink-0 place-items-center rounded-sm bg-sunset-50" style="--liquid:#B3261E;--garnish:#2A1C17"><svg class="h-10 w-auto" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-bottle"/></svg></span><span class="flex-1"><span class="block font-semibold">Campari</span><span class="text-sm text-ink-soft">14 recipes &middot; from Rp 449k</span></span><svg class="size-5 text-ink-soft transition group-hover:translate-x-0.5" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a href="/ingredients/bacardi-carta-blanca" class="group flex min-h-[4.5rem] items-center gap-4 rounded-card border border-line bg-sand-50 p-3 pr-4 hover:border-ink-soft hover:shadow-card"><span class="grid size-12 shrink-0 place-items-center rounded-sm bg-sand-200" style="--liquid:#F4F6FA;--garnish:#2A1C17"><svg class="h-10 w-auto" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-bottle"/></svg></span><span class="flex-1"><span class="block font-semibold">Bacardi Carta Blanca</span><span class="text-sm text-ink-soft">21 recipes &middot; from Rp 315k</span></span><svg class="size-5 text-ink-soft transition group-hover:translate-x-0.5" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a href="/ingredients/licensed-bali-arak" class="group flex min-h-[4.5rem] items-center gap-4 rounded-card border border-line bg-sand-50 p-3 pr-4 hover:border-ink-soft hover:shadow-card"><span class="grid size-12 shrink-0 place-items-center rounded-sm bg-mango-300/50" style="--liquid:#F7F2E6;--garnish:#B8431F"><svg class="h-10 w-auto" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-bottle"/></svg></span><span class="flex-1"><span class="block font-semibold">Licensed Bali arak</span><span class="text-sm text-ink-soft">14 recipes &middot; from Rp 125k</span></span><svg class="size-5 text-ink-soft transition group-hover:translate-x-0.5" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      </ul>
+    </div>
+  </section>
+
+  [[include:newsletter]]
+</main>
+
+[[include:footer]]
+[[include:overlays]]
+</body>
+</html>

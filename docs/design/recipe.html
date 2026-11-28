@@ -1,0 +1,802 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Negroni Recipe – 3 Ingredients, 2 Minutes | GrabDrinks</title>
+<meta name="description" content="How to make a classic Negroni: equal parts gin, Campari and sweet vermouth, stirred over ice. Buy every bottle from a Bali store in one tap.">
+<meta name="theme-color" content="#FBF6EE">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23B8431F'/%3E%3Cpath d='M7 19a9 9 0 0 1 18 0z' fill='%23F7C873'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Manrope:wght@400..700&display=swap">
+<!-- Mockup only: production compiles this with Vite + @tailwindcss/vite. Same @theme block, see DESIGN_SYSTEM.md -->
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+<style type="text/tailwindcss">
+@theme {
+  /* Typography */
+  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --text-display-xl: clamp(2.75rem, 1.9rem + 4.2vw, 5.25rem);
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.025em;
+  --text-display-lg: clamp(2.375rem, 1.8rem + 2.6vw, 4rem);
+  --text-display-lg--line-height: 1.04;
+  --text-display-lg--letter-spacing: -0.02em;
+  --text-display-md: clamp(1.75rem, 1.45rem + 1.4vw, 2.5rem);
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.015em;
+  --text-display-sm: 1.5rem;
+  --text-display-sm--line-height: 1.2;
+  --text-display-sm--letter-spacing: -0.01em;
+  --text-title: 1.25rem;
+  --text-title--line-height: 1.25;
+  --text-body-lg: 1.125rem;
+  --text-body-lg--line-height: 1.6;
+  --text-eyebrow: 0.75rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.14em;
+
+  /* Colour: neutrals */
+  --color-paper: #FBF6EE;
+  --color-sand-50: #FDFAF5;
+  --color-sand-100: #F5EBDD;
+  --color-sand-200: #EADBC4;
+  --color-sand-300: #D9C4A5;
+  --color-line: #E2D3BE;
+  --color-ink: #1E1612;
+  --color-ink-soft: #5E4D44;
+  --color-lava-800: #3A2820;
+  --color-lava-900: #2A1C17;
+  --color-on-dark-soft: #C9B8AA;
+
+  /* Colour: brand */
+  --color-sunset-50: #FCEDE4;
+  --color-sunset-500: #DD5B2E;
+  --color-sunset-600: #B8431F;
+  --color-sunset-700: #9A3415;
+  --color-mango-300: #F7C873;
+  --color-mango-400: #F2A93B;
+  --color-hibiscus-400: #E35D7E;
+  --color-hibiscus-600: #B42A55;
+  --color-lagoon-100: #DCEDEA;
+  --color-lagoon-500: #2A8A86;
+  --color-lagoon-700: #0E4F55;
+  --color-lagoon-900: #0A3236;
+
+  /* Colour: status */
+  --color-success-700: #2F6B3A;
+  --color-success-100: #E1EEDD;
+  --color-warning-700: #8A5A00;
+  --color-warning-100: #F8EACB;
+  --color-focus: #0E4F55;
+
+  /* Layout */
+  --container-page: 76rem;
+  --container-prose: 42rem;
+
+  /* Radii */
+  --radius-sm: 0.5rem;
+  --radius-card: 1.25rem;
+  --radius-photo: 1.5rem;
+  --radius-chip: 999px;
+
+  /* Shadows (warm, never grey) */
+  --shadow-card: 0 1px 2px rgb(42 28 23 / 0.06), 0 8px 24px -12px rgb(42 28 23 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(42 28 23 / 0.06), 0 18px 40px -16px rgb(42 28 23 / 0.30);
+  --shadow-bar: 0 -10px 30px -12px rgb(42 28 23 / 0.35);
+
+  /* Motion */
+  --ease-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5.5rem; }
+  body { background: var(--color-paper); color: var(--color-ink); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { font-family: var(--font-display); font-optical-sizing: auto; font-weight: 500; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+  .on-dark :focus-visible { outline-color: var(--color-mango-400); }
+  [x-cloak] { display: none !important; }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+}
+
+@layer components {
+  .eyebrow { font-size: var(--text-eyebrow); line-height: 1.2; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 700; }
+  .skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 70; background: var(--color-ink); color: var(--color-paper); padding: .75rem 1rem; border-radius: var(--radius-sm); }
+  .skip-link:focus { top: .75rem; }
+
+  /* Buttons: every interactive control is at least 44px tall */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 44px; padding: .625rem 1.25rem; border-radius: var(--radius-chip); font-weight: 700; font-size: .9375rem; line-height: 1.2; transition: background-color .15s, color .15s, border-color .15s, transform .15s var(--ease-soft); }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--color-sunset-600); color: #fff; }
+  .btn-primary:hover { background: var(--color-sunset-700); }
+  .btn-ink { background: var(--color-ink); color: var(--color-paper); }
+  .btn-ink:hover { background: var(--color-lava-800); }
+  .btn-outline { border: 1.5px solid var(--color-ink); color: var(--color-ink); background: transparent; }
+  .btn-outline:hover { background: var(--color-ink); color: var(--color-paper); }
+  .btn-lg { min-height: 56px; padding: .875rem 1.5rem; font-size: 1.0625rem; }
+  .icon-btn { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: var(--radius-chip); }
+  .icon-btn:hover { background: var(--color-sand-100); }
+
+  /* Buy chip: the money component */
+  .buy-chip { display: inline-flex; align-items: center; gap: .3rem; min-height: 44px; padding: .25rem .3rem .25rem .75rem; border-radius: var(--radius-chip); background: var(--color-sunset-600); color: #fff; font-weight: 700; font-size: .875rem; white-space: nowrap; transition: background-color .15s, transform .15s var(--ease-soft), box-shadow .15s; box-shadow: 0 1px 0 rgb(0 0 0 / .08); }
+  .buy-chip:hover { background: var(--color-sunset-700); box-shadow: var(--shadow-card); }
+  .buy-chip:active { transform: scale(.97); }
+  .buy-chip__price { background: rgb(255 255 255 / .18); border-radius: var(--radius-chip); padding: .3rem .55rem; font-variant-numeric: tabular-nums; }
+  .buy-chip.is-opened { background: var(--color-success-700); }
+  .buy-chip--quiet { background: transparent; color: var(--color-sunset-700); border: 1.5px solid currentColor; padding: .25rem 1rem; }
+  .buy-chip--quiet:hover { background: var(--color-sunset-50); box-shadow: none; }
+
+  .tag { display: inline-flex; align-items: center; gap: .3rem; border-radius: var(--radius-chip); padding: .25rem .625rem; font-size: .75rem; font-weight: 700; }
+  .filter-chip { display: inline-flex; align-items: center; gap: .375rem; min-height: 44px; padding: .5rem 1rem; border-radius: var(--radius-chip); border: 1.5px solid var(--color-line); background: var(--color-sand-50); font-weight: 600; font-size: .875rem; white-space: nowrap; }
+  .filter-chip:hover { border-color: var(--color-ink-soft); }
+  .filter-chip[aria-pressed="true"] { background: var(--color-ink); border-color: var(--color-ink); color: var(--color-paper); }
+
+  /* Photo slot + placeholder. The real <img class="ph-img"> sits on top and covers everything. */
+  .ph { position: relative; overflow: hidden; isolation: isolate; background: linear-gradient(180deg, var(--ph-sky, #F7C873) 0%, var(--ph-sky2, #DD5B2E) 64%); }
+  .ph::before { content: ""; position: absolute; left: 50%; top: 64%; width: 52%; aspect-ratio: 1; translate: -50% -50%; border-radius: 50%; background: radial-gradient(circle, var(--ph-sun, #FFF1DA) 0 55%, transparent 72%); opacity: .9; }
+  .ph::after { content: ""; position: absolute; inset: 64% 0 0 0; background: repeating-linear-gradient(180deg, transparent 0 9px, rgb(255 255 255 / .06) 9px 10px), linear-gradient(180deg, var(--ph-sea, #3A2820), var(--ph-sea2, #2A1C17)); z-index: 1; }
+  .ph-glass { position: absolute; z-index: 2; left: var(--glass-x, 50%); bottom: var(--glass-y, 9%); width: var(--glass-w, 42%); height: auto; translate: -50% 0; filter: drop-shadow(0 10px 14px rgb(0 0 0 / .25)); }
+  .ph-img { position: absolute; inset: 0; z-index: 3; width: 100%; height: 100%; object-fit: cover; }
+
+  .card-link::after { content: ""; position: absolute; inset: 0; z-index: 4; border-radius: inherit; }
+  .scroll-x { scrollbar-width: none; } .scroll-x::-webkit-scrollbar { display: none; }
+
+  .prose-gd p + p { margin-top: 1rem; }
+  .prose-gd a, .link { color: var(--color-sunset-700); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .prose-gd a:hover, .link:hover { text-decoration-thickness: 2px; }
+
+  .faq summary { list-style: none; cursor: pointer; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq[open] .faq-icon { rotate: 45deg; }
+}
+</style>
+<script>
+  /* Shared site state: age gate + cookie consent. Blade: resources/js/site-store.js */
+  document.addEventListener('alpine:init', () => {
+    const read = (k) => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
+    const write = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+    const age = read('gd_age');
+    Alpine.store('site', {
+      ageOk: !!(age && age.exp > Date.now()),
+      underage: false,
+      consent: read('gd_consent'),
+      confirmAge() { this.ageOk = true; write('gd_age', { ok: true, exp: Date.now() + 30 * 864e5 }); },
+      setConsent(v) { this.consent = v; write('gd_consent', v); /* then: gtag('consent','update',{analytics_storage: v}) */ },
+    });
+  });
+  /* Buy click feedback + analytics hook. Fires GA4 buy_click only after consent. */
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href^="/go/"]');
+    if (!a) return;
+    if (a.classList.contains('buy-chip')) { a.classList.add('is-opened'); setTimeout(() => a.classList.remove('is-opened'), 2500); }
+    /* window.gtag && $store.site.consent === 'granted' && gtag('event', a.dataset.event || 'buy_click', { ...a.dataset }); */
+  });
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.9/dist/cdn.min.js"></script>
+
+</head>
+<body class="min-h-screen">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- UI icons: 24x24, stroke 1.75, round caps. Blade: <x-icon name="search" class="size-5" /> -->
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l3.5-4.5"/><path d="M4 17h2M18 17h2"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8"/><path d="M21.5 20c0-2.7-1.5-4.6-3.8-5.5"/></symbol>
+    <symbol id="i-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12l-1.4 14.4A2 2 0 0 1 14.6 20H9.4a2 2 0 0 1-2-1.6z"/><path d="M6.7 10h10.6"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 12h12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 6v12M6 12h12"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8.5h14l-1 11.5H6z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></symbol>
+    <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L16 8M9.5 8H16v6.5"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12h15M14 6.5l5.5 5.5-5.5 5.5"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 6l6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.4"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19.5C5 11 10.5 5 20 4.5c0 9.5-6 15-14 15"/><path d="M5 19.5l7.5-7.5"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M5 16a7 7 0 0 1 14 0"/><path d="M2.5 16h19M5.5 19.5h13M12 4.5v2.5M5.2 8.2l1.6 1.6M18.8 8.2l-1.6 1.6"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M7 9V3.5h10V9"/><rect x="3" y="9" width="18" height="8" rx="2"/><path d="M7 14h10v6.5H7z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3.5M7.5 8L12 3.5 16.5 8"/><path d="M5 12.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19v-6.5"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5L5.5 4h13L20 9.5"/><path d="M4 9.5h16a2.7 2.7 0 0 1-5.3 0 2.7 2.7 0 0 1-5.4 0A2.7 2.7 0 0 1 4 9.5"/><path d="M5.5 12.5V20h13v-7.5M10 20v-4.5h4V20"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9.5h4l3 3.5v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17.5" cy="17.5" r="1.8"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".6" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="M12 3l7.5 3v5.5c0 4.5-3.1 8-7.5 9.5-4.4-1.5-7.5-5-7.5-9.5V6z"/></symbol>
+    <symbol id="i-spoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M14.5 9.5L4 20"/><ellipse cx="17" cy="7" rx="3" ry="4.2" transform="rotate(45 17 7)"/></symbol>
+
+    <!-- Logo mark: sun setting on the sea -->
+    <symbol id="logo-mark" viewBox="0 0 32 32"><circle cx="16" cy="16" r="16" fill="#B8431F"/><path d="M7 19a9 9 0 0 1 18 0z" fill="#F7C873"/><path d="M6 21.5h20M9 24.5h14M12.5 27.5h7" stroke="#FBF6EE" stroke-width="1.6" stroke-linecap="round"/></symbol>
+
+    <!-- Glass silhouettes for photo placeholders. Liquid colour via --liquid, garnish via --garnish -->
+    <symbol id="g-rocks" viewBox="0 0 120 160">
+      <path d="M26.5 92h67l-2.4 52.5a3 3 0 0 1-3 2.8H31.9a3 3 0 0 1-3-2.8z" style="fill:var(--liquid,#B3261E)"/>
+      <rect x="44" y="70" width="34" height="34" rx="6" transform="rotate(-9 61 87)" fill="#fff" fill-opacity=".32" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>
+      <path d="M24 62h72l-4 84.5a4 4 0 0 1-4 3.8H32a4 4 0 0 1-4-3.8z" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M30 139h60" stroke="#fff" stroke-opacity=".35" stroke-width="2"/>
+      <path d="M33 70l-1.6 60" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+      <path d="M72 66c10-12 22-12 30-4" fill="none" style="stroke:var(--garnish,#F2A93B)" stroke-width="6" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="g-coupe" viewBox="0 0 120 160">
+      <path d="M19 50h82c-4 20-19 31-41 31S23 70 19 50z" style="fill:var(--liquid,#F5C242)"/>
+      <path d="M13 38h94c-2 30-21 47-47 47S15 68 13 38z" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M60 85v56" stroke="#fff" stroke-opacity=".85" stroke-width="3"/>
+      <ellipse cx="60" cy="146" rx="24" ry="4.5" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".85" stroke-width="2.5"/>
+      <path d="M24 46c4 12 12 20 22 24" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="98" cy="40" r="11" fill="none" style="stroke:var(--garnish,#7FB79A)" stroke-width="4"/>
+    </symbol>
+    <symbol id="g-highball" viewBox="0 0 120 160">
+      <path d="M36.6 46h46.8l-2.6 99H39.2z" style="fill:var(--liquid,#E9F5F2)"/>
+      <g fill="#fff" fill-opacity=".55"><circle cx="50" cy="120" r="2.2"/><circle cx="66" cy="104" r="1.8"/><circle cx="58" cy="84" r="2.4"/><circle cx="72" cy="128" r="1.6"/><circle cx="46" cy="96" r="1.5"/><circle cx="62" cy="64" r="1.8"/></g>
+      <path d="M33 24h54l-3.2 123a3.5 3.5 0 0 1-3.5 3.4H39.7a3.5 3.5 0 0 1-3.5-3.4z" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M41 32l2 104" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+      <path d="M70 8L60 60" stroke="#fff" stroke-opacity=".9" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="84" cy="30" r="13" style="fill:var(--garnish,#9CC46B)"/><circle cx="84" cy="30" r="9.5" fill="#fff" fill-opacity=".45"/><path d="M84 21v18M75 30h18M77.5 23.5l13 13M90.5 23.5l-13 13" stroke="#fff" stroke-opacity=".7" stroke-width="1.2"/>
+    </symbol>
+    <symbol id="g-martini" viewBox="0 0 120 160">
+      <path d="M22 44h76L60 86z" style="fill:var(--liquid,#3B2418)"/>
+      <path d="M22 44h76l-4 4.5H26z" style="fill:var(--garnish,#E9CDB0)"/>
+      <path d="M12 34h96L60 92z" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M60 92v50" stroke="#fff" stroke-opacity=".85" stroke-width="3"/>
+      <ellipse cx="60" cy="146" rx="24" ry="4.5" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".85" stroke-width="2.5"/>
+    </symbol>
+    <symbol id="g-wine" viewBox="0 0 120 160">
+      <path d="M31.4 50h57.2C87 72 76 84 60 84S33 72 31.4 50z" style="fill:var(--liquid,#F2622A)"/>
+      <path d="M30 14h60c3 32 0 70-30 74-30-4-33-42-30-74z" fill="#fff" fill-opacity=".1" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M60 88v53" stroke="#fff" stroke-opacity=".85" stroke-width="3"/>
+      <ellipse cx="60" cy="146" rx="22" ry="4.5" fill="#fff" fill-opacity=".2" stroke="#fff" stroke-opacity=".85" stroke-width="2.5"/>
+      <path d="M37 26c-1 18 1 34 8 44" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#fff" fill-opacity=".55"><circle cx="56" cy="72" r="1.6"/><circle cx="66" cy="62" r="1.4"/><circle cx="50" cy="60" r="1.2"/></g>
+      <circle cx="86" cy="22" r="12" style="fill:var(--garnish,#F2A93B)"/><circle cx="86" cy="22" r="8.5" fill="#fff" fill-opacity=".35"/>
+    </symbol>
+    <symbol id="g-pint" viewBox="0 0 120 160">
+      <path d="M31.6 40h56.8l-6.6 106H38.2z" style="fill:var(--liquid,#E7A93A)"/>
+      <path d="M30 22h60l-.9 22c-6 3-12-2-18 1s-12-2-18 1-12-2-17 0z" fill="#FFF8EC"/>
+      <g fill="#fff" fill-opacity=".5"><circle cx="50" cy="120" r="1.8"/><circle cx="64" cy="96" r="1.6"/><circle cx="56" cy="76" r="2"/><circle cx="70" cy="130" r="1.4"/></g>
+      <path d="M29 20h62l-7.5 128a3 3 0 0 1-3 2.8H39.5a3 3 0 0 1-3-2.8z" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M38 50l3.5 84" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="g-bottle" viewBox="0 0 120 160">
+      <path d="M51 8h18v24c0 7 4 11 9 15 9 7 12 15 12 27v74a5 5 0 0 1-5 5H35a5 5 0 0 1-5-5V74c0-12 3-20 12-27 5-4 9-8 9-15z" style="fill:var(--liquid,#DCEDEA)" fill-opacity=".92" stroke="#fff" stroke-opacity=".85" stroke-width="2.5" stroke-linejoin="round"/>
+      <rect x="50" y="4" width="20" height="12" rx="2" style="fill:var(--garnish,#B8431F)"/>
+      <rect x="35" y="86" width="50" height="44" rx="4" style="fill:var(--label,#FBF6EE)" fill-opacity=".95"/>
+      <path d="M50 106a10 10 0 0 1 20 0z" style="fill:var(--garnish,#B8431F)"/><path d="M44 112h32M50 120h20" style="stroke:var(--garnish,#B8431F)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M38 62c-2 6-2 14-2 20" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+<a href="#main" class="skip-link">Skip to content</a>
+<!-- Blade: <x-site-header /> -->
+<header class="site-header sticky top-0 z-40 border-b border-line bg-paper" x-data="{ menu: false, search: false }" @keydown.escape.window="menu = false; search = false">
+  <div class="mx-auto flex h-16 max-w-page items-center gap-2 px-4 md:h-[4.5rem] md:gap-6 md:px-6">
+    <button type="button" class="icon-btn -ml-2 lg:hidden" @click="menu = true" :aria-expanded="menu" aria-controls="mobile-nav" aria-label="Open menu">
+      <svg class="size-6" aria-hidden="true"><use href="#i-menu"/></svg>
+    </button>
+    <a href="/" class="flex min-h-11 items-center gap-2" aria-label="grabdrinks home">
+      <svg class="size-8 shrink-0" aria-hidden="true"><use href="#logo-mark"/></svg>
+      <span class="font-display text-[1.45rem] font-semibold leading-none tracking-tight">grab<em class="font-medium text-sunset-600">drinks</em></span>
+    </a>
+    <nav class="ml-4 hidden lg:block" aria-label="Main">
+      <ul class="flex items-center gap-1 text-[0.9375rem] font-semibold">
+        <li><a href="/cocktails" data-nav="cocktails" aria-current="page" class="nav-link bg-sand-100 inline-flex min-h-11 items-center rounded-chip px-3 hover:bg-sand-100">Cocktails</a></li>
+        <li><a href="/mocktails" data-nav="mocktails" class="nav-link inline-flex min-h-11 items-center rounded-chip px-3 hover:bg-sand-100">Mocktails</a></li>
+        <li><a href="/occasions" data-nav="occasions" class="nav-link inline-flex min-h-11 items-center rounded-chip px-3 hover:bg-sand-100">Occasions</a></li>
+        <li><a href="/ingredients" data-nav="ingredients" class="nav-link inline-flex min-h-11 items-center rounded-chip px-3 hover:bg-sand-100">Ingredients</a></li>
+        <li><a href="/bar" data-nav="bar" class="nav-link inline-flex min-h-11 items-center rounded-chip px-3 hover:bg-sand-100">Bar basics</a></li>
+        <li><a href="/guides" data-nav="guides" class="nav-link inline-flex min-h-11 items-center rounded-chip px-3 hover:bg-sand-100">Guides</a></li>
+      </ul>
+    </nav>
+    <form action="/search" method="get" role="search" class="ml-auto hidden md:block">
+      <label for="header-q" class="sr-only">Search recipes and ingredients</label>
+      <div class="relative">
+        <svg class="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-ink-soft" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="header-q" name="q" type="search" placeholder="Search drinks or ingredients" autocomplete="off" class="h-11 w-60 rounded-chip border border-line bg-sand-50 pl-11 pr-4 text-[0.9375rem] placeholder:text-ink-soft focus:border-ink focus:outline-none focus-visible:outline-3 focus-visible:outline-focus xl:w-72">
+      </div>
+    </form>
+    <button type="button" class="icon-btn -mr-2 ml-auto md:hidden" @click="search = !search; $nextTick(() => search && $refs.mq.focus())" :aria-expanded="search" aria-controls="mobile-search" aria-label="Search">
+      <svg class="size-6" aria-hidden="true"><use href="#i-search"/></svg>
+    </button>
+  </div>
+
+  <!-- Mobile search panel -->
+  <div id="mobile-search" class="border-t border-line bg-paper px-4 py-3 md:hidden" x-show="search" x-cloak x-transition.opacity>
+    <form action="/search" method="get" role="search">
+      <label for="mobile-q" class="sr-only">Search recipes and ingredients</label>
+      <div class="relative">
+        <svg class="pointer-events-none absolute left-3.5 top-1/2 size-5 -translate-y-1/2 text-ink-soft" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="mobile-q" x-ref="mq" name="q" type="search" placeholder="Try &ldquo;arak&rdquo; or &ldquo;lime&rdquo;" class="h-12 w-full rounded-chip border border-line bg-sand-50 pl-11 pr-4 text-base placeholder:text-ink-soft">
+      </div>
+    </form>
+  </div>
+
+  <!-- Mobile nav drawer. Never put backdrop-filter/transform on .site-header: it would become the containing block for this fixed drawer. -->
+  <div x-show="menu" x-cloak class="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="absolute inset-0 bg-lava-900/50" @click="menu = false" x-show="menu" x-transition.opacity></div>
+    <nav id="mobile-nav" class="absolute inset-y-0 left-0 flex w-[min(22rem,88vw)] flex-col bg-paper shadow-lift" aria-label="Mobile"
+         x-show="menu" x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="-translate-x-full" x-transition:leave="transition duration-200" x-transition:leave-end="-translate-x-full">
+      <div class="flex h-16 items-center justify-between border-b border-line px-4">
+        <span class="font-display text-xl font-semibold">grab<em class="font-medium text-sunset-600">drinks</em></span>
+        <button type="button" class="icon-btn -mr-2" @click="menu = false" aria-label="Close menu"><svg class="size-6" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <ul class="flex-1 overflow-y-auto px-2 py-3 font-display text-2xl">
+        <li><a href="/cocktails" class="flex min-h-14 items-center justify-between rounded-sm px-3 hover:bg-sand-100">Cocktails <svg class="size-5 text-ink-soft" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a href="/mocktails" class="flex min-h-14 items-center justify-between rounded-sm px-3 hover:bg-sand-100">Mocktails <svg class="size-5 text-ink-soft" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a href="/occasions" class="flex min-h-14 items-center justify-between rounded-sm px-3 hover:bg-sand-100">Occasions <svg class="size-5 text-ink-soft" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a href="/ingredients" class="flex min-h-14 items-center justify-between rounded-sm px-3 hover:bg-sand-100">Ingredients <svg class="size-5 text-ink-soft" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a href="/bar" class="flex min-h-14 items-center justify-between rounded-sm px-3 hover:bg-sand-100">Bar basics <svg class="size-5 text-ink-soft" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+        <li><a href="/guides" class="flex min-h-14 items-center justify-between rounded-sm px-3 hover:bg-sand-100">Guides <svg class="size-5 text-ink-soft" aria-hidden="true"><use href="#i-chevron-right"/></svg></a></li>
+      </ul>
+      <p class="border-t border-line px-5 py-4 text-sm text-ink-soft">Drink responsibly, 21+</p>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<article class="recipe" x-data="recipePage()" x-init="watchList()">
+
+  <!-- 1. HERO: photo, title, description, time / difficulty / servings -->
+  <header class="recipe-hero mx-auto max-w-page px-4 pt-3 md:px-6 md:pt-6">
+    <!-- Blade: <x-breadcrumbs :items="$breadcrumbs" /> -->
+    <nav aria-label="Breadcrumb" class="breadcrumbs">
+      <ol class="flex flex-wrap items-center text-sm text-ink-soft">
+        <li><a href="/" class="inline-flex min-h-11 items-center hover:text-ink hover:underline">Home</a></li>
+        <li class="flex items-center"><svg class="mx-1 size-4 text-sand-300" aria-hidden="true"><use href="#i-chevron-right"/></svg><a href="/cocktails" class="inline-flex min-h-11 items-center hover:text-ink hover:underline">Cocktails</a></li>
+        <li class="flex items-center"><svg class="mx-1 size-4 text-sand-300" aria-hidden="true"><use href="#i-chevron-right"/></svg><a href="/cocktails/gin" class="inline-flex min-h-11 items-center hover:text-ink hover:underline">Gin</a></li>
+        <li class="flex items-center"><svg class="mx-1 size-4 text-sand-300" aria-hidden="true"><use href="#i-chevron-right"/></svg><span aria-current="page" class="font-semibold text-ink">Negroni</span></li>
+      </ol>
+    </nav>
+
+    <div class="mt-2 grid gap-6 lg:mt-4 lg:grid-cols-12 lg:items-end lg:gap-12">
+      <div class="relative lg:col-span-7">
+        <div class="ph aspect-[4/3] rounded-photo lg:aspect-[5/4] [--glass-w:34%]" data-photo-slot style="--ph-sky:#F4B26A;--ph-sky2:#C2452D;--ph-sea:#4A1F1A;--ph-sea2:#2A1210;--liquid:#B3261E;--garnish:#F2A93B"><svg class="ph-glass" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-rocks"/></svg><!-- <img class="ph-img" src="/media/recipes/negroni-800.webp" srcset="/media/recipes/negroni-480.webp 480w, /media/recipes/negroni-800.webp 800w, /media/recipes/negroni-1200.webp 1200w" sizes="(min-width: 768px) 33vw, 50vw" width="800" height="1000" alt="Negroni" fetchpriority="high" decoding="async"> --></div>
+        <span class="tag absolute bottom-3 left-3 z-[5] bg-paper/90 text-ink">Photo: grabdrinks studio, Canggu</span>
+      </div>
+      <div class="lg:col-span-5 lg:pb-2">
+        <p class="eyebrow text-sunset-700">Gin cocktail &middot; Classic &middot; No. 014</p>
+        <h1 class="mt-3 text-display-lg">Negroni</h1>
+        <p class="mt-1 font-display text-2xl italic text-sunset-600">Three bottles, two minutes.</p>
+        <p class="mt-4 text-body-lg text-ink-soft">Equal parts gin, Campari and sweet vermouth, stirred over ice. Bitter, bright and strong, it is the aperitivo we pour when the sun hits the water.</p>
+
+        <dl class="mt-6 grid grid-cols-3 divide-x divide-line rounded-card border border-line bg-sand-50 text-center">
+          <div class="px-2 py-3.5">
+            <dt class="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-soft"><svg class="size-4" aria-hidden="true"><use href="#i-clock"/></svg>Time</dt>
+            <dd class="mt-1 font-display text-xl font-semibold">2 min</dd>
+          </div>
+          <div class="px-2 py-3.5">
+            <dt class="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-soft"><svg class="size-4" aria-hidden="true"><use href="#i-gauge"/></svg>Level</dt>
+            <dd class="mt-1 font-display text-xl font-semibold">Easy</dd>
+          </div>
+          <div class="px-2 py-3.5">
+            <dt class="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-soft"><svg class="size-4" aria-hidden="true"><use href="#i-users"/></svg>Serves</dt>
+            <dd class="mt-1 font-display text-xl font-semibold" x-text="servings">1</dd>
+          </div>
+        </dl>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <a href="#ingredients" class="btn btn-primary">Get the recipe <svg class="size-5 rotate-90" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <button type="button" class="btn btn-outline px-3 sm:px-5" @click="window.print()"><svg class="size-5" aria-hidden="true"><use href="#i-print"/></svg><span class="sr-only sm:not-sr-only">Print</span></button>
+          <button type="button" class="btn btn-outline px-3 sm:px-5" @click="share()"><svg class="size-5" aria-hidden="true"><use href="#i-share"/></svg><span class="sr-only sm:not-sr-only" x-text="shared ? 'Link copied' : 'Share'">Share</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. RECIPE BODY -->
+  <div class="recipe-body mx-auto mt-10 grid max-w-page gap-10 px-4 md:mt-14 md:px-6 lg:grid-cols-12 lg:gap-12">
+
+    <!-- 2a. Ingredients card (sticky on desktop) -->
+    <aside class="lg:col-span-5">
+      <section id="ingredients" x-ref="list" class="ingredients-card rounded-card border border-line bg-sand-50 p-4 shadow-card sm:p-6 md:p-7" aria-labelledby="ing-title">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="ing-title" class="text-display-sm md:text-[1.875rem]">Ingredients</h2>
+          <!-- Blade: <x-unit-toggle /> -->
+          <div class="inline-flex rounded-chip border border-line bg-paper p-1 text-sm font-bold" role="group" aria-label="Units">
+            <button type="button" class="min-h-11 rounded-chip px-4" :class="unit === 'ml' ? 'bg-ink text-paper' : 'text-ink-soft'" :aria-pressed="unit === 'ml'" @click="unit = 'ml'">ml</button>
+            <button type="button" class="min-h-11 rounded-chip px-4" :class="unit === 'oz' ? 'bg-ink text-paper' : 'text-ink-soft'" :aria-pressed="unit === 'oz'" @click="unit = 'oz'">oz</button>
+          </div>
+        </div>
+
+        <!-- Blade: <x-servings-stepper /> -->
+        <div class="mt-4 flex items-center justify-between rounded-sm bg-paper px-3 py-2">
+          <span id="servings-label" class="flex items-center gap-2 font-semibold"><svg class="size-5 text-ink-soft" aria-hidden="true"><use href="#i-users"/></svg>Servings</span>
+          <div class="flex items-center gap-1" role="group" aria-labelledby="servings-label">
+            <button type="button" class="icon-btn border border-line bg-white disabled:opacity-40" @click="servings > 1 && servings--" :disabled="servings <= 1" aria-label="Fewer servings"><svg class="size-5" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <output class="w-10 text-center font-display text-2xl font-semibold tabular-nums" aria-live="polite" x-text="servings">1</output>
+            <button type="button" class="icon-btn border border-line bg-white disabled:opacity-40" @click="servings < 24 && servings++" :disabled="servings >= 24" aria-label="More servings"><svg class="size-5" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Affiliate note: always directly above the list -->
+        <p class="affiliate-note mt-5 flex items-start gap-2 text-xs text-ink-soft">
+          <svg class="mt-px size-4 shrink-0" aria-hidden="true"><use href="#i-info"/></svg>
+          <span>We may earn from links on this page. It never changes your price. <a href="/disclosure" class="link">How it works</a></span>
+        </p>
+
+        <ul class="mt-2 divide-y divide-line border-y border-line" role="list">
+          <!-- Blade: <x-ingredient-line :line="$line" recipe="negroni" /> -->
+          <li class="ingredient-line grid grid-cols-[3.75rem_1fr] gap-x-3 py-4 sm:grid-cols-[4.75rem_1fr]">
+            <span class="font-display text-lg font-semibold tabular-nums leading-7" x-text="amt(30)">30 ml</span>
+            <div class="min-w-0">
+              <p class="font-semibold leading-7">London dry gin</p>
+              <p class="text-sm text-ink-soft">Gordon&rsquo;s London Dry Gin, 750 ml &middot; Go Drinks</p>
+              <div class="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1" x-data="{ open: false }">
+                <a class="buy-chip" href="/go/gordons-750-godrinks?r=negroni&amp;p=ingredient_list" target="_blank" rel="sponsored nofollow noopener" data-offer="gordons-750-godrinks" data-placement="ingredient_list"><svg class="size-4" aria-hidden="true"><use href="#i-bag"/></svg><span>Buy</span><span class="buy-chip__price">Rp 289k</span><span class="sr-only"> Gordon's London Dry Gin 750 ml at Go Drinks, Rp 289.000 (opens retailer in a new tab)</span></a>
+                <button type="button" class="inline-flex min-h-11 items-center gap-1 rounded-chip px-2 text-sm font-semibold text-ink-soft hover:bg-sand-100 hover:text-ink" @click="open = !open" :aria-expanded="open" aria-controls="stores-gin">+2 stores <svg class="size-4 transition" :class="open && 'rotate-180'" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                <ul id="stores-gin" class="more-stores mt-1 w-full overflow-hidden rounded-sm border border-line bg-paper" x-show="open" x-cloak x-transition.opacity>
+                  <li class="flex items-center justify-between gap-3 px-3 py-2"><span class="text-sm"><span class="font-semibold">Island Cellar</span><span class="block text-ink-soft"><span class="font-semibold text-success-700">Lowest price</span> &middot; Same day, south Bali</span></span><a class="buy-chip buy-chip--quiet" href="/go/gordons-750-islandcellar?r=negroni&amp;p=more_stores" target="_blank" rel="sponsored nofollow noopener" data-offer="gordons-750-islandcellar" data-placement="more_stores"><span>Buy</span><span class="tabular-nums">Rp 279k</span><span class="sr-only"> Gordon's London Dry Gin 750 ml at Island Cellar (opens retailer in a new tab)</span></a></li>
+                  <li class="flex items-center justify-between gap-3 border-t border-line px-3 py-2"><span class="text-sm"><span class="font-semibold">Bottle Bay</span><span class="block text-ink-soft">Next day, all Bali</span></span><a class="buy-chip buy-chip--quiet" href="/go/gordons-750-bottlebay?r=negroni&amp;p=more_stores" target="_blank" rel="sponsored nofollow noopener" data-offer="gordons-750-bottlebay" data-placement="more_stores"><span>Buy</span><span class="tabular-nums">Rp 305k</span><span class="sr-only"> Gordon's London Dry Gin 750 ml at Bottle Bay (opens retailer in a new tab)</span></a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="ingredient-line grid grid-cols-[3.75rem_1fr] gap-x-3 py-4 sm:grid-cols-[4.75rem_1fr]">
+            <span class="font-display text-lg font-semibold tabular-nums leading-7" x-text="amt(30)">30 ml</span>
+            <div class="min-w-0">
+              <p class="font-semibold leading-7">Campari</p>
+              <p class="text-sm text-ink-soft">Campari Bitter, 750 ml &middot; Go Drinks</p>
+              <div class="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1" x-data="{ open: false }">
+                <a class="buy-chip" href="/go/campari-750-godrinks?r=negroni&amp;p=ingredient_list" target="_blank" rel="sponsored nofollow noopener" data-offer="campari-750-godrinks" data-placement="ingredient_list"><svg class="size-4" aria-hidden="true"><use href="#i-bag"/></svg><span>Buy</span><span class="buy-chip__price">Rp 465k</span><span class="sr-only"> Campari 750 ml at Go Drinks, Rp 465.000 (opens retailer in a new tab)</span></a>
+                <button type="button" class="inline-flex min-h-11 items-center gap-1 rounded-chip px-2 text-sm font-semibold text-ink-soft hover:bg-sand-100 hover:text-ink" @click="open = !open" :aria-expanded="open" aria-controls="stores-campari">+2 stores <svg class="size-4 transition" :class="open && 'rotate-180'" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                <ul id="stores-campari" class="more-stores mt-1 w-full overflow-hidden rounded-sm border border-line bg-paper" x-show="open" x-cloak x-transition.opacity>
+                  <li class="flex items-center justify-between gap-3 px-3 py-2"><span class="text-sm"><span class="font-semibold">Island Cellar</span><span class="block text-ink-soft"><span class="font-semibold text-success-700">Lowest price</span> &middot; Same day, south Bali</span></span><a class="buy-chip buy-chip--quiet" href="/go/campari-750-islandcellar?r=negroni&amp;p=more_stores" target="_blank" rel="sponsored nofollow noopener" data-offer="campari-750-islandcellar" data-placement="more_stores"><span>Buy</span><span class="tabular-nums">Rp 449k</span><span class="sr-only"> Campari 750 ml at Island Cellar (opens retailer in a new tab)</span></a></li>
+                  <li class="flex items-center justify-between gap-3 border-t border-line px-3 py-2"><span class="text-sm"><span class="font-semibold">Bottle Bay</span><span class="block text-ink-soft">Next day, all Bali</span></span><a class="buy-chip buy-chip--quiet" href="/go/campari-750-bottlebay?r=negroni&amp;p=more_stores" target="_blank" rel="sponsored nofollow noopener" data-offer="campari-750-bottlebay" data-placement="more_stores"><span>Buy</span><span class="tabular-nums">Rp 472k</span><span class="sr-only"> Campari 750 ml at Bottle Bay (opens retailer in a new tab)</span></a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="ingredient-line grid grid-cols-[3.75rem_1fr] gap-x-3 py-4 sm:grid-cols-[4.75rem_1fr]">
+            <span class="font-display text-lg font-semibold tabular-nums leading-7" x-text="amt(30)">30 ml</span>
+            <div class="min-w-0">
+              <p class="font-semibold leading-7">Sweet vermouth</p>
+              <p class="text-sm text-ink-soft">Martini Rosso, 750 ml &middot; Go Drinks</p>
+              <div class="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1" x-data="{ open: false }">
+                <a class="buy-chip" href="/go/martini-rosso-750-godrinks?r=negroni&amp;p=ingredient_list" target="_blank" rel="sponsored nofollow noopener" data-offer="martini-rosso-750-godrinks" data-placement="ingredient_list"><svg class="size-4" aria-hidden="true"><use href="#i-bag"/></svg><span>Buy</span><span class="buy-chip__price">Rp 245k</span><span class="sr-only"> Martini Rosso 750 ml at Go Drinks, Rp 245.000 (opens retailer in a new tab)</span></a>
+                <button type="button" class="inline-flex min-h-11 items-center gap-1 rounded-chip px-2 text-sm font-semibold text-ink-soft hover:bg-sand-100 hover:text-ink" @click="open = !open" :aria-expanded="open" aria-controls="stores-vermouth">+1 store <svg class="size-4 transition" :class="open && 'rotate-180'" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                <ul id="stores-vermouth" class="more-stores mt-1 w-full overflow-hidden rounded-sm border border-line bg-paper" x-show="open" x-cloak x-transition.opacity>
+                  <li class="flex items-center justify-between gap-3 px-3 py-2"><span class="text-sm"><span class="font-semibold">Bottle Bay</span><span class="block text-ink-soft"><span class="font-semibold text-success-700">Lowest price</span> &middot; Next day, all Bali</span></span><a class="buy-chip buy-chip--quiet" href="/go/martini-rosso-750-bottlebay?r=negroni&amp;p=more_stores" target="_blank" rel="sponsored nofollow noopener" data-offer="martini-rosso-750-bottlebay" data-placement="more_stores"><span>Buy</span><span class="tabular-nums">Rp 239k</span><span class="sr-only"> Martini Rosso 750 ml at Bottle Bay (opens retailer in a new tab)</span></a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <!-- Not buyable (no Offer) = no chip, never a dead button -->
+          <li class="ingredient-line grid grid-cols-[3.75rem_1fr] gap-x-3 py-4 sm:grid-cols-[4.75rem_1fr]">
+            <span class="font-display text-lg font-semibold leading-7" x-text="count(1)">1</span>
+            <div><p class="font-semibold leading-7">Large ice cube</p><p class="text-sm text-ink-soft">Plus a glass full of cubes for stirring</p></div>
+          </li>
+          <li class="ingredient-line grid grid-cols-[3.75rem_1fr] gap-x-3 py-4 sm:grid-cols-[4.75rem_1fr]">
+            <span class="font-display text-lg font-semibold leading-7" x-text="count(1)">1</span>
+            <div><p class="font-semibold leading-7">Strip of orange peel <span class="tag ml-1 bg-sand-200 align-middle text-ink-soft">Garnish</span></p><p class="text-sm text-ink-soft">Fresh, from any market or Pepito</p></div>
+          </li>
+        </ul>
+
+        <!-- Blade: <x-buy-all :recipe="$recipe" retailer="go-drinks" /> -->
+        <div class="buy-all mt-5">
+          <a href="/go/cart/negroni-godrinks?r=negroni&amp;p=buy_all_button" target="_blank" rel="sponsored nofollow noopener" data-event="buy_all_click" data-item-count="3"
+             class="btn btn-primary btn-lg w-full justify-between rounded-card pl-5 pr-3 text-left">
+            <span class="flex items-center gap-3"><svg class="size-6" aria-hidden="true"><use href="#i-bag"/></svg><span>Buy all ingredients<span class="block text-sm font-semibold text-white/85">3 bottles, one cart</span></span></span>
+            <span class="shrink-0 whitespace-nowrap rounded-chip bg-white/20 px-3 py-1.5 tabular-nums">Rp 999k</span>
+            <span class="sr-only">(opens Go Drinks in a new tab)</span>
+          </a>
+          <p class="mt-3 flex items-start gap-2 text-xs text-ink-soft"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-truck"/></svg><span>Enough for about 25 Negronis. Delivery in under 60 minutes in Seminyak and Canggu. Prices checked today, 09:00 WITA.</span></p>
+        </div>
+
+        <p class="mt-5 border-t border-line pt-4 text-sm text-ink-soft"><span class="font-semibold text-ink">You will need:</span> <a href="/bar/mixing-glass" class="link">mixing glass</a>, <a href="/bar/bar-spoon" class="link">bar spoon</a>, <a href="/bar/strainer" class="link">strainer</a> and a <a href="/bar/rocks-glass" class="link">rocks glass</a>.</p>
+      </section>
+    </aside>
+
+    <!-- 2b. Method, garnish and tips -->
+    <div class="lg:col-span-7">
+      <section class="steps" aria-labelledby="steps-title">
+        <p class="eyebrow text-sunset-700">Method</p>
+        <h2 id="steps-title" class="mt-2 text-display-md">How to make a Negroni</h2>
+        <ol class="mt-6 space-y-6" role="list">
+          <li class="grid grid-cols-[3rem_1fr] gap-4 border-b border-line pb-6">
+            <span class="font-display text-[2.75rem] font-medium italic leading-none text-sunset-600" aria-hidden="true">1</span>
+            <div><h3 class="text-title font-semibold">Chill the glass</h3><p class="mt-1.5 text-ink-soft">Put a rocks glass in the freezer for 10 minutes, or fill it with ice and water while you mix. In Bali heat this one step keeps the drink cold to the last sip.</p></div>
+          </li>
+          <li class="grid grid-cols-[3rem_1fr] gap-4 border-b border-line pb-6">
+            <span class="font-display text-[2.75rem] font-medium italic leading-none text-sunset-600" aria-hidden="true">2</span>
+            <div><h3 class="text-title font-semibold">Build in a mixing glass</h3><p class="mt-1.5 text-ink-soft">Fill a mixing glass two-thirds with ice. Pour in <strong class="font-semibold text-ink" x-text="amt(30)">30 ml</strong> each of gin, Campari and sweet vermouth.</p></div>
+          </li>
+          <li class="grid grid-cols-[3rem_1fr] gap-4 border-b border-line pb-6">
+            <span class="font-display text-[2.75rem] font-medium italic leading-none text-sunset-600" aria-hidden="true">3</span>
+            <div><h3 class="text-title font-semibold">Stir for 20 to 30 seconds</h3><p class="mt-1.5 text-ink-soft">Stir smoothly with a bar spoon until the outside of the glass feels very cold. Stirring, not shaking, keeps it clear and silky.</p></div>
+          </li>
+          <li class="grid grid-cols-[3rem_1fr] gap-4">
+            <span class="font-display text-[2.75rem] font-medium italic leading-none text-sunset-600" aria-hidden="true">4</span>
+            <div><h3 class="text-title font-semibold">Strain and garnish</h3><p class="mt-1.5 text-ink-soft">Empty the chilled glass, add one large ice cube and strain the drink over it. Twist the orange peel over the top so the oils spray onto the surface, run it around the rim and drop it in.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="garnish-tips mt-12 grid gap-4 sm:grid-cols-2" aria-labelledby="tips-title">
+        <h2 id="tips-title" class="sr-only">Garnish and tips</h2>
+        <div class="rounded-card bg-sunset-50 p-6">
+          <p class="eyebrow text-sunset-700">Garnish</p>
+          <p class="mt-3 font-display text-xl leading-snug">A wide strip of orange peel, with as little white pith as possible.</p>
+          <p class="mt-2 text-sm text-ink-soft">Use a vegetable peeler. Local jeruk work fine; a thicker skin gives more oil.</p>
+        </div>
+        <div class="rounded-card border border-line p-6">
+          <p class="eyebrow text-sunset-700">Bartender tips</p>
+          <ul class="mt-3 space-y-3 text-[0.9375rem]" role="list">
+            <li class="flex gap-2.5"><svg class="mt-0.5 size-5 shrink-0 text-sunset-600" aria-hidden="true"><use href="#i-check"/></svg>One big cube melts slower than small ones, so the drink stays strong and cold.</li>
+            <li class="flex gap-2.5"><svg class="mt-0.5 size-5 shrink-0 text-sunset-600" aria-hidden="true"><use href="#i-check"/></svg>Keep opened vermouth in the fridge and finish it within a month. It is wine, and it fades.</li>
+            <li class="flex gap-2.5"><svg class="mt-0.5 size-5 shrink-0 text-sunset-600" aria-hidden="true"><use href="#i-check"/></svg>Too bitter? Go 40 ml gin, 20 ml Campari, 30 ml vermouth.</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="variations lg:col-span-12" aria-labelledby="var-title">
+      <p class="eyebrow text-sunset-700">Variations</p>
+      <h2 id="var-title" class="mt-2 text-display-md">Swap one bottle, get a new drink</h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        <li class="group relative flex items-center gap-4 rounded-card border border-line bg-sand-50 p-3 hover:border-ink-soft hover:shadow-card">
+          <div class="w-20 shrink-0 overflow-hidden rounded-sm"><div class="ph aspect-square [--glass-w:56%] [--glass-y:4%]" data-photo-slot style="--ph-sky:#EFB27E;--ph-sky2:#A6402A;--ph-sea:#3E1A12;--ph-sea2:#22100B;--liquid:#8F2A1C;--garnish:#F2A93B"><svg class="ph-glass" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-rocks"/></svg><!-- <img class="ph-img" src="/media/recipes/boulevardier-800.webp" srcset="/media/recipes/boulevardier-480.webp 480w, /media/recipes/boulevardier-800.webp 800w, /media/recipes/boulevardier-1200.webp 1200w" sizes="(min-width: 768px) 33vw, 50vw" width="800" height="1000" alt="Boulevardier" loading="lazy" decoding="async"> --></div></div>
+          <div><h3 class="font-display text-lg font-semibold"><a href="/recipes/boulevardier" class="card-link">Boulevardier</a></h3><p class="text-sm text-ink-soft">Swap gin for bourbon. Richer, rounder.</p></div>
+        </li>
+        <li class="group relative flex items-center gap-4 rounded-card border border-line bg-sand-50 p-3 hover:border-ink-soft hover:shadow-card">
+          <div class="w-20 shrink-0 overflow-hidden rounded-sm"><div class="ph aspect-square [--glass-w:56%] [--glass-y:4%]" data-photo-slot style="--ph-sky:#FFD3A6;--ph-sky2:#D9502E;--ph-sea:#5A2016;--ph-sea2:#33110A;--liquid:#D2412A;--garnish:#F2A93B"><svg class="ph-glass" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-wine"/></svg><!-- <img class="ph-img" src="/media/recipes/negroni-sbagliato-800.webp" srcset="/media/recipes/negroni-sbagliato-480.webp 480w, /media/recipes/negroni-sbagliato-800.webp 800w, /media/recipes/negroni-sbagliato-1200.webp 1200w" sizes="(min-width: 768px) 33vw, 50vw" width="800" height="1000" alt="Negroni Sbagliato" loading="lazy" decoding="async"> --></div></div>
+          <div><h3 class="font-display text-lg font-semibold"><a href="/recipes/negroni-sbagliato" class="card-link">Negroni Sbagliato</a></h3><p class="text-sm text-ink-soft">Swap gin for prosecco. Lighter, fizzy.</p></div>
+        </li>
+        <li class="group relative flex items-center gap-4 rounded-card border border-line bg-sand-50 p-3 hover:border-ink-soft hover:shadow-card">
+          <div class="w-20 shrink-0 overflow-hidden rounded-sm"><div class="ph aspect-square [--glass-w:56%] [--glass-y:4%]" data-photo-slot style="--ph-sky:#FFD08A;--ph-sky2:#D8582F;--ph-sea:#4F2218;--ph-sea2:#2E120C;--liquid:#C2361F;--garnish:#9CC46B"><svg class="ph-glass" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-rocks"/></svg><!-- <img class="ph-img" src="/media/recipes/arak-negroni-800.webp" srcset="/media/recipes/arak-negroni-480.webp 480w, /media/recipes/arak-negroni-800.webp 800w, /media/recipes/arak-negroni-1200.webp 1200w" sizes="(min-width: 768px) 33vw, 50vw" width="800" height="1000" alt="Arak Negroni" loading="lazy" decoding="async"> --></div></div>
+          <div><h3 class="font-display text-lg font-semibold"><a href="/recipes/arak-negroni" class="card-link">Arak Negroni</a></h3><p class="text-sm text-ink-soft">Swap gin for licensed Bali arak.</p></div>
+        </li>
+        <li class="group relative flex items-center gap-4 rounded-card border border-line bg-sand-50 p-3 hover:border-ink-soft hover:shadow-card">
+          <div class="w-20 shrink-0 overflow-hidden rounded-sm"><div class="ph aspect-square [--glass-w:56%] [--glass-y:4%]" data-photo-slot style="--ph-sky:#FBEBC0;--ph-sky2:#E3B85A;--ph-sea:#4E3A16;--ph-sea2:#2E220C;--liquid:#F2D27A;--garnish:#9CC46B"><svg class="ph-glass" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-rocks"/></svg><!-- <img class="ph-img" src="/media/recipes/white-negroni-800.webp" srcset="/media/recipes/white-negroni-480.webp 480w, /media/recipes/white-negroni-800.webp 800w, /media/recipes/white-negroni-1200.webp 1200w" sizes="(min-width: 768px) 33vw, 50vw" width="800" height="1000" alt="White Negroni" loading="lazy" decoding="async"> --></div></div>
+          <div><h3 class="font-display text-lg font-semibold"><a href="/recipes/white-negroni" class="card-link">White Negroni</a></h3><p class="text-sm text-ink-soft">Suze and Lillet Blanc. Golden, herbal.</p></div>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- 3. RELATED -->
+  <section class="related mx-auto mt-16 max-w-page px-4 md:mt-24 md:px-6" aria-labelledby="rel-title">
+    <div class="flex items-end justify-between gap-4 border-b border-line pb-4">
+      <div><p class="eyebrow text-sunset-700">If you like this</p><h2 id="rel-title" class="mt-2 text-display-md">Related recipes</h2></div>
+      <a href="/cocktails/gin" class="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-semibold text-sunset-700 hover:underline">All gin cocktails <svg class="size-5" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6">
+      <article class="recipe-card group relative" data-diff="easy" data-time="2" data-tags="highball brunch">
+  <div class="relative overflow-hidden rounded-photo"><div class="ph aspect-[4/5] transition duration-500 ease-out group-hover:scale-[1.03]" data-photo-slot style="--ph-sky:#FFD5B0;--ph-sky2:#E0623A;--ph-sea:#5A2216;--ph-sea2:#33120B;--liquid:#D94A2A;--garnish:#F2A93B"><svg class="ph-glass" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-highball"/></svg><!-- <img class="ph-img" src="/media/recipes/americano-800.webp" srcset="/media/recipes/americano-480.webp 480w, /media/recipes/americano-800.webp 800w, /media/recipes/americano-1200.webp 1200w" sizes="(min-width: 768px) 33vw, 50vw" width="800" height="1000" alt="Americano" loading="lazy" decoding="async"> --></div></div>
+  <div class="pt-4">
+    <p class="eyebrow text-sunset-700">Aperitivo &middot; Low ABV</p>
+    <h3 class="mt-1.5 text-title font-semibold"><a href="/recipes/americano" class="card-link rounded-sm">Americano</a></h3>
+    <p class="mt-1.5 line-clamp-2 text-[0.9375rem] text-ink-soft">Campari, sweet vermouth and soda. Long and gentle.</p>
+    <p class="mt-3 flex items-center gap-4 text-xs font-semibold text-ink-soft">
+      <span class="inline-flex items-center gap-1.5"><svg class="size-4" aria-hidden="true"><use href="#i-clock"/></svg>2 min</span>
+      <span class="inline-flex items-center gap-1.5"><svg class="size-4" aria-hidden="true"><use href="#i-gauge"/></svg>Easy</span>
+    </p>
+  </div>
+</article>
+      <article class="recipe-card group relative" data-diff="easy" data-time="3" data-tags="highball sunset brunch">
+  <div class="relative overflow-hidden rounded-photo"><div class="ph aspect-[4/5] transition duration-500 ease-out group-hover:scale-[1.03]" data-photo-slot style="--ph-sky:#FFDDB0;--ph-sky2:#F06B2B;--ph-sea:#6A2A12;--ph-sea2:#3D1608;--liquid:#F2622A;--garnish:#F2A93B"><svg class="ph-glass" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-wine"/></svg><!-- <img class="ph-img" src="/media/recipes/aperol-spritz-800.webp" srcset="/media/recipes/aperol-spritz-480.webp 480w, /media/recipes/aperol-spritz-800.webp 800w, /media/recipes/aperol-spritz-1200.webp 1200w" sizes="(min-width: 768px) 33vw, 50vw" width="800" height="1000" alt="Aperol Spritz" loading="lazy" decoding="async"> --></div></div>
+  <div class="pt-4">
+    <p class="eyebrow text-sunset-700">Wine &middot; Spritz</p>
+    <h3 class="mt-1.5 text-title font-semibold"><a href="/recipes/aperol-spritz" class="card-link rounded-sm">Aperol Spritz</a></h3>
+    <p class="mt-1.5 line-clamp-2 text-[0.9375rem] text-ink-soft">Three, two, one: prosecco, Aperol and soda.</p>
+    <p class="mt-3 flex items-center gap-4 text-xs font-semibold text-ink-soft">
+      <span class="inline-flex items-center gap-1.5"><svg class="size-4" aria-hidden="true"><use href="#i-clock"/></svg>3 min</span>
+      <span class="inline-flex items-center gap-1.5"><svg class="size-4" aria-hidden="true"><use href="#i-gauge"/></svg>Easy</span>
+    </p>
+  </div>
+</article>
+      <div class="hidden md:block"><article class="recipe-card group relative" data-diff="medium" data-time="4" data-tags="stirred date-night">
+  <div class="relative overflow-hidden rounded-photo"><div class="ph aspect-[4/5] transition duration-500 ease-out group-hover:scale-[1.03]" data-photo-slot style="--ph-sky:#F2C48D;--ph-sky2:#B4652A;--ph-sea:#3E2412;--ph-sea2:#24140A;--liquid:#C8741F;--garnish:#F2A93B"><svg class="ph-glass" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-rocks"/></svg><!-- <img class="ph-img" src="/media/recipes/old-fashioned-800.webp" srcset="/media/recipes/old-fashioned-480.webp 480w, /media/recipes/old-fashioned-800.webp 800w, /media/recipes/old-fashioned-1200.webp 1200w" sizes="(min-width: 768px) 33vw, 50vw" width="800" height="1000" alt="Old Fashioned" loading="lazy" decoding="async"> --></div></div>
+  <div class="pt-4">
+    <p class="eyebrow text-sunset-700">Whisky &middot; Classic</p>
+    <h3 class="mt-1.5 text-title font-semibold"><a href="/recipes/old-fashioned" class="card-link rounded-sm">Old Fashioned</a></h3>
+    <p class="mt-1.5 line-clamp-2 text-[0.9375rem] text-ink-soft">Bourbon, a sugar cube and the oils of an orange peel.</p>
+    <p class="mt-3 flex items-center gap-4 text-xs font-semibold text-ink-soft">
+      <span class="inline-flex items-center gap-1.5"><svg class="size-4" aria-hidden="true"><use href="#i-clock"/></svg>4 min</span>
+      <span class="inline-flex items-center gap-1.5"><svg class="size-4" aria-hidden="true"><use href="#i-gauge"/></svg>Medium</span>
+    </p>
+  </div>
+</article></div>
+    </div>
+  </section>
+
+  <!-- 4. FAQ (native details: accessible, no JS) -->
+  <section class="faq-section mx-auto mt-16 max-w-page px-4 md:mt-24 md:px-6" aria-labelledby="faq-title">
+    <div class="grid gap-6 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4"><p class="eyebrow text-sunset-700">Questions</p><h2 id="faq-title" class="mt-2 text-display-md">Negroni FAQ</h2></div>
+      <div class="divide-y divide-line border-y border-line lg:col-span-8">
+        <!-- Blade: <x-faq-item :q="$q" :a="$a" /> -->
+        <details class="faq group py-1" open>
+          <summary class="flex min-h-14 items-center justify-between gap-4 py-3 font-display text-xl font-medium">Can I make a Negroni without Campari?<span class="faq-icon grid size-9 shrink-0 place-items-center rounded-full border border-line transition"><svg class="size-4" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="prose-gd pb-5 pr-12 text-ink-soft"><p>Yes. Aperol makes a softer, sweeter version, and any red Italian bitter works. It will not taste quite as dry, so cut the vermouth slightly.</p></div>
+        </details>
+        <details class="faq group py-1">
+          <summary class="flex min-h-14 items-center justify-between gap-4 py-3 font-display text-xl font-medium">Should a Negroni be shaken or stirred?<span class="faq-icon grid size-9 shrink-0 place-items-center rounded-full border border-line transition"><svg class="size-4" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="prose-gd pb-5 pr-12 text-ink-soft"><p>Stirred. It is all spirits, no juice, so stirring chills it without clouding it with air bubbles.</p></div>
+        </details>
+        <details class="faq group py-1">
+          <summary class="flex min-h-14 items-center justify-between gap-4 py-3 font-display text-xl font-medium">How strong is a Negroni?<span class="faq-icon grid size-9 shrink-0 place-items-center rounded-full border border-line transition"><svg class="size-4" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="prose-gd pb-5 pr-12 text-ink-soft"><p>About 24% ABV once stirred, or roughly 1.5 standard drinks per glass. Sip it slowly, drink water alongside and never drink and ride.</p></div>
+        </details>
+        <details class="faq group py-1">
+          <summary class="flex min-h-14 items-center justify-between gap-4 py-3 font-display text-xl font-medium">Where can I buy Campari in Bali?<span class="faq-icon grid size-9 shrink-0 place-items-center rounded-full border border-line transition"><svg class="size-4" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="prose-gd pb-5 pr-12 text-ink-soft"><p>Licensed bottle shops in Seminyak, Canggu and Sanur stock it, and Go Drinks delivers across south Bali. See <a href="/ingredients/campari">all Campari prices in Bali</a>, ranked from cheapest.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky mobile bar: appears once the ingredient list has scrolled above the viewport -->
+  <!-- Blade: <x-sticky-buy-bar :recipe="$recipe" /> -->
+  <div class="sticky-buy-bar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-bar lg:hidden"
+       x-show="showBar && $store.site.ageOk && $store.site.consent !== null" x-cloak
+       x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-y-full" x-transition:leave="transition duration-200" x-transition:leave-end="translate-y-full">
+    <div class="mx-auto flex max-w-xl items-center gap-3">
+      <a href="#ingredients" class="min-w-0 flex-1 rounded-sm">
+        <span class="block truncate text-xs font-semibold text-ink-soft">3 bottles &middot; Go Drinks</span>
+        <span class="block font-display text-lg font-semibold tabular-nums">Rp 999.000</span>
+      </a>
+      <a href="/go/cart/negroni-godrinks?r=negroni&amp;p=sticky_bar" target="_blank" rel="sponsored nofollow noopener" data-event="buy_all_click" class="btn btn-primary shrink-0">
+        <svg class="size-5" aria-hidden="true"><use href="#i-bag"/></svg>Get the ingredients<span class="sr-only"> (opens Go Drinks in a new tab)</span>
+      </a>
+    </div>
+  </div>
+</article>
+
+<div class="mt-16 md:mt-24"><!-- Blade: <x-newsletter placement="footer_band" /> -->
+<section class="newsletter px-4 md:px-6" aria-labelledby="nl-title">
+  <div class="relative mx-auto max-w-page overflow-hidden rounded-photo bg-sunset-600 px-6 py-10 text-white md:px-12 md:py-14 on-dark">
+    <div class="pointer-events-none absolute -right-24 -top-24 size-80 rounded-full bg-mango-400/15 md:-right-10 md:size-[26rem]" aria-hidden="true"></div>
+    <div class="relative grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-end">
+      <div>
+        <p class="eyebrow text-sunset-50">The Friday Pour</p>
+        <h2 id="nl-title" class="mt-3 text-display-md text-white">One new recipe every Friday, <em class="font-normal">timed for sunset.</em></h2>
+        <p class="mt-3 max-w-md text-white/90">Seasonal drinks, what is cheap in Bali this week and one bar trick. No spam, unsubscribe in one tap.</p>
+      </div>
+      <form action="/newsletter" method="post" class="w-full" x-data="{ sent: false }" @submit.prevent="sent = true">
+        <div x-show="!sent">
+          <label for="nl-email" class="mb-2 block text-sm font-semibold">Email address</label>
+          <div class="flex flex-col gap-3 sm:flex-row">
+            <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" class="h-12 min-w-0 rounded-chip sm:flex-1 border-0 bg-white px-5 text-ink placeholder:text-ink-soft">
+            <button type="submit" class="btn btn-ink h-12">Subscribe</button>
+          </div>
+          <p class="mt-3 text-xs text-white/90">By subscribing you confirm you are 21 or older. We will email you once to confirm. See our <a href="/privacy" class="underline underline-offset-2">privacy policy</a>.</p>
+        </div>
+        <p x-show="sent" x-cloak class="flex items-center gap-2 font-semibold" role="status"><svg class="size-5" aria-hidden="true"><use href="#i-check"/></svg> Check your inbox to confirm your subscription.</p>
+      </form>
+    </div>
+  </div>
+</section></div>
+</main>
+
+<!-- Blade: <x-site-footer /> -->
+<footer class="site-footer mt-16 bg-lava-900 text-paper on-dark md:mt-24">
+  <div class="mx-auto max-w-page px-4 pb-8 pt-14 md:px-6">
+    <div class="grid gap-10 md:grid-cols-[1.4fr_repeat(3,1fr)]">
+      <div>
+        <a href="/" class="inline-flex min-h-11 items-center gap-2" aria-label="grabdrinks home">
+          <svg class="size-9" aria-hidden="true"><use href="#logo-mark"/></svg>
+          <span class="font-display text-2xl font-semibold">grab<em class="font-medium text-mango-400">drinks</em></span>
+        </a>
+        <p class="mt-4 max-w-xs text-sm leading-relaxed text-on-dark-soft">Cocktail and mocktail recipes for Bali evenings, with every bottle one tap from a licensed Bali store.</p>
+        <a href="https://instagram.com/" class="mt-4 inline-flex min-h-11 items-center gap-2 text-sm font-semibold hover:text-mango-300" rel="noopener" target="_blank"><svg class="size-5" aria-hidden="true"><use href="#i-instagram"/></svg> Instagram</a>
+      </div>
+      <nav aria-labelledby="f-explore">
+        <h2 id="f-explore" class="eyebrow font-sans text-mango-300">Explore</h2>
+        <ul class="mt-3 text-sm">
+          <li><a href="/cocktails" class="inline-flex min-h-11 items-center hover:text-mango-300">All cocktails</a></li>
+          <li><a href="/mocktails" class="inline-flex min-h-11 items-center hover:text-mango-300">Mocktails</a></li>
+          <li><a href="/occasions/sunset" class="inline-flex min-h-11 items-center hover:text-mango-300">Sunset drinks</a></li>
+          <li><a href="/guides" class="inline-flex min-h-11 items-center hover:text-mango-300">Guides</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-spirits">
+        <h2 id="f-spirits" class="eyebrow font-sans text-mango-300">By spirit</h2>
+        <ul class="mt-3 grid grid-cols-2 gap-x-4 text-sm md:grid-cols-1">
+          <li><a href="/cocktails/gin" class="inline-flex min-h-11 items-center hover:text-mango-300">Gin</a></li>
+          <li><a href="/cocktails/rum" class="inline-flex min-h-11 items-center hover:text-mango-300">Rum</a></li>
+          <li><a href="/cocktails/tequila" class="inline-flex min-h-11 items-center hover:text-mango-300">Tequila</a></li>
+          <li><a href="/cocktails/arak" class="inline-flex min-h-11 items-center hover:text-mango-300">Arak</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="f-about">
+        <h2 id="f-about" class="eyebrow font-sans text-mango-300">grabdrinks</h2>
+        <ul class="mt-3 grid grid-cols-2 gap-x-4 text-sm md:grid-cols-1">
+          <li><a href="/about" class="inline-flex min-h-11 items-center hover:text-mango-300">About us</a></li>
+          <li><a href="/disclosure" class="inline-flex min-h-11 items-center hover:text-mango-300">Affiliate disclosure</a></li>
+          <li><a href="/privacy" class="inline-flex min-h-11 items-center hover:text-mango-300">Privacy and cookies</a></li>
+          <li><a href="/responsible-drinking" class="inline-flex min-h-11 items-center hover:text-mango-300">Responsible drinking</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="mt-12 border-t border-white/15 pt-6">
+      <p class="max-w-3xl text-sm leading-relaxed text-on-dark-soft"><strong class="font-semibold text-paper">How we make money.</strong> grabdrinks is reader-supported. Buy buttons send you to licensed retailers such as our partner store Go Drinks, and we may earn a commission or share in the sale. It never changes the price you pay. Prices are checked daily but can change at the store. <a href="/disclosure" class="underline underline-offset-2 hover:text-mango-300">Read our disclosure</a>.</p>
+      <div class="mt-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+        <p class="inline-flex items-center gap-3 font-display text-lg">
+          <span class="inline-grid size-10 place-items-center rounded-full border-2 border-mango-400 font-sans text-sm font-bold text-mango-400">21+</span>
+          Drink responsibly, 21+. Never drink and ride.
+        </p>
+        <p class="text-xs text-on-dark-soft">&copy; 2026 grabdrinks.com &middot; Made in Bali &middot; We sell nothing ourselves; all purchases are with licensed retailers.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- Blade: <x-age-gate /> — shown until confirmed, remembered 30 days. Content stays in the DOM for crawlers. -->
+<div class="age-gate fixed inset-0 z-[60] grid place-items-end bg-lava-900/80 p-0 sm:place-items-center sm:p-6"
+     x-data x-show="!$store.site.ageOk" x-cloak x-transition.opacity
+     x-effect="document.documentElement.classList.toggle('overflow-hidden', !$store.site.ageOk)"
+     role="dialog" aria-modal="true" aria-labelledby="age-title" aria-describedby="age-desc">
+  <div class="w-full max-w-md overflow-hidden rounded-t-photo bg-paper shadow-lift sm:rounded-photo"
+       x-init="$nextTick(() => !$store.site.ageOk && $el.querySelector('[data-autofocus]')?.focus())">
+    <div class="ph h-36 sm:h-40" style="--ph-sky:#F7C873;--ph-sky2:#DD5B2E;--ph-sea:#6B2A3A;--ph-sea2:#2A1C17" aria-hidden="true"></div>
+    <div class="px-6 pb-7 pt-6 sm:px-8" x-show="!$store.site.underage">
+      <p class="eyebrow text-sunset-600">Welcome to grabdrinks</p>
+      <h2 id="age-title" class="mt-2 text-display-sm sm:text-[1.875rem]">Are you 21 or older?</h2>
+      <p id="age-desc" class="mt-2 text-ink-soft">Our recipes and shop links are for adults of legal drinking age in Indonesia. We will remember your answer on this device for 30 days.</p>
+      <div class="mt-6 grid gap-3">
+        <button type="button" class="btn btn-primary btn-lg w-full" data-autofocus @click="$store.site.confirmAge()">Yes, I am 21 or older</button>
+        <button type="button" class="btn btn-outline btn-lg w-full" @click="$store.site.underage = true">No, I am under 21</button>
+      </div>
+      <p class="mt-4 text-xs text-ink-soft">By entering you agree to our <a href="/privacy" class="link">privacy policy</a>. Please drink responsibly.</p>
+    </div>
+    <div class="px-6 pb-8 pt-6 sm:px-8" x-show="$store.site.underage" x-cloak role="alert">
+      <h2 class="text-display-sm">Come back when you are 21.</h2>
+      <p class="mt-2 text-ink-soft">Thanks for being honest. grabdrinks is for adults only. Our responsible drinking page explains why.</p>
+      <a href="/responsible-drinking" class="btn btn-ink mt-6 w-full">Read about responsible drinking</a>
+    </div>
+  </div>
+</div>
+
+<!-- Blade: <x-cookie-consent /> — shown after the age gate; GA4 / Meta pixel load only after "Accept". Reject has equal weight. -->
+<div class="cookie-banner fixed inset-x-3 bottom-3 z-50 sm:inset-x-auto sm:left-6 sm:bottom-6 sm:max-w-md"
+     x-data x-show="$store.site.ageOk && $store.site.consent === null" x-cloak
+     x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-y-6 opacity-0"
+     role="region" aria-label="Cookie consent">
+  <div class="rounded-card border border-line bg-paper p-5 shadow-lift">
+    <p class="font-display text-lg font-semibold">A quick word on cookies</p>
+    <p class="mt-1.5 text-sm text-ink-soft">We use analytics cookies to see which recipes you like. They only switch on if you say yes. <a href="/privacy#cookies" class="link">Cookie settings</a></p>
+    <div class="mt-4 grid grid-cols-2 gap-3">
+      <button type="button" class="btn btn-outline" @click="$store.site.setConsent('denied')">Reject</button>
+      <button type="button" class="btn btn-ink" @click="$store.site.setConsent('granted')">Accept</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* Blade: resources/js/recipe-page.js — base amounts come from data in the Blade view */
+  function recipePage() {
+    return {
+      servings: 1, unit: 'ml', showBar: false, shared: false,
+      amt(ml) {
+        const v = ml * this.servings;
+        if (this.unit === 'ml') return `${Math.round(v)} ml`;
+        const q = Math.round((v / 29.57) * 4) / 4, whole = Math.floor(q), frac = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[q - whole] || '';
+        return `${whole || (frac ? '' : '0')}${frac} oz`;
+      },
+      count(n) { return String(n * this.servings); },
+      /* Show the bar once the whole ingredient card is above the viewport. rAF-throttled passive scroll
+         (an IntersectionObserver misses jumps such as anchor links or restored scroll positions). */
+      watchList() {
+        let ticking = false;
+        const check = () => { this.showBar = this.$refs.list.getBoundingClientRect().bottom < 0; ticking = false; };
+        addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+        check();
+      },
+      async share() {
+        try { if (navigator.share) { await navigator.share({ title: 'Negroni recipe', url: location.href }); } else { await navigator.clipboard.writeText(location.href); this.shared = true; setTimeout(() => this.shared = false, 2000); } } catch (e) {}
+      },
+    };
+  }
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Recipe","name":"Negroni","description":"Equal parts gin, Campari and sweet vermouth, stirred over ice.","image":["https://grabdrinks.com/media/recipes/negroni-1200.webp"],"prepTime":"PT2M","totalTime":"PT2M","recipeYield":"1 drink","recipeCategory":"Cocktail","recipeCuisine":"Italian","keywords":"gin cocktail, Campari, aperitivo","recipeIngredient":["30 ml London dry gin","30 ml Campari","30 ml sweet vermouth","1 large ice cube","1 strip orange peel"],"recipeInstructions":[{"@type":"HowToStep","text":"Chill a rocks glass."},{"@type":"HowToStep","text":"Add gin, Campari and sweet vermouth to a mixing glass with ice."},{"@type":"HowToStep","text":"Stir for 20 to 30 seconds."},{"@type":"HowToStep","text":"Strain over one large ice cube and garnish with orange peel."}]},
+ {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://grabdrinks.com/"},{"@type":"ListItem","position":2,"name":"Cocktails","item":"https://grabdrinks.com/cocktails"},{"@type":"ListItem","position":3,"name":"Gin","item":"https://grabdrinks.com/cocktails/gin"},{"@type":"ListItem","position":4,"name":"Negroni"}]}
+]}
+</script>
+</body>
+</html>

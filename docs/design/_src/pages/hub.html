@@ -1,0 +1,210 @@
+<!-- @title: Gin Cocktails – 38 Easy Gin Drinks to Make in Bali | GrabDrinks -->
+<!-- @description: The best gin cocktails to make at home in Bali, from a two-minute Negroni to a villa gin punch. Filter by time, occasion and style, and buy the gin in one tap. -->
+<!-- @nav: cocktails -->
+<body class="min-h-screen">
+[[include:sprite]]
+[[include:header]]
+
+<main id="main" x-data="hubFilters()">
+  <!-- HUB HERO: accent colour comes from the spirit (gin = lagoon) -->
+  <header class="hub-hero relative overflow-hidden bg-lagoon-100">
+    <div class="pointer-events-none absolute -right-40 -top-32 size-[30rem] rounded-full bg-white/40" aria-hidden="true"></div>
+    <div class="relative mx-auto max-w-page px-4 pb-10 pt-3 md:px-6 md:pb-14 md:pt-6">
+      <nav aria-label="Breadcrumb" class="breadcrumbs">
+        <ol class="flex flex-wrap items-center text-sm text-ink-soft">
+          <li><a href="/" class="inline-flex min-h-11 items-center hover:text-ink hover:underline">Home</a></li>
+          <li class="flex items-center"><svg class="mx-1 size-4 text-ink-soft/60" aria-hidden="true"><use href="#i-chevron-right"/></svg><a href="/cocktails" class="inline-flex min-h-11 items-center hover:text-ink hover:underline">Cocktails</a></li>
+          <li class="flex items-center"><svg class="mx-1 size-4 text-ink-soft/60" aria-hidden="true"><use href="#i-chevron-right"/></svg><span aria-current="page" class="font-semibold text-ink">Gin</span></li>
+        </ol>
+      </nav>
+      <div class="mt-4 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+        <div class="lg:col-span-7">
+          <p class="eyebrow text-lagoon-700">Spirit hub &middot; 38 recipes</p>
+          <h1 class="mt-3 text-display-lg">Gin cocktails <em class="font-normal text-lagoon-700">for hot evenings</em></h1>
+          <p class="mt-4 max-w-xl text-body-lg text-ink-soft">From a two-minute Negroni to a jug of punch for the villa, these are the gin drinks we make most in Bali. Start with a London dry, keep the tonic in the fridge and buy more ice than you think.</p>
+          <ul class="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-ink-soft">
+            <li class="flex items-center gap-2"><svg class="size-5 text-lagoon-700" aria-hidden="true"><use href="#i-clock"/></svg>21 under 5 minutes</li>
+            <li class="flex items-center gap-2"><svg class="size-5 text-lagoon-700" aria-hidden="true"><use href="#i-gauge"/></svg>29 rated easy</li>
+            <li class="flex items-center gap-2"><svg class="size-5 text-lagoon-700" aria-hidden="true"><use href="#i-sun"/></svg>14 sunset picks</li>
+          </ul>
+        </div>
+
+        <!-- Blade: <x-featured-bottle :product="$hub->featuredProduct" r="cocktails-gin" /> -->
+        <aside class="featured-bottle lg:col-span-5" aria-labelledby="fb-title">
+          <div class="relative flex gap-5 overflow-hidden rounded-card bg-paper p-5 shadow-lift md:p-6">
+            <div class="relative grid w-28 shrink-0 place-items-end overflow-hidden rounded-sm bg-lagoon-100 md:w-32" style="--liquid:#BFE0DA;--garnish:#0E4F55">
+              <svg class="mx-auto h-40 w-auto translate-y-2 md:h-44" viewBox="0 0 120 160" aria-hidden="true"><use href="#g-bottle"/></svg>
+              <!-- <img src="/media/products/gordons-750-400.webp" width="400" height="500" alt="Gordon's London Dry Gin 750 ml bottle" class="absolute inset-0 size-full object-contain p-2" loading="lazy"> -->
+            </div>
+            <div class="min-w-0 flex-1">
+              <p class="eyebrow text-lagoon-700">Our house gin</p>
+              <h2 id="fb-title" class="mt-1.5 font-display text-xl font-semibold leading-snug md:text-2xl">Gordon&rsquo;s London Dry Gin</h2>
+              <p class="mt-1 text-sm text-ink-soft">750 ml &middot; 37.5% ABV &middot; Makes 32 of these recipes</p>
+              <div class="mt-4 flex flex-wrap items-center gap-2">
+                [[chip:gordons-750-godrinks|cocktails-gin|featured_bottle|Rp 289k|Gordon's London Dry Gin 750 ml at Go Drinks, Rp 289.000]]
+              </div>
+              <a href="/ingredients/gordons-london-dry-gin" class="mt-1 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-sunset-700 hover:underline">Compare 4 stores, from Rp 279k <svg class="size-4" aria-hidden="true"><use href="#i-chevron-right"/></svg></a>
+            </div>
+          </div>
+          <p class="mt-2 px-1 text-xs text-ink-soft">We may earn from links on this page. <a href="/disclosure" class="link">How it works</a></p>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <!-- FILTER BAR (mobile: quick chips + sheet; desktop: sidebar) -->
+  <section class="mx-auto max-w-page px-4 md:px-6" aria-labelledby="results-title">
+    <div class="sticky top-16 z-20 -mx-4 border-b border-line bg-paper px-4 py-3 md:top-[4.5rem] md:-mx-6 md:px-6 lg:static lg:mx-0 lg:border-0 lg:bg-transparent lg:px-0 lg:pt-8">
+      <div class="flex items-center gap-3">
+        <h2 id="results-title" class="sr-only">Gin cocktail recipes</h2>
+        <button type="button" class="filter-chip shrink-0 lg:hidden" @click="sheet = true" :aria-expanded="sheet" aria-controls="filters">
+          <svg class="size-5" aria-hidden="true"><use href="#i-sliders"/></svg>Filters<span x-show="active.length" x-cloak class="grid size-5 place-items-center rounded-full bg-sunset-600 text-[0.6875rem] text-white" x-text="active.length"></span>
+        </button>
+        <ul class="scroll-x flex flex-1 gap-2 overflow-x-auto lg:hidden" aria-label="Quick filters">
+          <li><button type="button" class="filter-chip" :aria-pressed="has('diff','easy')" @click="toggle('diff','easy')">Easy</button></li>
+          <li><button type="button" class="filter-chip" :aria-pressed="time === 5" @click="time = time === 5 ? null : 5">Under 5 min</button></li>
+          <li><button type="button" class="filter-chip" :aria-pressed="has('tags','sunset')" @click="toggle('tags','sunset')">Sunset</button></li>
+          <li><button type="button" class="filter-chip" :aria-pressed="has('tags','highball')" @click="toggle('tags','highball')">Highball</button></li>
+          <li><button type="button" class="filter-chip" :aria-pressed="has('tags','villa-party')" @click="toggle('tags','villa-party')">Villa party</button></li>
+        </ul>
+        <p class="hidden text-sm text-ink-soft lg:block" aria-live="polite"><span class="font-semibold text-ink" x-text="count">10</span> of 38 recipes</p>
+        <div class="ml-auto hidden items-center gap-2 lg:flex">
+          <label for="sort" class="text-sm font-semibold">Sort</label>
+          <select id="sort" x-model="sort" class="h-11 rounded-chip border border-line bg-sand-50 pl-4 pr-9 text-sm font-semibold">
+            <option value="popular">Most popular</option>
+            <option value="quick">Quickest first</option>
+            <option value="az">A to Z</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-6 grid gap-8 lg:mt-4 lg:grid-cols-[15rem_1fr] lg:gap-10">
+      <!-- Blade: <x-search-filters :facets="$facets" /> — same markup is the sidebar (lg) and the bottom sheet (mobile) -->
+      <div id="filters" class="lg:static lg:block" :class="sheet ? 'fixed inset-0 z-50 flex items-end' : 'hidden'" role="dialog" aria-modal="true" aria-label="Filter recipes" @keydown.escape.window="sheet = false">
+        <div class="absolute inset-0 bg-lava-900/50 lg:hidden" @click="sheet = false"></div>
+        <form class="relative max-h-[85vh] w-full overflow-y-auto rounded-t-photo bg-paper p-5 pb-28 lg:max-h-none lg:overflow-visible lg:rounded-none lg:bg-transparent lg:p-0" @submit.prevent>
+          <div class="mb-2 flex items-center justify-between lg:hidden">
+            <p class="font-display text-2xl font-semibold">Filters</p>
+            <button type="button" class="icon-btn -mr-2" @click="sheet = false" aria-label="Close filters"><svg class="size-6" aria-hidden="true"><use href="#i-close"/></svg></button>
+          </div>
+          <fieldset class="[&>label]:clear-left border-b border-line py-4 lg:pt-0">
+            <legend class="eyebrow float-left mb-2 w-full text-ink-soft">Difficulty</legend>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="checkbox" class="size-5 accent-sunset-600" value="easy" x-model="diff">Easy <span class="ml-auto text-sm text-ink-soft">29</span></label>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="checkbox" class="size-5 accent-sunset-600" value="medium" x-model="diff">Medium <span class="ml-auto text-sm text-ink-soft">7</span></label>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="checkbox" class="size-5 accent-sunset-600" value="advanced" x-model="diff">Advanced <span class="ml-auto text-sm text-ink-soft">2</span></label>
+          </fieldset>
+          <fieldset class="[&>label]:clear-left border-b border-line py-4">
+            <legend class="eyebrow float-left mb-2 w-full text-ink-soft">Time</legend>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="radio" name="time" class="size-5 accent-sunset-600" :checked="time === null" @change="time = null">Any time</label>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="radio" name="time" class="size-5 accent-sunset-600" :checked="time === 5" @change="time = 5">Under 5 minutes</label>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="radio" name="time" class="size-5 accent-sunset-600" :checked="time === 10" @change="time = 10">Under 10 minutes</label>
+          </fieldset>
+          <fieldset class="[&>label]:clear-left border-b border-line py-4">
+            <legend class="eyebrow float-left mb-2 w-full text-ink-soft">Occasion</legend>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="checkbox" class="size-5 accent-sunset-600" value="sunset" x-model="tags">Sunset</label>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="checkbox" class="size-5 accent-sunset-600" value="villa-party" x-model="tags">Villa party</label>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="checkbox" class="size-5 accent-sunset-600" value="brunch" x-model="tags">Brunch</label>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="checkbox" class="size-5 accent-sunset-600" value="date-night" x-model="tags">Date night</label>
+          </fieldset>
+          <fieldset class="[&>label]:clear-left py-4">
+            <legend class="eyebrow float-left mb-2 w-full text-ink-soft">Style</legend>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="checkbox" class="size-5 accent-sunset-600" value="stirred" x-model="tags">Stirred</label>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="checkbox" class="size-5 accent-sunset-600" value="shaken" x-model="tags">Shaken</label>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="checkbox" class="size-5 accent-sunset-600" value="highball" x-model="tags">Highball</label>
+            <label class="flex min-h-11 cursor-pointer items-center gap-3 font-medium"><input type="checkbox" class="size-5 accent-sunset-600" value="batch" x-model="tags">Batch for groups</label>
+          </fieldset>
+          <button type="button" class="btn btn-outline mt-2 hidden w-full lg:flex" x-show="active.length" x-cloak @click="clear()">Clear all filters</button>
+          <div class="fixed inset-x-0 bottom-0 flex gap-3 border-t border-line bg-paper p-4 lg:hidden">
+            <button type="button" class="btn btn-outline flex-1" @click="clear()">Clear</button>
+            <button type="button" class="btn btn-ink flex-[2]" @click="sheet = false">Show <span x-text="count">10</span> recipes</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Results -->
+      <div>
+        <div class="mb-5 flex flex-wrap items-center gap-2" x-show="active.length" x-cloak>
+          <template x-for="f in active" :key="f.k + f.v">
+            <button type="button" class="tag min-h-11 bg-ink py-1.5 pl-3.5 pr-2.5 text-paper" @click="remove(f)"><span x-text="f.label"></span><svg class="size-4" aria-hidden="true"><use href="#i-close"/></svg><span class="sr-only">Remove filter</span></button>
+          </template>
+          <button type="button" class="min-h-11 px-2 text-sm font-semibold text-sunset-700 underline underline-offset-2" @click="clear()">Clear all</button>
+        </div>
+        <p class="mb-4 text-sm text-ink-soft lg:hidden" aria-live="polite"><span class="font-semibold text-ink" x-text="count">10</span> of 38 recipes</p>
+
+        <div x-ref="grid" class="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6">
+          <div x-show="match($el.firstElementChild)" :style="order($el.firstElementChild)">[[card:negroni]]</div>
+          <div x-show="match($el.firstElementChild)" :style="order($el.firstElementChild)">[[card:gin-and-tonic]]</div>
+          <div x-show="match($el.firstElementChild)" :style="order($el.firstElementChild)">[[card:hibiscus-gin-fizz]]</div>
+          <div x-show="match($el.firstElementChild)" :style="order($el.firstElementChild)">[[card:tom-collins]]</div>
+          <div x-show="match($el.firstElementChild)" :style="order($el.firstElementChild)">[[card:bramble]]</div>
+          <div x-show="match($el.firstElementChild)" :style="order($el.firstElementChild)">[[card:gimlet]]</div>
+          <div x-show="match($el.firstElementChild)" :style="order($el.firstElementChild)">[[card:gin-punch]]</div>
+          <div x-show="match($el.firstElementChild)" :style="order($el.firstElementChild)">[[card:french-75]]</div>
+          <div x-show="match($el.firstElementChild)" :style="order($el.firstElementChild)">[[card:pandan-gin-sour]]</div>
+          <div x-show="match($el.firstElementChild)" :style="order($el.firstElementChild)">[[card:white-negroni]]</div>
+        </div>
+        <div class="py-16 text-center" x-show="count === 0" x-cloak>
+          <p class="font-display text-2xl">No gin drinks match all of those.</p>
+          <button type="button" class="btn btn-outline mt-4" @click="clear()">Clear filters</button>
+        </div>
+        <div class="mt-12 flex flex-col items-center gap-2">
+          <a href="/cocktails/gin?page=2" class="btn btn-outline">Show more gin cocktails</a>
+          <p class="text-sm text-ink-soft">Showing 10 of 38</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GIN 101 -->
+  <section class="mx-auto mt-16 max-w-page px-4 md:mt-24 md:px-6" aria-labelledby="g101-title">
+    <div class="rounded-photo bg-sand-100 px-5 py-10 md:px-12 md:py-14">
+      <p class="eyebrow text-sunset-700">Gin 101</p>
+      <h2 id="g101-title" class="mt-2 max-w-2xl text-display-md">Which gin for which drink?</h2>
+      <div class="mt-8 grid gap-8 md:grid-cols-3">
+        <div><p class="font-display text-[3rem] italic leading-none text-lagoon-700">I.</p><h3 class="mt-2 text-title font-semibold">London dry</h3><p class="mt-2 text-ink-soft">Juniper first, bone dry. Your everyday bottle for Negronis, G&amp;Ts and Tom Collins. Gordon&rsquo;s, Beefeater, Tanqueray.</p></div>
+        <div><p class="font-display text-[3rem] italic leading-none text-lagoon-700">II.</p><h3 class="mt-2 text-title font-semibold">Contemporary</h3><p class="mt-2 text-ink-soft">Softer juniper, more citrus or floral. Lovely in long drinks with fresh Bali fruit, less so in a Negroni.</p></div>
+        <div><p class="font-display text-[3rem] italic leading-none text-lagoon-700">III.</p><h3 class="mt-2 text-title font-semibold">Sloe and pink</h3><p class="mt-2 text-ink-soft">Sweetened and fruity. Use in spritzes and punches, and cut the sugar in the recipe by a third.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MORE SPIRITS -->
+  <section class="mx-auto mt-16 max-w-page px-4 md:mt-24 md:px-6" aria-labelledby="more-title">
+    <h2 id="more-title" class="text-display-sm md:text-[2rem]">Explore other spirits</h2>
+    <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 md:gap-5">
+      [[spirit:rum]]
+      [[spirit:tequila]]
+      [[spirit:arak]]
+      [[spirit:vodka]]
+    </div>
+  </section>
+</main>
+
+[[include:footer]]
+[[include:overlays]]
+
+<script>
+  /* Mockup: client-side filtering. Production: server-side query string (/cocktails/gin?diff=easy&time=5) with the same UI, so filtered views are crawlable and cacheable. */
+  function hubFilters() {
+    const labels = { easy: 'Easy', medium: 'Medium', advanced: 'Advanced', sunset: 'Sunset', 'villa-party': 'Villa party', brunch: 'Brunch', 'date-night': 'Date night', stirred: 'Stirred', shaken: 'Shaken', highball: 'Highball', batch: 'Batch' };
+    return {
+      sheet: false, diff: [], tags: [], time: null, sort: 'popular',
+      has(k, v) { return this[k].includes(v); },
+      toggle(k, v) { this[k] = this.has(k, v) ? this[k].filter((x) => x !== v) : [...this[k], v]; },
+      get active() {
+        return [...this.diff.map((v) => ({ k: 'diff', v, label: labels[v] })), ...this.tags.map((v) => ({ k: 'tags', v, label: labels[v] })), ...(this.time ? [{ k: 'time', v: this.time, label: `Under ${this.time} min` }] : [])];
+      },
+      remove(f) { if (f.k === 'time') this.time = null; else this.toggle(f.k, f.v); },
+      clear() { this.diff = []; this.tags = []; this.time = null; },
+      match(card) {
+        const tags = card.dataset.tags.split(' ');
+        return (!this.diff.length || this.diff.includes(card.dataset.diff)) && (!this.time || +card.dataset.time <= this.time) && this.tags.every((t) => tags.includes(t));
+      },
+      order(card) { return this.sort === 'quick' ? `order:${card.dataset.time}` : this.sort === 'az' ? `order:${card.querySelector('h3').textContent.trim().charCodeAt(0)}` : ''; },
+      get count() { return this.$refs.grid ? [...this.$refs.grid.querySelectorAll('.recipe-card')].filter((c) => this.match(c)).length : 10; },
+    };
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,324 @@
+<!-- @title: Negroni Recipe – 3 Ingredients, 2 Minutes | GrabDrinks -->
+<!-- @description: How to make a classic Negroni: equal parts gin, Campari and sweet vermouth, stirred over ice. Buy every bottle from a Bali store in one tap. -->
+<!-- @nav: cocktails -->
+<body class="min-h-screen">
+[[include:sprite]]
+[[include:header]]
+
+<main id="main">
+<article class="recipe" x-data="recipePage()" x-init="watchList()">
+
+  <!-- 1. HERO: photo, title, description, time / difficulty / servings -->
+  <header class="recipe-hero mx-auto max-w-page px-4 pt-3 md:px-6 md:pt-6">
+    <!-- Blade: <x-breadcrumbs :items="$breadcrumbs" /> -->
+    <nav aria-label="Breadcrumb" class="breadcrumbs">
+      <ol class="flex flex-wrap items-center text-sm text-ink-soft">
+        <li><a href="/" class="inline-flex min-h-11 items-center hover:text-ink hover:underline">Home</a></li>
+        <li class="flex items-center"><svg class="mx-1 size-4 text-sand-300" aria-hidden="true"><use href="#i-chevron-right"/></svg><a href="/cocktails" class="inline-flex min-h-11 items-center hover:text-ink hover:underline">Cocktails</a></li>
+        <li class="flex items-center"><svg class="mx-1 size-4 text-sand-300" aria-hidden="true"><use href="#i-chevron-right"/></svg><a href="/cocktails/gin" class="inline-flex min-h-11 items-center hover:text-ink hover:underline">Gin</a></li>
+        <li class="flex items-center"><svg class="mx-1 size-4 text-sand-300" aria-hidden="true"><use href="#i-chevron-right"/></svg><span aria-current="page" class="font-semibold text-ink">Negroni</span></li>
+      </ol>
+    </nav>
+
+    <div class="mt-2 grid gap-6 lg:mt-4 lg:grid-cols-12 lg:items-end lg:gap-12">
+      <div class="relative lg:col-span-7">
+        [[ph:negroni|aspect-[4/3] rounded-photo lg:aspect-[5/4] [--glass-w:34%]|eager]]
+        <span class="tag absolute bottom-3 left-3 z-[5] bg-paper/90 text-ink">Photo: grabdrinks studio, Canggu</span>
+      </div>
+      <div class="lg:col-span-5 lg:pb-2">
+        <p class="eyebrow text-sunset-700">Gin cocktail &middot; Classic &middot; No. 014</p>
+        <h1 class="mt-3 text-display-lg">Negroni</h1>
+        <p class="mt-1 font-display text-2xl italic text-sunset-600">Three bottles, two minutes.</p>
+        <p class="mt-4 text-body-lg text-ink-soft">Equal parts gin, Campari and sweet vermouth, stirred over ice. Bitter, bright and strong, it is the aperitivo we pour when the sun hits the water.</p>
+
+        <dl class="mt-6 grid grid-cols-3 divide-x divide-line rounded-card border border-line bg-sand-50 text-center">
+          <div class="px-2 py-3.5">
+            <dt class="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-soft"><svg class="size-4" aria-hidden="true"><use href="#i-clock"/></svg>Time</dt>
+            <dd class="mt-1 font-display text-xl font-semibold">2 min</dd>
+          </div>
+          <div class="px-2 py-3.5">
+            <dt class="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-soft"><svg class="size-4" aria-hidden="true"><use href="#i-gauge"/></svg>Level</dt>
+            <dd class="mt-1 font-display text-xl font-semibold">Easy</dd>
+          </div>
+          <div class="px-2 py-3.5">
+            <dt class="flex items-center justify-center gap-1.5 text-xs font-bold uppercase tracking-wider text-ink-soft"><svg class="size-4" aria-hidden="true"><use href="#i-users"/></svg>Serves</dt>
+            <dd class="mt-1 font-display text-xl font-semibold" x-text="servings">1</dd>
+          </div>
+        </dl>
+
+        <div class="mt-4 flex flex-wrap items-center gap-2">
+          <a href="#ingredients" class="btn btn-primary">Get the recipe <svg class="size-5 rotate-90" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          <button type="button" class="btn btn-outline px-3 sm:px-5" @click="window.print()"><svg class="size-5" aria-hidden="true"><use href="#i-print"/></svg><span class="sr-only sm:not-sr-only">Print</span></button>
+          <button type="button" class="btn btn-outline px-3 sm:px-5" @click="share()"><svg class="size-5" aria-hidden="true"><use href="#i-share"/></svg><span class="sr-only sm:not-sr-only" x-text="shared ? 'Link copied' : 'Share'">Share</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. RECIPE BODY -->
+  <div class="recipe-body mx-auto mt-10 grid max-w-page gap-10 px-4 md:mt-14 md:px-6 lg:grid-cols-12 lg:gap-12">
+
+    <!-- 2a. Ingredients card (sticky on desktop) -->
+    <aside class="lg:col-span-5">
+      <section id="ingredients" x-ref="list" class="ingredients-card rounded-card border border-line bg-sand-50 p-4 shadow-card sm:p-6 md:p-7" aria-labelledby="ing-title">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h2 id="ing-title" class="text-display-sm md:text-[1.875rem]">Ingredients</h2>
+          <!-- Blade: <x-unit-toggle /> -->
+          <div class="inline-flex rounded-chip border border-line bg-paper p-1 text-sm font-bold" role="group" aria-label="Units">
+            <button type="button" class="min-h-11 rounded-chip px-4" :class="unit === 'ml' ? 'bg-ink text-paper' : 'text-ink-soft'" :aria-pressed="unit === 'ml'" @click="unit = 'ml'">ml</button>
+            <button type="button" class="min-h-11 rounded-chip px-4" :class="unit === 'oz' ? 'bg-ink text-paper' : 'text-ink-soft'" :aria-pressed="unit === 'oz'" @click="unit = 'oz'">oz</button>
+          </div>
+        </div>
+
+        <!-- Blade: <x-servings-stepper /> -->
+        <div class="mt-4 flex items-center justify-between rounded-sm bg-paper px-3 py-2">
+          <span id="servings-label" class="flex items-center gap-2 font-semibold"><svg class="size-5 text-ink-soft" aria-hidden="true"><use href="#i-users"/></svg>Servings</span>
+          <div class="flex items-center gap-1" role="group" aria-labelledby="servings-label">
+            <button type="button" class="icon-btn border border-line bg-white disabled:opacity-40" @click="servings > 1 && servings--" :disabled="servings <= 1" aria-label="Fewer servings"><svg class="size-5" aria-hidden="true"><use href="#i-minus"/></svg></button>
+            <output class="w-10 text-center font-display text-2xl font-semibold tabular-nums" aria-live="polite" x-text="servings">1</output>
+            <button type="button" class="icon-btn border border-line bg-white disabled:opacity-40" @click="servings < 24 && servings++" :disabled="servings >= 24" aria-label="More servings"><svg class="size-5" aria-hidden="true"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+
+        <!-- Affiliate note: always directly above the list -->
+        <p class="affiliate-note mt-5 flex items-start gap-2 text-xs text-ink-soft">
+          <svg class="mt-px size-4 shrink-0" aria-hidden="true"><use href="#i-info"/></svg>
+          <span>We may earn from links on this page. It never changes your price. <a href="/disclosure" class="link">How it works</a></span>
+        </p>
+
+        <ul class="mt-2 divide-y divide-line border-y border-line" role="list">
+          <!-- Blade: <x-ingredient-line :line="$line" recipe="negroni" /> -->
+          <li class="ingredient-line grid grid-cols-[3.75rem_1fr] gap-x-3 py-4 sm:grid-cols-[4.75rem_1fr]">
+            <span class="font-display text-lg font-semibold tabular-nums leading-7" x-text="amt(30)">30 ml</span>
+            <div class="min-w-0">
+              <p class="font-semibold leading-7">London dry gin</p>
+              <p class="text-sm text-ink-soft">Gordon&rsquo;s London Dry Gin, 750 ml &middot; Go Drinks</p>
+              <div class="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1" x-data="{ open: false }">
+                [[chip:gordons-750-godrinks|negroni|ingredient_list|Rp 289k|Gordon's London Dry Gin 750 ml at Go Drinks, Rp 289.000]]
+                <button type="button" class="inline-flex min-h-11 items-center gap-1 rounded-chip px-2 text-sm font-semibold text-ink-soft hover:bg-sand-100 hover:text-ink" @click="open = !open" :aria-expanded="open" aria-controls="stores-gin">+2 stores <svg class="size-4 transition" :class="open && 'rotate-180'" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                <ul id="stores-gin" class="more-stores mt-1 w-full overflow-hidden rounded-sm border border-line bg-paper" x-show="open" x-cloak x-transition.opacity>
+                  <li class="flex items-center justify-between gap-3 px-3 py-2"><span class="text-sm"><span class="font-semibold">Island Cellar</span><span class="block text-ink-soft"><span class="font-semibold text-success-700">Lowest price</span> &middot; Same day, south Bali</span></span>[[chip:gordons-750-islandcellar|negroni|more_stores|Rp 279k|Gordon's London Dry Gin 750 ml at Island Cellar|quiet]]</li>
+                  <li class="flex items-center justify-between gap-3 border-t border-line px-3 py-2"><span class="text-sm"><span class="font-semibold">Bottle Bay</span><span class="block text-ink-soft">Next day, all Bali</span></span>[[chip:gordons-750-bottlebay|negroni|more_stores|Rp 305k|Gordon's London Dry Gin 750 ml at Bottle Bay|quiet]]</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="ingredient-line grid grid-cols-[3.75rem_1fr] gap-x-3 py-4 sm:grid-cols-[4.75rem_1fr]">
+            <span class="font-display text-lg font-semibold tabular-nums leading-7" x-text="amt(30)">30 ml</span>
+            <div class="min-w-0">
+              <p class="font-semibold leading-7">Campari</p>
+              <p class="text-sm text-ink-soft">Campari Bitter, 750 ml &middot; Go Drinks</p>
+              <div class="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1" x-data="{ open: false }">
+                [[chip:campari-750-godrinks|negroni|ingredient_list|Rp 465k|Campari 750 ml at Go Drinks, Rp 465.000]]
+                <button type="button" class="inline-flex min-h-11 items-center gap-1 rounded-chip px-2 text-sm font-semibold text-ink-soft hover:bg-sand-100 hover:text-ink" @click="open = !open" :aria-expanded="open" aria-controls="stores-campari">+2 stores <svg class="size-4 transition" :class="open && 'rotate-180'" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                <ul id="stores-campari" class="more-stores mt-1 w-full overflow-hidden rounded-sm border border-line bg-paper" x-show="open" x-cloak x-transition.opacity>
+                  <li class="flex items-center justify-between gap-3 px-3 py-2"><span class="text-sm"><span class="font-semibold">Island Cellar</span><span class="block text-ink-soft"><span class="font-semibold text-success-700">Lowest price</span> &middot; Same day, south Bali</span></span>[[chip:campari-750-islandcellar|negroni|more_stores|Rp 449k|Campari 750 ml at Island Cellar|quiet]]</li>
+                  <li class="flex items-center justify-between gap-3 border-t border-line px-3 py-2"><span class="text-sm"><span class="font-semibold">Bottle Bay</span><span class="block text-ink-soft">Next day, all Bali</span></span>[[chip:campari-750-bottlebay|negroni|more_stores|Rp 472k|Campari 750 ml at Bottle Bay|quiet]]</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li class="ingredient-line grid grid-cols-[3.75rem_1fr] gap-x-3 py-4 sm:grid-cols-[4.75rem_1fr]">
+            <span class="font-display text-lg font-semibold tabular-nums leading-7" x-text="amt(30)">30 ml</span>
+            <div class="min-w-0">
+              <p class="font-semibold leading-7">Sweet vermouth</p>
+              <p class="text-sm text-ink-soft">Martini Rosso, 750 ml &middot; Go Drinks</p>
+              <div class="mt-2.5 flex flex-wrap items-center gap-x-1.5 gap-y-1" x-data="{ open: false }">
+                [[chip:martini-rosso-750-godrinks|negroni|ingredient_list|Rp 245k|Martini Rosso 750 ml at Go Drinks, Rp 245.000]]
+                <button type="button" class="inline-flex min-h-11 items-center gap-1 rounded-chip px-2 text-sm font-semibold text-ink-soft hover:bg-sand-100 hover:text-ink" @click="open = !open" :aria-expanded="open" aria-controls="stores-vermouth">+1 store <svg class="size-4 transition" :class="open && 'rotate-180'" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+                <ul id="stores-vermouth" class="more-stores mt-1 w-full overflow-hidden rounded-sm border border-line bg-paper" x-show="open" x-cloak x-transition.opacity>
+                  <li class="flex items-center justify-between gap-3 px-3 py-2"><span class="text-sm"><span class="font-semibold">Bottle Bay</span><span class="block text-ink-soft"><span class="font-semibold text-success-700">Lowest price</span> &middot; Next day, all Bali</span></span>[[chip:martini-rosso-750-bottlebay|negroni|more_stores|Rp 239k|Martini Rosso 750 ml at Bottle Bay|quiet]]</li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <!-- Not buyable (no Offer) = no chip, never a dead button -->
+          <li class="ingredient-line grid grid-cols-[3.75rem_1fr] gap-x-3 py-4 sm:grid-cols-[4.75rem_1fr]">
+            <span class="font-display text-lg font-semibold leading-7" x-text="count(1)">1</span>
+            <div><p class="font-semibold leading-7">Large ice cube</p><p class="text-sm text-ink-soft">Plus a glass full of cubes for stirring</p></div>
+          </li>
+          <li class="ingredient-line grid grid-cols-[3.75rem_1fr] gap-x-3 py-4 sm:grid-cols-[4.75rem_1fr]">
+            <span class="font-display text-lg font-semibold leading-7" x-text="count(1)">1</span>
+            <div><p class="font-semibold leading-7">Strip of orange peel <span class="tag ml-1 bg-sand-200 align-middle text-ink-soft">Garnish</span></p><p class="text-sm text-ink-soft">Fresh, from any market or Pepito</p></div>
+          </li>
+        </ul>
+
+        <!-- Blade: <x-buy-all :recipe="$recipe" retailer="go-drinks" /> -->
+        <div class="buy-all mt-5">
+          <a href="/go/cart/negroni-godrinks?r=negroni&amp;p=buy_all_button" target="_blank" rel="sponsored nofollow noopener" data-event="buy_all_click" data-item-count="3"
+             class="btn btn-primary btn-lg w-full justify-between rounded-card pl-5 pr-3 text-left">
+            <span class="flex items-center gap-3"><svg class="size-6" aria-hidden="true"><use href="#i-bag"/></svg><span>Buy all ingredients<span class="block text-sm font-semibold text-white/85">3 bottles, one cart</span></span></span>
+            <span class="shrink-0 whitespace-nowrap rounded-chip bg-white/20 px-3 py-1.5 tabular-nums">Rp 999k</span>
+            <span class="sr-only">(opens Go Drinks in a new tab)</span>
+          </a>
+          <p class="mt-3 flex items-start gap-2 text-xs text-ink-soft"><svg class="size-4 shrink-0" aria-hidden="true"><use href="#i-truck"/></svg><span>Enough for about 25 Negronis. Delivery in under 60 minutes in Seminyak and Canggu. Prices checked today, 09:00 WITA.</span></p>
+        </div>
+
+        <p class="mt-5 border-t border-line pt-4 text-sm text-ink-soft"><span class="font-semibold text-ink">You will need:</span> <a href="/bar/mixing-glass" class="link">mixing glass</a>, <a href="/bar/bar-spoon" class="link">bar spoon</a>, <a href="/bar/strainer" class="link">strainer</a> and a <a href="/bar/rocks-glass" class="link">rocks glass</a>.</p>
+      </section>
+    </aside>
+
+    <!-- 2b. Method, garnish and tips -->
+    <div class="lg:col-span-7">
+      <section class="steps" aria-labelledby="steps-title">
+        <p class="eyebrow text-sunset-700">Method</p>
+        <h2 id="steps-title" class="mt-2 text-display-md">How to make a Negroni</h2>
+        <ol class="mt-6 space-y-6" role="list">
+          <li class="grid grid-cols-[3rem_1fr] gap-4 border-b border-line pb-6">
+            <span class="font-display text-[2.75rem] font-medium italic leading-none text-sunset-600" aria-hidden="true">1</span>
+            <div><h3 class="text-title font-semibold">Chill the glass</h3><p class="mt-1.5 text-ink-soft">Put a rocks glass in the freezer for 10 minutes, or fill it with ice and water while you mix. In Bali heat this one step keeps the drink cold to the last sip.</p></div>
+          </li>
+          <li class="grid grid-cols-[3rem_1fr] gap-4 border-b border-line pb-6">
+            <span class="font-display text-[2.75rem] font-medium italic leading-none text-sunset-600" aria-hidden="true">2</span>
+            <div><h3 class="text-title font-semibold">Build in a mixing glass</h3><p class="mt-1.5 text-ink-soft">Fill a mixing glass two-thirds with ice. Pour in <strong class="font-semibold text-ink" x-text="amt(30)">30 ml</strong> each of gin, Campari and sweet vermouth.</p></div>
+          </li>
+          <li class="grid grid-cols-[3rem_1fr] gap-4 border-b border-line pb-6">
+            <span class="font-display text-[2.75rem] font-medium italic leading-none text-sunset-600" aria-hidden="true">3</span>
+            <div><h3 class="text-title font-semibold">Stir for 20 to 30 seconds</h3><p class="mt-1.5 text-ink-soft">Stir smoothly with a bar spoon until the outside of the glass feels very cold. Stirring, not shaking, keeps it clear and silky.</p></div>
+          </li>
+          <li class="grid grid-cols-[3rem_1fr] gap-4">
+            <span class="font-display text-[2.75rem] font-medium italic leading-none text-sunset-600" aria-hidden="true">4</span>
+            <div><h3 class="text-title font-semibold">Strain and garnish</h3><p class="mt-1.5 text-ink-soft">Empty the chilled glass, add one large ice cube and strain the drink over it. Twist the orange peel over the top so the oils spray onto the surface, run it around the rim and drop it in.</p></div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="garnish-tips mt-12 grid gap-4 sm:grid-cols-2" aria-labelledby="tips-title">
+        <h2 id="tips-title" class="sr-only">Garnish and tips</h2>
+        <div class="rounded-card bg-sunset-50 p-6">
+          <p class="eyebrow text-sunset-700">Garnish</p>
+          <p class="mt-3 font-display text-xl leading-snug">A wide strip of orange peel, with as little white pith as possible.</p>
+          <p class="mt-2 text-sm text-ink-soft">Use a vegetable peeler. Local jeruk work fine; a thicker skin gives more oil.</p>
+        </div>
+        <div class="rounded-card border border-line p-6">
+          <p class="eyebrow text-sunset-700">Bartender tips</p>
+          <ul class="mt-3 space-y-3 text-[0.9375rem]" role="list">
+            <li class="flex gap-2.5"><svg class="mt-0.5 size-5 shrink-0 text-sunset-600" aria-hidden="true"><use href="#i-check"/></svg>One big cube melts slower than small ones, so the drink stays strong and cold.</li>
+            <li class="flex gap-2.5"><svg class="mt-0.5 size-5 shrink-0 text-sunset-600" aria-hidden="true"><use href="#i-check"/></svg>Keep opened vermouth in the fridge and finish it within a month. It is wine, and it fades.</li>
+            <li class="flex gap-2.5"><svg class="mt-0.5 size-5 shrink-0 text-sunset-600" aria-hidden="true"><use href="#i-check"/></svg>Too bitter? Go 40 ml gin, 20 ml Campari, 30 ml vermouth.</li>
+          </ul>
+        </div>
+      </section>
+
+    </div>
+
+    <section class="variations lg:col-span-12" aria-labelledby="var-title">
+      <p class="eyebrow text-sunset-700">Variations</p>
+      <h2 id="var-title" class="mt-2 text-display-md">Swap one bottle, get a new drink</h2>
+      <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="list">
+        <li class="group relative flex items-center gap-4 rounded-card border border-line bg-sand-50 p-3 hover:border-ink-soft hover:shadow-card">
+          <div class="w-20 shrink-0 overflow-hidden rounded-sm">[[ph:boulevardier|aspect-square [--glass-w:56%] [--glass-y:4%]]]</div>
+          <div><h3 class="font-display text-lg font-semibold"><a href="/recipes/boulevardier" class="card-link">Boulevardier</a></h3><p class="text-sm text-ink-soft">Swap gin for bourbon. Richer, rounder.</p></div>
+        </li>
+        <li class="group relative flex items-center gap-4 rounded-card border border-line bg-sand-50 p-3 hover:border-ink-soft hover:shadow-card">
+          <div class="w-20 shrink-0 overflow-hidden rounded-sm">[[ph:negroni-sbagliato|aspect-square [--glass-w:56%] [--glass-y:4%]]]</div>
+          <div><h3 class="font-display text-lg font-semibold"><a href="/recipes/negroni-sbagliato" class="card-link">Negroni Sbagliato</a></h3><p class="text-sm text-ink-soft">Swap gin for prosecco. Lighter, fizzy.</p></div>
+        </li>
+        <li class="group relative flex items-center gap-4 rounded-card border border-line bg-sand-50 p-3 hover:border-ink-soft hover:shadow-card">
+          <div class="w-20 shrink-0 overflow-hidden rounded-sm">[[ph:arak-negroni|aspect-square [--glass-w:56%] [--glass-y:4%]]]</div>
+          <div><h3 class="font-display text-lg font-semibold"><a href="/recipes/arak-negroni" class="card-link">Arak Negroni</a></h3><p class="text-sm text-ink-soft">Swap gin for licensed Bali arak.</p></div>
+        </li>
+        <li class="group relative flex items-center gap-4 rounded-card border border-line bg-sand-50 p-3 hover:border-ink-soft hover:shadow-card">
+          <div class="w-20 shrink-0 overflow-hidden rounded-sm">[[ph:white-negroni|aspect-square [--glass-w:56%] [--glass-y:4%]]]</div>
+          <div><h3 class="font-display text-lg font-semibold"><a href="/recipes/white-negroni" class="card-link">White Negroni</a></h3><p class="text-sm text-ink-soft">Suze and Lillet Blanc. Golden, herbal.</p></div>
+        </li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- 3. RELATED -->
+  <section class="related mx-auto mt-16 max-w-page px-4 md:mt-24 md:px-6" aria-labelledby="rel-title">
+    <div class="flex items-end justify-between gap-4 border-b border-line pb-4">
+      <div><p class="eyebrow text-sunset-700">If you like this</p><h2 id="rel-title" class="mt-2 text-display-md">Related recipes</h2></div>
+      <a href="/cocktails/gin" class="inline-flex min-h-11 shrink-0 items-center gap-1.5 font-semibold text-sunset-700 hover:underline">All gin cocktails <svg class="size-5" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+    </div>
+    <div class="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6">
+      [[card:americano]]
+      [[card:aperol-spritz]]
+      <div class="hidden md:block">[[card:old-fashioned]]</div>
+    </div>
+  </section>
+
+  <!-- 4. FAQ (native details: accessible, no JS) -->
+  <section class="faq-section mx-auto mt-16 max-w-page px-4 md:mt-24 md:px-6" aria-labelledby="faq-title">
+    <div class="grid gap-6 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-4"><p class="eyebrow text-sunset-700">Questions</p><h2 id="faq-title" class="mt-2 text-display-md">Negroni FAQ</h2></div>
+      <div class="divide-y divide-line border-y border-line lg:col-span-8">
+        <!-- Blade: <x-faq-item :q="$q" :a="$a" /> -->
+        <details class="faq group py-1" open>
+          <summary class="flex min-h-14 items-center justify-between gap-4 py-3 font-display text-xl font-medium">Can I make a Negroni without Campari?<span class="faq-icon grid size-9 shrink-0 place-items-center rounded-full border border-line transition"><svg class="size-4" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="prose-gd pb-5 pr-12 text-ink-soft"><p>Yes. Aperol makes a softer, sweeter version, and any red Italian bitter works. It will not taste quite as dry, so cut the vermouth slightly.</p></div>
+        </details>
+        <details class="faq group py-1">
+          <summary class="flex min-h-14 items-center justify-between gap-4 py-3 font-display text-xl font-medium">Should a Negroni be shaken or stirred?<span class="faq-icon grid size-9 shrink-0 place-items-center rounded-full border border-line transition"><svg class="size-4" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="prose-gd pb-5 pr-12 text-ink-soft"><p>Stirred. It is all spirits, no juice, so stirring chills it without clouding it with air bubbles.</p></div>
+        </details>
+        <details class="faq group py-1">
+          <summary class="flex min-h-14 items-center justify-between gap-4 py-3 font-display text-xl font-medium">How strong is a Negroni?<span class="faq-icon grid size-9 shrink-0 place-items-center rounded-full border border-line transition"><svg class="size-4" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="prose-gd pb-5 pr-12 text-ink-soft"><p>About 24% ABV once stirred, or roughly 1.5 standard drinks per glass. Sip it slowly, drink water alongside and never drink and ride.</p></div>
+        </details>
+        <details class="faq group py-1">
+          <summary class="flex min-h-14 items-center justify-between gap-4 py-3 font-display text-xl font-medium">Where can I buy Campari in Bali?<span class="faq-icon grid size-9 shrink-0 place-items-center rounded-full border border-line transition"><svg class="size-4" aria-hidden="true"><use href="#i-plus"/></svg></span></summary>
+          <div class="prose-gd pb-5 pr-12 text-ink-soft"><p>Licensed bottle shops in Seminyak, Canggu and Sanur stock it, and Go Drinks delivers across south Bali. See <a href="/ingredients/campari">all Campari prices in Bali</a>, ranked from cheapest.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sticky mobile bar: appears once the ingredient list has scrolled above the viewport -->
+  <!-- Blade: <x-sticky-buy-bar :recipe="$recipe" /> -->
+  <div class="sticky-buy-bar fixed inset-x-0 bottom-0 z-30 border-t border-line bg-paper px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 shadow-bar lg:hidden"
+       x-show="showBar && $store.site.ageOk && $store.site.consent !== null" x-cloak
+       x-transition:enter="transition duration-300 ease-out" x-transition:enter-start="translate-y-full" x-transition:leave="transition duration-200" x-transition:leave-end="translate-y-full">
+    <div class="mx-auto flex max-w-xl items-center gap-3">
+      <a href="#ingredients" class="min-w-0 flex-1 rounded-sm">
+        <span class="block truncate text-xs font-semibold text-ink-soft">3 bottles &middot; Go Drinks</span>
+        <span class="block font-display text-lg font-semibold tabular-nums">Rp 999.000</span>
+      </a>
+      <a href="/go/cart/negroni-godrinks?r=negroni&amp;p=sticky_bar" target="_blank" rel="sponsored nofollow noopener" data-event="buy_all_click" class="btn btn-primary shrink-0">
+        <svg class="size-5" aria-hidden="true"><use href="#i-bag"/></svg>Get the ingredients<span class="sr-only"> (opens Go Drinks in a new tab)</span>
+      </a>
+    </div>
+  </div>
+</article>
+
+<div class="mt-16 md:mt-24">[[include:newsletter]]</div>
+</main>
+
+[[include:footer]]
+[[include:overlays]]
+
+<script>
+  /* Blade: resources/js/recipe-page.js — base amounts come from data in the Blade view */
+  function recipePage() {
+    return {
+      servings: 1, unit: 'ml', showBar: false, shared: false,
+      amt(ml) {
+        const v = ml * this.servings;
+        if (this.unit === 'ml') return `${Math.round(v)} ml`;
+        const q = Math.round((v / 29.57) * 4) / 4, whole = Math.floor(q), frac = { 0.25: '¼', 0.5: '½', 0.75: '¾' }[q - whole] || '';
+        return `${whole || (frac ? '' : '0')}${frac} oz`;
+      },
+      count(n) { return String(n * this.servings); },
+      /* Show the bar once the whole ingredient card is above the viewport. rAF-throttled passive scroll
+         (an IntersectionObserver misses jumps such as anchor links or restored scroll positions). */
+      watchList() {
+        let ticking = false;
+        const check = () => { this.showBar = this.$refs.list.getBoundingClientRect().bottom < 0; ticking = false; };
+        addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, { passive: true });
+        check();
+      },
+      async share() {
+        try { if (navigator.share) { await navigator.share({ title: 'Negroni recipe', url: location.href }); } else { await navigator.clipboard.writeText(location.href); this.shared = true; setTimeout(() => this.shared = false, 2000); } } catch (e) {}
+      },
+    };
+  }
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Recipe","name":"Negroni","description":"Equal parts gin, Campari and sweet vermouth, stirred over ice.","image":["https://grabdrinks.com/media/recipes/negroni-1200.webp"],"prepTime":"PT2M","totalTime":"PT2M","recipeYield":"1 drink","recipeCategory":"Cocktail","recipeCuisine":"Italian","keywords":"gin cocktail, Campari, aperitivo","recipeIngredient":["30 ml London dry gin","30 ml Campari","30 ml sweet vermouth","1 large ice cube","1 strip orange peel"],"recipeInstructions":[{"@type":"HowToStep","text":"Chill a rocks glass."},{"@type":"HowToStep","text":"Add gin, Campari and sweet vermouth to a mixing glass with ice."},{"@type":"HowToStep","text":"Stir for 20 to 30 seconds."},{"@type":"HowToStep","text":"Strain over one large ice cube and garnish with orange peel."}]},
+ {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://grabdrinks.com/"},{"@type":"ListItem","position":2,"name":"Cocktails","item":"https://grabdrinks.com/cocktails"},{"@type":"ListItem","position":3,"name":"Gin","item":"https://grabdrinks.com/cocktails/gin"},{"@type":"ListItem","position":4,"name":"Negroni"}]}
+]}
+</script>
+</body>
+</html>
