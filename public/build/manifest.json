@@ -1,0 +1,29 @@
+{
+  "_archivo-variable-normal-E0tuGl4L.woff2": {
+    "file": "assets/archivo-variable-normal-E0tuGl4L.woff2",
+    "src": "_archivo-variable-normal-E0tuGl4L.woff2"
+  },
+  "_fonts-Def6u8ne.css": {
+    "file": "assets/fonts-Def6u8ne.css",
+    "src": "_fonts-Def6u8ne.css"
+  },
+  "_inter-variable-normal-Dx4kXJAl.woff2": {
+    "file": "assets/inter-variable-normal-Dx4kXJAl.woff2",
+    "src": "_inter-variable-normal-Dx4kXJAl.woff2"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-C_Wrw0xd.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-DW_dSDfZ.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
