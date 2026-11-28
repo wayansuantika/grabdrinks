@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
-<header class="mx-auto max-w-page px-4 pt-6 md:px-6 md:pt-10" @if ($hasQuery) data-ga-search="{{ json_encode(['query' => $q, 'filters' => array_filter($filters)]) }}" @endif>
-  <h1 class="text-display-lg">Find a drink</h1>
+<header class="mx-auto max-w-page px-4 pt-3 md:px-6 lg:px-8" @if ($hasQuery) data-ga-search="{{ json_encode(['query' => $q, 'filters' => array_filter($filters)]) }}" @endif>
+  <h1 class="font-display text-display-lg font-extrabold">Find a drink</h1>
   <form action="{{ route('search') }}" method="get" class="mt-6" x-data="{ more: {{ ($filters['have'] || $filters['difficulty'] || $filters['max_time']) ? 'true' : 'false' }} }">
     <label for="s-q" class="sr-only">Search</label>
     <div class="flex max-w-2xl items-center gap-2 rounded-chip border border-line bg-white p-1.5 shadow-card focus-within:border-ink">
@@ -24,7 +24,7 @@
       <button type="button" class="filter-chip" @click="more = !more" :aria-expanded="more"><svg class="size-4" aria-hidden="true"><use href="#i-sliders"/></svg>More filters</button>
     </div>
 
-    <div class="mt-5 rounded-card border border-line bg-sand-50 p-5" x-show="more" x-cloak>
+    <div class="mt-5 rounded-md border border-line bg-sand-50 p-5" x-show="more" x-cloak>
       <div class="grid gap-6 md:grid-cols-3">
         <fieldset>
           <legend class="font-semibold">Time</legend>
@@ -61,7 +61,7 @@
   </form>
 </header>
 
-<section class="mx-auto mt-10 max-w-page px-4 md:px-6" aria-live="polite">
+<section class="mx-auto mt-6 max-w-page px-4 md:px-6 lg:px-8" aria-live="polite">
   <p class="mb-6 font-semibold text-ink-soft">{{ $total }} {{ Str::plural('drink', $total) }}{{ $q !== '' ? ' for "'.$q.'"' : '' }}</p>
   @include('partials.recipe-grid', ['recipes' => $results, 'empty' => 'Nothing matches yet. Try fewer filters or another ingredient.'])
 </section>

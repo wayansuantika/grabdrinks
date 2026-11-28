@@ -85,15 +85,16 @@ class RecipeController extends Controller
         $crumbs[] = ['name' => $recipe->title, 'url' => route('recipes.show', $recipe->slug)];
 
         $related = $recipe->related->take(3);
-        if ($related->count() < 3) {
+        if ($related->count() < 6) {
             $fill = Recipe::published()->forCards()->whereKeyNot($recipe->id)->whereNotIn('id', $related->pluck('id'))
                 ->where(fn ($q) => $q->when($recipe->spirit_id, fn ($w) => $w->where('spirit_id', $recipe->spirit_id))
                     ->orWhereHas('occasions', fn ($o) => $o->whereIn('occasions.id', $recipe->occasions->pluck('id')))
                     ->orWhere('is_mocktail', $recipe->is_mocktail))
                 ->orderByRaw('CASE WHEN spirit_id = ? THEN 0 ELSE 1 END', [$recipe->spirit_id ?? 0])
-                ->take(3 - $related->count())->get();
+                ->take(6 - $related->count())->get();
             $related = $related->concat($fill);
         }
+        $related->loadCount('lines');
 
         $faq = $recipe->faq ?? [];
         $jsonLd = array_values(array_filter([

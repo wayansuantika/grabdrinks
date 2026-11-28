@@ -3,7 +3,7 @@
 @section('content')
 <article class="mx-auto max-w-prose px-4 pt-3 md:pt-6">
   <x-breadcrumbs :items="$breadcrumbs" />
-  <h1 class="mt-4 text-display-lg">{{ $article['title'] }}</h1>
+  <h1 class="mt-4 font-display text-display-lg font-extrabold">{{ $article['title'] }}</h1>
   @if ($article['excerpt'])<p class="mt-4 font-display text-2xl italic text-sunset-600">{{ $article['excerpt'] }}</p>@endif
   @if ($hero)<x-photo :image="$hero" eager class="mt-8 aspect-[16/9] rounded-photo" />@endif
   <div class="mt-8 space-y-8">@include('partials.blocks', ['blocks' => $blocks])</div>
@@ -14,5 +14,5 @@
     </aside>
   @endif
 </article>
-<div class="mt-16 md:mt-24">@include('partials.newsletter', ['placement' => 'article'])</div>
+<div class="mt-12">@include('partials.newsletter', ['placement' => 'article'])</div>
 @endsection

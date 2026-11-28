@@ -2,19 +2,18 @@
 
 @section('content')
 @php($st = \App\Support\SpiritStyle::for($spirit['slug']))
-<header class="hub-hero relative overflow-hidden" style="background:{{ $st['bg'] }}">
-  <div class="pointer-events-none absolute -right-40 -top-32 size-[30rem] rounded-full bg-white/40" aria-hidden="true"></div>
-  <div class="relative mx-auto max-w-page px-4 pb-10 pt-3 md:px-6 md:pb-14 md:pt-6">
+<header class="hub-hero border-b border-border">
+  <div class="mx-auto max-w-page px-4 pb-6 pt-3 md:px-6 lg:px-8">
     <x-breadcrumbs :items="$breadcrumbs" />
-    <div class="mt-4 grid gap-8 lg:grid-cols-12 lg:items-center lg:gap-12">
+    <div class="mt-2 grid gap-5 lg:grid-cols-12 lg:items-center lg:gap-8">
       <div class="lg:col-span-7">
         <p class="eyebrow text-ink-soft">Spirit hub &middot; {{ $recipes->total() }} {{ Str::plural('recipe', $recipes->total()) }}</p>
-        <h1 class="mt-3 text-display-lg">{{ $spirit['name'] }} cocktails <em class="font-normal text-sunset-700">for hot evenings</em></h1>
-        @if ($spirit['intro'])<p class="mt-4 max-w-xl text-body-lg text-ink-soft">{{ $spirit['intro'] }}</p>@endif
+        <h1 class="mt-2 font-display text-display-lg font-extrabold">{{ $spirit['name'] }} cocktails </h1>
+        @if ($spirit['intro'])<p class="mt-3 max-w-measure text-body-lg text-ink-soft">{{ $spirit['intro'] }}</p>@endif
       </div>
       @if ($featured && $featured['best'])
         <aside class="featured-bottle lg:col-span-5" aria-labelledby="fb-title">
-          <div class="relative flex gap-5 overflow-hidden rounded-card bg-paper p-5 shadow-lift md:p-6">
+          <div class="relative flex gap-5 overflow-hidden rounded-md bg-paper p-4 border border-border">
             <div class="relative grid w-28 shrink-0 place-items-center overflow-hidden rounded-sm bg-white md:w-32" style="--liquid:{{ $st['liquid'] }};--garnish:{{ $st['garnish'] }}">
               @if ($featured['image'])
                 <img src="{{ $featured['image']['src'] }}" width="320" height="320" alt="{{ $featured['name'] }} bottle" class="size-full object-contain p-2" loading="lazy" decoding="async">
@@ -37,17 +36,17 @@
   </div>
 </header>
 
-<section class="mx-auto max-w-page px-4 pt-10 md:px-6 md:pt-14" aria-labelledby="results-title">
+<section class="mx-auto max-w-page px-4 pt-6 md:px-6 lg:px-8" aria-labelledby="results-title">
   <h2 id="results-title" class="sr-only">{{ $spirit['name'] }} cocktail recipes</h2>
   @include('partials.recipe-grid', ['recipes' => $recipes])
 </section>
 
-<section class="mx-auto mt-16 max-w-page px-4 md:px-6" aria-labelledby="other-title">
+<section class="mx-auto mt-6 max-w-page px-4 md:px-6 lg:px-8" aria-labelledby="other-title">
   <h2 id="other-title" class="eyebrow text-sunset-700">More spirits</h2>
   <ul class="mt-3 flex flex-wrap gap-2">
     @foreach ($otherSpirits as $s)<li><a href="{{ $s['url'] }}" class="filter-chip">{{ $s['name'] }}</a></li>@endforeach
     <li><a href="{{ route('mocktails') }}" class="filter-chip"><svg class="size-4 text-lagoon-700" aria-hidden="true"><use href="#i-leaf"/></svg>Mocktails</a></li>
   </ul>
 </section>
-<div class="mt-16 md:mt-24">@include('partials.newsletter', ['placement' => 'hub'])</div>
+<div class="mt-12">@include('partials.newsletter', ['placement' => 'hub'])</div>
 @endsection

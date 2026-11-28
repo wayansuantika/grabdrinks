@@ -1,22 +1,22 @@
 @extends('layouts.app')
 
 @section('content')
-<header class="mx-auto max-w-page px-4 pt-3 md:px-6 md:pt-6">
+<header class="mx-auto max-w-page px-4 pt-3 md:px-6 lg:px-8">
   <x-breadcrumbs :items="$breadcrumbs" />
   <p class="eyebrow mt-4 text-sunset-700">{{ $ingredient['type_label'] }}</p>
-  <h1 class="mt-3 max-w-3xl text-display-lg">What can I make with {{ $heading }}?</h1>
+  <h1 class="mt-3 max-w-3xl font-display text-display-lg font-extrabold">What can I make with {{ $heading }}?</h1>
   @if ($ingredient['description'])<p class="mt-4 max-w-2xl text-body-lg text-ink-soft">{{ $ingredient['description'] }}</p>@endif
 </header>
 
 @if ($products)
-<section class="mx-auto mt-10 max-w-page px-4 md:px-6" aria-labelledby="buy-title">
+<section class="mx-auto mt-6 max-w-page px-4 md:px-6 lg:px-8" aria-labelledby="buy-title">
   <div class="flex flex-wrap items-end justify-between gap-3">
-    <div><p class="eyebrow text-sunset-700">Where to buy in Bali</p><h2 id="buy-title" class="mt-2 text-display-md">Bottles and prices</h2></div>
+    <div><p class="eyebrow text-sunset-700">Where to buy in Bali</p><h2 id="buy-title" class="mt-2 font-display text-heading font-bold">Bottles and prices</h2></div>
     <p class="text-xs text-ink-soft">We may earn from links on this page. <a href="{{ url('/disclosure') }}" class="link">How it works</a></p>
   </div>
   <div class="mt-6 space-y-6">
     @foreach ($products as $p)
-      <article class="overflow-hidden rounded-card border border-line bg-sand-50">
+      <article class="overflow-hidden rounded-md border border-line bg-sand-50">
         <div class="flex items-center gap-4 p-4 sm:p-5">
           <div class="grid size-20 shrink-0 place-items-center overflow-hidden rounded-sm bg-white">
             @if ($p['image'])<img src="{{ $p['image']['src'] }}" width="80" height="80" alt="" loading="lazy" decoding="async" class="size-full object-contain p-1">@endif
@@ -56,16 +56,16 @@
   <p class="mx-auto mt-8 max-w-page px-4 text-ink-soft md:px-6">Pick this up fresh at any market or supermarket.</p>
 @endif
 
-<section class="mx-auto mt-16 max-w-page px-4 md:px-6" aria-labelledby="make-title">
-  <div class="border-b border-line pb-4"><p class="eyebrow text-sunset-700">Recipes</p><h2 id="make-title" class="mt-2 text-display-md">Drinks made with {{ strtolower($ingredient['name']) }}</h2></div>
+<section class="mx-auto mt-6 max-w-page px-4 md:px-6 lg:px-8" aria-labelledby="make-title">
+  <div class="border-b border-line pb-4"><p class="eyebrow text-sunset-700">Recipes</p><h2 id="make-title" class="mt-2 font-display text-heading font-bold">Drinks made with {{ strtolower($ingredient['name']) }}</h2></div>
   <div class="mt-8">@include('partials.recipe-grid', ['recipes' => $recipes, 'empty' => 'No recipes use this yet.'])</div>
 </section>
 
 @if ($substitutes)
-  <section class="mx-auto mt-12 max-w-page px-4 md:px-6">
+  <section class="mx-auto mt-12 max-w-page px-4 md:px-6 lg:px-8">
     <h2 class="eyebrow text-sunset-700">Good substitutes</h2>
     <ul class="mt-3 flex flex-wrap gap-2">@foreach ($substitutes as $s)<li><a href="{{ $s['url'] }}" class="filter-chip">{{ $s['name'] }}</a></li>@endforeach</ul>
   </section>
 @endif
-<div class="mt-16 md:mt-24">@include('partials.newsletter', ['placement' => 'ingredient'])</div>
+<div class="mt-12">@include('partials.newsletter', ['placement' => 'ingredient'])</div>
 @endsection

@@ -1,12 +1,12 @@
 @if (count($recipes))
-  <div class="grid grid-cols-2 gap-x-4 gap-y-10 md:grid-cols-3 md:gap-x-6 lg:grid-cols-4">
+  <div class="grid grid-cols-2 gap-3 sm:grid-cols-3 md:gap-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
     @foreach ($recipes as $r)
       <x-recipe-card :recipe="$r" />
     @endforeach
   </div>
   @if ($recipes instanceof \Illuminate\Contracts\Pagination\Paginator)
-    <div class="mt-12">{{ $recipes->links('vendor.pagination.gd') }}</div>
+    <div class="mt-8">{{ $recipes->links('vendor.pagination.gd') }}</div>
   @endif
 @else
-  <p class="rounded-card border border-dashed border-line p-8 text-center text-ink-soft">{{ $empty ?? 'No recipes here yet. New ones arrive every week.' }}</p>
+  <p class="rounded-md border border-dashed border-border p-6 text-center text-ink-muted">{{ $empty ?? 'No recipes here yet.' }}</p>
 @endif
