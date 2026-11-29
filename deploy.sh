@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release steps. Run automatically by .github/workflows/deploy.yml after each upload.
+# Release steps. Run on the server after uploading a release zip.
 # Manual run on the server:  cd ~/domains/grabdrinks.com/public_html && bash deploy.sh
 set -euo pipefail
 cd "$(dirname "$0")"
@@ -11,8 +11,8 @@ fi
 
 mkdir -p storage/app/public storage/framework/cache/data storage/framework/sessions storage/framework/views storage/logs bootstrap/cache
 
-# GitHub Actions uploads vendor/ already built; a manual run installs it here.
-if [ "${SKIP_COMPOSER:-0}" != "1" ]; then
+# The release zip ships vendor/; install only if it is missing.
+if [ ! -f vendor/autoload.php ] && [ "${SKIP_COMPOSER:-0}" != "1" ]; then
   composer install --no-dev --optimize-autoloader --no-interaction
 fi
 grep -q '^APP_KEY=base64' .env || php artisan key:generate --force

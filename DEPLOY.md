@@ -1,41 +1,38 @@
-# Deploying grabdrinks.com on Hostinger
+# Deploying grabdrinks.com on Hostinger (manual upload)
 
-grabdrinks.com runs as a normal PHP website (Business Web Hosting). It is NOT a Node.js Web App.
+grabdrinks.com runs as a normal PHP website (Business Web Hosting), not a Node.js Web App.
 
-Deploys are automatic: every push to `main` runs `.github/workflows/deploy.yml`, which tests the code,
-builds it, uploads it over SSH and runs `deploy.sh` on the server. Never edit files on the server:
-the next deploy overwrites them. Change the repo instead.
-
-To see what is live: open https://grabdrinks.com/release.txt (commit hash and time), or the
-Actions tab on GitHub.
+Each release is one zip built from a commit. `public/release.txt` inside it records that commit,
+so https://grabdrinks.com/release.txt always tells you exactly which code is live.
+Rule: never edit files on the server. Change the repo, build a new zip, upload it.
 
 ## One-time setup
 
-1. hPanel → grabdrinks.com → **Advanced → PHP Configuration**: PHP 8.3, extensions intl, zip, fileinfo, mbstring, pdo_mysql on.
-2. hPanel → **Databases → Management**: create a MySQL database and user. Note the name, user and password.
-3. hPanel → **Advanced → SSH Access**: enable SSH. Note host, port (usually 65002) and username.
-4. Back up and empty `public_html` (the first deploy replaces its contents).
-5. Create a deploy key on your computer: `ssh-keygen -t ed25519 -f grabdrinks_deploy -N ""`.
-   Add `grabdrinks_deploy.pub` in hPanel → SSH Access → SSH keys.
-6. GitHub → repo → Settings → Environments → New environment `production`, add secrets:
-   - `HOSTINGER_SSH_HOST`, `HOSTINGER_SSH_PORT`, `HOSTINGER_SSH_USER`
-   - `HOSTINGER_SSH_KEY` (contents of the private key file `grabdrinks_deploy`)
-   - `HOSTINGER_PATH` (e.g. `/home/u123456789/domains/grabdrinks.com/public_html`)
-7. Over SSH, create the server config once (never committed):
+1. hPanel → grabdrinks.com → **Advanced → PHP Configuration**: PHP 8.3; extensions intl, zip, fileinfo, mbstring, pdo_mysql on.
+2. **Databases → Management**: create a MySQL database and user.
+3. Back up, then empty `public_html`.
+4. Upload and extract the first release zip (see below).
+5. In `public_html`, copy `.env.production.example` to `.env` (File Manager) and fill in the database details.
+6. Open a terminal (hPanel → Advanced → SSH Access; the browser terminal is fine):
    ```
    cd ~/domains/grabdrinks.com/public_html
+   bash deploy.sh
+   php artisan db:seed --force
+   php artisan make:filament-user
    ```
-   Create `.env` from `.env.production.example` with the database details from step 2.
-8. GitHub → Actions → **Deploy to Hostinger** → Run workflow.
-9. After the first deploy, over SSH: `php artisan db:seed --force` and `php artisan make:filament-user`.
-10. hPanel → **Advanced → Cron Jobs**, every minute:
-    `cd ~/domains/grabdrinks.com/public_html && php artisan schedule:run >> /dev/null 2>&1`
+7. **Advanced → Cron Jobs**, every minute:
+   `cd ~/domains/grabdrinks.com/public_html && php artisan schedule:run >> /dev/null 2>&1`
 
-If `php -v` over SSH shows an old version, use `/opt/alt/php83/usr/bin/php` in the cron job.
+If `php -v` shows an old version, use `/opt/alt/php83/usr/bin/php` instead of `php`.
 
-## Every update
+## Every release
 
-Push (or merge a PR) to `main`. That's it.
+1. Build the zip: `./make-release.sh` (makes `grabdrinks-release-<commit>.zip`; it includes `vendor/` and built assets, never `.env` or `storage/`).
+2. File Manager → `public_html` → upload the zip → Extract → overwrite → delete the zip.
+3. Terminal: `cd ~/domains/grabdrinks.com/public_html && bash deploy.sh`
+4. Check https://grabdrinks.com/release.txt shows the new commit.
+
+`deploy.sh` runs migrations and rebuilds caches. Skip it and the site may show old pages or errors.
 
 ## Checks after go-live
 
