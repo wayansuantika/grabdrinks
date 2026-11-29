@@ -1,38 +1,37 @@
-# Deploying grabdrinks.com on Hostinger (manual upload)
+# Deploying grabdrinks.com on Hostinger
 
 grabdrinks.com runs as a normal PHP website (Business Web Hosting), not a Node.js Web App.
 
-Each release is one zip built from a commit. `public/release.txt` inside it records that commit,
-so https://grabdrinks.com/release.txt always tells you exactly which code is live.
-Rule: never edit files on the server. Change the repo, build a new zip, upload it.
+How updates go live:
+1. Code is pushed or merged to `main` on GitHub.
+2. Hostinger Git (auto deployment webhook) pulls it into `public_html`.
+3. Within a minute the cron job runs `cron.sh`, sees the new commit and runs `deploy.sh`
+   (composer install, migrations, caches). Output goes to `storage/logs/deploy.log`.
+4. https://grabdrinks.com/release.txt shows the live commit.
+
+Never edit files on the server: Git deploys will conflict with or overwrite them.
 
 ## One-time setup
 
-1. hPanel → grabdrinks.com → **Advanced → PHP Configuration**: PHP 8.3; extensions intl, zip, fileinfo, mbstring, pdo_mysql on.
-2. **Databases → Management**: create a MySQL database and user.
-3. Back up, then empty `public_html`.
-4. Upload and extract the first release zip (see below).
-5. In `public_html`, copy `.env.production.example` to `.env` (File Manager) and fill in the database details.
-6. Open a terminal (hPanel → Advanced → SSH Access; the browser terminal is fine):
-   ```
-   cd ~/domains/grabdrinks.com/public_html
-   bash deploy.sh
-   php artisan db:seed --force
-   php artisan make:filament-user
-   ```
-7. **Advanced → Cron Jobs**, every minute:
-   `cd ~/domains/grabdrinks.com/public_html && php artisan schedule:run >> /dev/null 2>&1`
+1. PHP Configuration: website on PHP 8.3; extensions intl, zip, fileinfo, mbstring, pdo_mysql.
+2. Databases: MySQL database and user created.
+3. Back up `.env` outside the web folder: `cp ~/domains/grabdrinks.com/public_html/.env ~/grabdrinks.env`
+4. Empty `public_html` (Hostinger Git only clones into an empty folder).
+5. hPanel → Advanced → **Git**:
+   - Repository: `git@github.com:wayansuantika/grabdrinks.git` (private repo: copy the SSH key Hostinger shows into
+     GitHub → repo → Settings → Deploy keys, read-only).
+   - Branch `main`, directory empty (deploys into `public_html`). Click Create, then Deploy.
+6. Restore the config: `cp ~/grabdrinks.env ~/domains/grabdrinks.com/public_html/.env`
+7. Hostinger Git → **Auto Deployment** → copy the webhook URL → GitHub → repo → Settings → Webhooks → Add
+   (payload URL = that URL, push events only).
+8. hPanel → Advanced → **Cron Jobs**, every minute (replace any older schedule:run job):
+   `bash /home/USER/domains/grabdrinks.com/public_html/cron.sh >> /dev/null 2>&1`
+9. Wait a minute, then check `storage/logs/deploy.log` and https://grabdrinks.com/release.txt.
 
-If `php -v` shows an old version, use `/opt/alt/php83/usr/bin/php` instead of `php`.
+To deploy by hand (e.g. webhook down): Hostinger Git → Deploy, then
+`export PATH=/opt/alt/php83/usr/bin:$PATH && cd ~/domains/grabdrinks.com/public_html && bash deploy.sh`.
 
-## Every release
-
-1. Build the zip: `./make-release.sh` (makes `grabdrinks-release-<commit>.zip`; it includes `vendor/` and built assets, never `.env` or `storage/`).
-2. File Manager → `public_html` → upload the zip → Extract → overwrite → delete the zip.
-3. Terminal: `cd ~/domains/grabdrinks.com/public_html && bash deploy.sh`
-4. Check https://grabdrinks.com/release.txt shows the new commit.
-
-`deploy.sh` runs migrations and rebuilds caches. Skip it and the site may show old pages or errors.
+Fallback without Git: `./make-release.sh` builds an upload-ready zip.
 
 ## Checks after go-live
 
