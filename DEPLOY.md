@@ -1,46 +1,41 @@
 # Deploying grabdrinks.com on Hostinger
 
-Hostinger's Git deployment copies this repository into `~/domains/grabdrinks.com/public_html`.
-The root `.htaccess` routes every request into `public/`, so nothing else is web-visible.
-Built CSS/JS (`public/build`) is committed, so the server needs no Node.
+grabdrinks.com runs as a normal PHP website (Business Web Hosting). It is NOT a Node.js Web App.
+
+Deploys are automatic: every push to `main` runs `.github/workflows/deploy.yml`, which tests the code,
+builds it, uploads it over SSH and runs `deploy.sh` on the server. Never edit files on the server:
+the next deploy overwrites them. Change the repo instead.
+
+To see what is live: open https://grabdrinks.com/release.txt (commit hash and time), or the
+Actions tab on GitHub.
 
 ## One-time setup
 
-1. **hPanel**
-   - PHP version: 8.3 or newer (Advanced > PHP Configuration).
-   - Create the MySQL database and user (Databases > MySQL Databases).
-   - Enable SSH (Advanced > SSH Access).
-   - Git: repository `wayansuantika/grabdrinks`, branch `main`, directory `public_html`. Deploy once.
-2. **SSH into the server**, then:
-
-   ```bash
+1. hPanel → grabdrinks.com → **Advanced → PHP Configuration**: PHP 8.3, extensions intl, zip, fileinfo, mbstring, pdo_mysql on.
+2. hPanel → **Databases → Management**: create a MySQL database and user. Note the name, user and password.
+3. hPanel → **Advanced → SSH Access**: enable SSH. Note host, port (usually 65002) and username.
+4. Back up and empty `public_html` (the first deploy replaces its contents).
+5. Create a deploy key on your computer: `ssh-keygen -t ed25519 -f grabdrinks_deploy -N ""`.
+   Add `grabdrinks_deploy.pub` in hPanel → SSH Access → SSH keys.
+6. GitHub → repo → Settings → Environments → New environment `production`, add secrets:
+   - `HOSTINGER_SSH_HOST`, `HOSTINGER_SSH_PORT`, `HOSTINGER_SSH_USER`
+   - `HOSTINGER_SSH_KEY` (contents of the private key file `grabdrinks_deploy`)
+   - `HOSTINGER_PATH` (e.g. `/home/u123456789/domains/grabdrinks.com/public_html`)
+7. Over SSH, create the server config once (never committed):
+   ```
    cd ~/domains/grabdrinks.com/public_html
-   cp .env.production.example .env
-   nano .env            # fill DB_DATABASE, DB_USERNAME, DB_PASSWORD, GD_ADMIN_EMAILS
-   bash deploy.sh       # composer install, app key, migrations, caches
-   php artisan db:seed --force          # recipes, Go Drinks products and offers (first time only)
-   php artisan make:filament-user       # your admin login; use an email listed in GD_ADMIN_EMAILS
    ```
+   Create `.env` from `.env.production.example` with the database details from step 2.
+8. GitHub → Actions → **Deploy to Hostinger** → Run workflow.
+9. After the first deploy, over SSH: `php artisan db:seed --force` and `php artisan make:filament-user`.
+10. hPanel → **Advanced → Cron Jobs**, every minute:
+    `cd ~/domains/grabdrinks.com/public_html && php artisan schedule:run >> /dev/null 2>&1`
 
-3. **Cron** (hPanel > Advanced > Cron Jobs), every minute:
-
-   ```
-   cd ~/domains/grabdrinks.com/public_html && php artisan schedule:run >> /dev/null 2>&1
-   ```
-
-   This runs the monthly click rollup, the weekly offer link check and queued CSV imports.
-
-Admin panel: https://grabdrinks.com/admin
+If `php -v` over SSH shows an old version, use `/opt/alt/php83/usr/bin/php` in the cron job.
 
 ## Every update
 
-Push to `main`, let Hostinger deploy (or click Redeploy), then over SSH:
-
-```bash
-cd ~/domains/grabdrinks.com/public_html && bash deploy.sh
-```
-
-Changed the CSS or Blade classes? Run `npm run build` locally and commit `public/build` before pushing.
+Push (or merge a PR) to `main`. That's it.
 
 ## Checks after go-live
 
