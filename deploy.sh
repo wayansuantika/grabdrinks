@@ -4,6 +4,14 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+# Hostinger's shell "php" can be older than the website's PHP. Use PHP 8.3+ if it is installed.
+if ! php -r 'exit(PHP_VERSION_ID >= 80300 ? 0 : 1);' 2>/dev/null; then
+  for v in 85 84 83; do
+    if [ -x "/opt/alt/php$v/usr/bin/php" ]; then export PATH="/opt/alt/php$v/usr/bin:$PATH"; break; fi
+  done
+fi
+php -r 'exit(PHP_VERSION_ID >= 80300 ? 0 : 1);' || { echo "PHP 8.3+ is required, found $(php -r 'echo PHP_VERSION;')" >&2; exit 1; }
+
 if [ ! -f .env ]; then
   echo "Missing .env. Copy .env.production.example to .env and fill it in first." >&2
   exit 1
